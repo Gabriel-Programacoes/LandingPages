@@ -128,9 +128,11 @@ export default function LexDossierPage() {
     setProtocol({ id, text });
   };
 
-  return <div className={`lex-dossier lex-theme-${theme}`} lang="pt-BR">
-    <MiniHubMenu/>
-    <header className="lex-command"><a href="#fl-1" className="lex-command-brand"><span className="lex-desktop">AUTOS Nº HP-2026/SP</span><span className="lex-mobile">HELENA PRADO</span></a><span className="lex-meta">FL. <span className="lex-desktop">ATUAL: </span>{String(active).padStart(3, "0")}/006</span><nav aria-label="Abas dos autos" className="lex-top-tabs">{leaves.map((label, i) => <button key={label} onClick={() => go(i + 1)} aria-label={`Folha ${i + 1}: ${label}`} aria-current={active === i + 1 ? "location" : undefined}>{String(i + 1).padStart(2, "0")}</button>)}</nav><button className="lex-theme-toggle" aria-label={theme === "light" ? "Ativar Gabinete Noturno" : "Ativar Luz do Dia"} onClick={() => setTheme(theme === "light" ? "dark" : "light")}><span aria-hidden>{theme === "light" ? "◐" : "☼"}</span><span className="lex-desktop">{theme === "light" ? "Luz do Dia" : "Gabinete Noturno"}</span></button><button className="lex-button lex-command-cta" onClick={() => go(6)}>Despachar ↗</button></header>
+  return (
+    <>
+      <MiniHubMenu />
+      <div className={`lex-dossier lex-theme-${theme}`} lang="pt-BR">
+        <header className="lex-command"><a href="#fl-1" className="lex-command-brand"><span className="lex-desktop">AUTOS Nº HP-2026/SP</span><span className="lex-mobile">HELENA PRADO</span></a><span className="lex-meta">FL. <span className="lex-desktop">ATUAL: </span>{String(active).padStart(3, "0")}/006</span><nav aria-label="Abas dos autos" className="lex-top-tabs">{leaves.map((label, i) => <button key={label} onClick={() => go(i + 1)} aria-label={`Folha ${i + 1}: ${label}`} aria-current={active === i + 1 ? "location" : undefined}>{String(i + 1).padStart(2, "0")}</button>)}</nav><button className="lex-theme-toggle" aria-label={theme === "light" ? "Ativar Gabinete Noturno" : "Ativar Luz do Dia"} onClick={() => setTheme(theme === "light" ? "dark" : "light")}><span aria-hidden>{theme === "light" ? "◐" : "☼"}</span><span className="lex-desktop">{theme === "light" ? "Luz do Dia" : "Gabinete Noturno"}</span></button><button className="lex-button lex-command-cta" onClick={() => go(6)}>Despachar ↗</button></header>
     <div className="lex-binding grid lg:grid-cols-12">
       <aside className="lex-sidebar lg:col-span-4 sticky top-11 h-[calc(100vh-2.75rem)]"><div className="lex-sidebar-title"><span>HP.</span><span className="lex-meta">Caderno de diligência<br/>Volume I / edição 2026</span></div><Identity/><nav aria-label="Índice remissivo vivo" className="lex-index"><p className="lex-meta">Índice remissivo vivo</p>{leaves.map((label, i) => <button key={label} onClick={() => go(i + 1)} aria-current={active === i + 1 ? "location" : undefined}><span>FL. 0{i + 1}</span>{label}<span aria-hidden>↗</span></button>)}</nav><motion.svg style={{ rotate: reduced ? 0 : sealRotation }} className="lex-seal" viewBox="0 0 150 150" aria-label="Selo de chancelaria Helena Prado"><defs><path id="lex-seal-text" d="M75,75 m-55,0 a55,55 0 1,1 110,0 a55,55 0 1,1 -110,0"/></defs><circle cx="75" cy="75" r="69"/><circle cx="75" cy="75" r="45"/><text><textPath href="#lex-seal-text">HELENA PRADO / INTELIGÊNCIA PARALEGAL /</textPath></text><text x="75" y="80" textAnchor="middle" className="lex-seal-hp">HP</text><path d="M48 96h54"/></motion.svg><a className="lex-urgent" href={whatsapp("Helena, solicito triagem de diligência urgente.")} target="_blank" rel="noreferrer">[ ! ] Protocolo urgente / WhatsApp ↗</a></aside>
       <main className="lex-pages lg:col-span-8">
@@ -144,5 +146,7 @@ export default function LexDossierPage() {
     </div>
     <div className="lex-mobile-bar lg:hidden"><button aria-expanded={drawer} aria-controls="lex-mobile-index" onClick={() => setDrawer(!drawer)}>Índice [01–06] {drawer ? "−" : "+"}</button><button onClick={() => go(6)}>Protocolar despacho ↗</button></div>
     <AnimatePresence>{drawer && <motion.nav id="lex-mobile-index" className="lex-drawer" aria-label="Índice rápido" initial={reduced ? false : { y: 24, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 24, opacity: 0 }}><button onClick={() => setDrawer(false)}>Fechar índice ×</button>{leaves.map((label, i) => <button key={label} onClick={() => go(i + 1)} aria-current={active === i + 1 ? "location" : undefined}>[FL. 0{i + 1}] {label}</button>)}</motion.nav>}</AnimatePresence>
-  </div>;
+  </div>
+  </>
+  );
 }

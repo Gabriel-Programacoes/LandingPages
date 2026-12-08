@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useTransform, useInView } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { CSSProperties, useCallback, useRef } from "react";
 import { BarbellIcon } from "@phosphor-icons/react/Barbell";
 import { ChartLineUpIcon } from "@phosphor-icons/react/ChartLineUp";
@@ -89,6 +89,7 @@ const doubled = [...benefits, ...benefits];
 const marqueeStyle: CSSProperties = {
   display: "flex",
   width: (CARD_W + GAP) * doubled.length,
+  willChange: "transform",
   animation: `densify-marquee ${benefits.length * 4}s linear infinite`,
 };
 const viewportStyle: CSSProperties = {
@@ -114,28 +115,20 @@ export default function BenefitsCarousel() {
     if (trackRef.current) trackRef.current.style.animationPlayState = "running";
   }, []);
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "14%"]);
-  const orb1Y = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
-  const orb2Y = useTransform(scrollYProgress, [0, 1], ["0%", "-20%"]);
-
   return (
-    <section id="benefits" ref={sectionRef} className="densify-deferred-section relative py-24">
+    <section id="benefits" ref={sectionRef} className="densify-deferred-section relative py-24 overflow-hidden">
       {/* Marquee keyframe */}
       <style>{`
         @keyframes densify-marquee {
-          from { transform: translateX(0); }
-          to   { transform: translateX(-${TOTAL_W}px); }
+          from { transform: translate3d(0, 0, 0); }
+          to   { transform: translate3d(-${TOTAL_W}px, 0, 0); }
         }
       `}</style>
 
-      {/* Parallax bg */}
-      <motion.div style={{ y: bgY }} className="absolute inset-0 bg-gradient-to-br from-[#fceee6] via-[#f5eaf0] to-[#e8f0fc] -z-10" />
-      <motion.div style={{ y: orb1Y }} className="absolute top-0 right-[-8%] w-[500px] h-[500px] rounded-full bg-[#f0b8a0]/28 blur-[90px] pointer-events-none -z-10" />
-      <motion.div style={{ y: orb2Y }} className="absolute bottom-0 left-[-8%] w-[450px] h-[450px] rounded-full bg-[#a8c8f0]/28 blur-[90px] pointer-events-none -z-10" />
+      {/* Static ambient backdrop so moving marquee cards do not force backdrop re-blur on scroll */}
+      <div className="absolute inset-0 bg-gradient-to-br from-[#fceee6] via-[#f5eaf0] to-[#e8f0fc] -z-10" />
+      <div className="absolute top-0 right-[-8%] w-[500px] h-[500px] rounded-full bg-[#f0b8a0]/28 blur-[80px] pointer-events-none -z-10" />
+      <div className="absolute bottom-0 left-[-8%] w-[450px] h-[450px] rounded-full bg-[#a8c8f0]/28 blur-[80px] pointer-events-none -z-10" />
 
       <div className="relative z-10">
         {/* Section header */}

@@ -70,9 +70,11 @@ export default function ValmontBarberPage() {
   const toggleTheme = () => { const next = theme === "light" ? "dark" : "light"; setTheme(next); localStorage.setItem("valmont_theme", next); };
   const submitBooking = (event: FormEvent<HTMLFormElement>) => { event.preventDefault(); setPrepared(true); window.open(bookingUrl, "_blank", "noopener,noreferrer"); };
 
-  return <div className="valmont" data-theme={theme}>
-    <MiniHubMenu />
-    <header className="vm-header" id="topo">
+  return (
+    <>
+      <MiniHubMenu />
+      <div className="valmont" data-theme={theme}>
+        <header className="vm-header" id="topo">
       <a className="vm-brand" href="#topo" aria-label="Valmont, voltar ao início"><span className="vm-mark">V<span>·</span></span><span>VALMONT<small>BARBER CLUB / JARDINS</small></span></a>
       <nav className="vm-nav" aria-label="Seções da página"><a href="#rituais">Rituais</a><a href="#clube">Clube</a><a href="#mestres">Profissionais</a><a href="#local">Localização</a></nav>
       <div className="vm-header-actions"><button className="vm-theme" type="button" onClick={toggleTheme} aria-label={theme === "light" ? "Ativar modo noturno" : "Ativar modo claro"}>{theme === "light" ? "☾" : "☼"}</button><a className="vm-header-cta" href="#reserva">Reservar cadeira ↗</a><button className="vm-menu-toggle" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Abrir menu" aria-expanded={menuOpen}>{menuOpen ? "Fechar" : "Menu"}</button></div>
@@ -89,5 +91,7 @@ export default function ValmontBarberPage() {
     </main>
     <footer className="vm-footer"><a className="vm-footer-brand" href="#topo">VALMONT<span>BARBER CLUB</span></a><p>Tempo bem investido. Corte bem feito.</p><div><a href={whatsapp("Olá, Valmont. Gostaria de falar com o concierge.")} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a href="#rituais">Rituais ↑</a></div><small>© {new Date().getFullYear()} Valmont. Conteúdo demonstrativo; confirme dados antes de publicar.</small></footer>
     <div className="vm-mobile-bar"><span>SEU PRÓXIMO RITUAL<small>Escolha uma data preferida</small></span><a href="#reserva">Reservar ↗</a></div>
-  </div>;
+  </div>
+  </>
+  );
 }

@@ -70,3 +70,8 @@ Thumbs.db
 AGENTS.md
 CLAUDE.md
 skills-lock.json
+
+.projectmem/events.jsonl
+.projectmem/watch.pid
+.projectmem/watch.log
+.projectmem/structure.json

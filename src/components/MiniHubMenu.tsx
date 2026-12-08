@@ -35,7 +35,10 @@ export default function MiniHubMenu({ className }: { className?: string }) {
   }, [open]);
 
   return (
-    <div className={`fixed left-3 top-1/2 -translate-y-1/2 z-[120] ${className ?? ""}`}>
+    <div
+      data-hub-menu
+      className={`fixed left-3 top-1/2 -translate-y-1/2 z-[120] font-[family-name:var(--font-geist-mono)] ${className ?? ""}`}
+    >
       {open && (
         <div
           aria-hidden="true"

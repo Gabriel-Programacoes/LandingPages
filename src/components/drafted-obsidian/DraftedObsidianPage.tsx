@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import MiniHubMenu from "@/components/MiniHubMenu";
 
@@ -54,13 +54,12 @@ const stackRows = [
 ];
 
 export default function DraftedObsidianPage() {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const maskRef = useRef<HTMLDivElement>(null);
   const [utc, setUtc] = useState("");
   const [openProject, setOpenProject] = useState("legisflow");
   const [terminalText, setTerminalText] = useState("mail --to your@email.com");
 
   useEffect(() => {
-    const onMove = (e: MouseEvent) => setMousePosition({ x: e.clientX, y: e.clientY });
     const updateClock = () =>
       setUtc(
         new Date().toLocaleString("en-GB", {
@@ -68,9 +67,23 @@ export default function DraftedObsidianPage() {
           hour12: false,
         }) + " UTC"
       );
-    window.addEventListener("mousemove", onMove);
     updateClock();
     const timer = setInterval(updateClock, 1000);
+
+    // Skip mousemove mask on touch devices
+    if (window.matchMedia("(pointer: coarse)").matches) {
+      return () => clearInterval(timer);
+    }
+
+    const onMove = (e: MouseEvent) => {
+      if (maskRef.current) {
+        const mask = `radial-gradient(circle 500px at ${e.clientX}px ${e.clientY}px, black, transparent)`;
+        maskRef.current.style.maskImage = mask;
+        maskRef.current.style.webkitMaskImage = mask;
+      }
+    };
+    window.addEventListener("mousemove", onMove, { passive: true });
+
     return () => {
       window.removeEventListener("mousemove", onMove);
       clearInterval(timer);
@@ -94,12 +107,14 @@ export default function DraftedObsidianPage() {
         }}
       />
       <div
-        className="fixed inset-0 z-0 pointer-events-none opacity-45"
+        ref={maskRef}
+        className="fixed inset-0 z-0 pointer-events-none opacity-45 will-change-[mask-image]"
         style={{
           backgroundImage:
             "linear-gradient(to right, #2A2A2B 1px, transparent 1px), linear-gradient(to bottom, #2A2A2B 1px, transparent 1px)",
           backgroundSize: "40px 40px",
-          maskImage: `radial-gradient(circle 500px at ${mousePosition.x}px ${mousePosition.y}px, black, transparent)`,
+          maskImage: "radial-gradient(circle 500px at -999px -999px, black, transparent)",
+          WebkitMaskImage: "radial-gradient(circle 500px at -999px -999px, black, transparent)",
         }}
       />
 
@@ -214,14 +229,14 @@ export default function DraftedObsidianPage() {
       <section className="relative z-10 border-b border-[#2A2A2B] overflow-hidden">
         <style>{`
           @keyframes drafted-obsidian-marquee {
-            from { transform: translateX(0); }
-            to { transform: translateX(-${TRACK_SET_W}px); }
+            from { transform: translate3d(0, 0, 0); }
+            to { transform: translate3d(-${TRACK_SET_W}px, 0, 0); }
           }
         `}</style>
         <div className="max-w-7xl mx-auto px-4 md:px-8 py-14">
           <p className="text-[#FF3B00] uppercase tracking-[0.2em] text-xs mb-6">03 // Structural Materials</p>
           <div
-            className="flex w-max gap-3"
+            className="flex w-max gap-3 will-change-transform"
             style={{
               animation: "drafted-obsidian-marquee 20s linear infinite",
             }}

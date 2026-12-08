@@ -31,16 +31,12 @@ export default function CTASection() {
       {/* Two-tone split background */}
       <div className="absolute inset-0 bg-gradient-to-br from-[#fceee6] via-[#f5e8f2] to-[#e6eef8]" />
 
-      {/* Animated orbs */}
-      <motion.div
-        animate={{ scale: [1, 1.1, 1], opacity: [0.35, 0.55, 0.35] }}
-        transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-[-15%] left-[5%] w-[600px] h-[600px] rounded-full bg-gradient-to-br from-[#9dc4e8]/40 to-[#c0d8f8]/15 blur-[110px] pointer-events-none"
+      {/* Ambient orbs (static to avoid continuous backdrop-filter re-sampling) */}
+      <div
+        className="absolute top-[-15%] left-[5%] w-[600px] h-[600px] rounded-full bg-gradient-to-br from-[#9dc4e8]/35 to-[#c0d8f8]/15 blur-[95px] pointer-events-none"
       />
-      <motion.div
-        animate={{ scale: [1, 1.14, 1], opacity: [0.25, 0.45, 0.25] }}
-        transition={{ duration: 11, repeat: Infinity, ease: "easeInOut", delay: 2.5 }}
-        className="absolute bottom-[-10%] right-[5%] w-[520px] h-[520px] rounded-full bg-gradient-to-tl from-[#f2b8a0]/40 to-[#f8d0c0]/15 blur-[110px] pointer-events-none"
+      <div
+        className="absolute bottom-[-10%] right-[5%] w-[520px] h-[520px] rounded-full bg-gradient-to-tl from-[#f2b8a0]/35 to-[#f8d0c0]/15 blur-[95px] pointer-events-none"
       />
 
       <div className="relative z-10 max-w-6xl mx-auto px-6 py-28">
@@ -141,7 +137,7 @@ export default function CTASection() {
             transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
             className="hidden lg:block w-[280px] flex-shrink-0"
           >
-            <div className="liquid-glass relative rounded-[32px] bg-white/25 border border-white/60 shadow-[0_32px_80px_rgba(0,0,0,0.1),inset_0_2px_0_rgba(255,255,255,0.8)] p-7">
+            <div className="densify-lg relative rounded-[32px] bg-white/25 border border-white/60 shadow-[0_32px_80px_rgba(0,0,0,0.1),inset_0_2px_0_rgba(255,255,255,0.8)] p-7">
               <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/90 to-transparent" />
 
               <p className="font-archivo text-xs text-[#3a5070]/55 uppercase tracking-widest mb-2">Semana 12</p>

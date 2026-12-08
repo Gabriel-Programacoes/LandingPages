@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { ArrowRightIcon } from "@phosphor-icons/react/ArrowRight";
 import { BarbellIcon } from "@phosphor-icons/react/Barbell";
@@ -17,23 +17,22 @@ const days = ["SEG", "TER", "QUA", "QUI", "SEX", "SAB"];
 
 export default function HeroSection() {
   const ref = useRef<HTMLDivElement>(null);
+  const reducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end start"],
   });
-  const leftY = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
-  const rightY = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
-  const orbA = useTransform(scrollYProgress, [0, 1], ["0%", "-18%"]);
-  const orbB = useTransform(scrollYProgress, [0, 1], ["0%", "22%"]);
+  const leftY = useTransform(scrollYProgress, [0, 1], ["0%", reducedMotion ? "0%" : "8%"]);
+  const rightY = useTransform(scrollYProgress, [0, 1], ["0%", reducedMotion ? "0%" : "14%"]);
 
   return (
     <section ref={ref} className="relative min-h-screen overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-br from-[#e8f1fb] via-[#eef1f7] to-[#f7eee9]" />
-      <motion.div style={{ y: orbA }} className="absolute -top-40 -left-24 w-[38rem] h-[38rem] rounded-full bg-[#9bc3ea]/30 blur-[120px]" />
-      <motion.div style={{ y: orbB }} className="absolute -bottom-48 -right-20 w-[34rem] h-[34rem] rounded-full bg-[#f0b197]/35 blur-[130px]" />
+      <div className="pointer-events-none absolute -top-40 -left-24 w-[38rem] h-[38rem] rounded-full bg-[#9bc3ea]/30 blur-[100px]" />
+      <div className="pointer-events-none absolute -bottom-48 -right-20 w-[34rem] h-[34rem] rounded-full bg-[#f0b197]/35 blur-[100px]" />
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 pt-30 pb-16 grid lg:grid-cols-[1.1fr_0.9fr] gap-10 items-end">
-        <motion.div style={{ y: leftY }}>
+        <motion.div style={{ y: leftY }} className="will-change-transform">
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
@@ -89,7 +88,7 @@ export default function HeroSection() {
           initial={{ opacity: 0, x: 35 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
-          className="orig-lg relative rounded-[26px] p-5 md:p-6 border border-white/65 bg-white/20 shadow-[0_18px_50px_rgba(30,48,80,0.16)]"
+          className="orig-lg will-change-transform relative rounded-[26px] p-5 md:p-6 border border-white/65 bg-white/20 shadow-[0_18px_50px_rgba(30,48,80,0.16)]"
         >
           <div className="flex items-center justify-between border-b border-[#3d72b4]/18 pb-4 mb-5">
             <div>

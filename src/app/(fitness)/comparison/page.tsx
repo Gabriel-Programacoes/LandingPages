@@ -241,8 +241,8 @@ export default function ComparisonPage() {
             {/* Spec grid */}
             <div className="p-5 grid grid-cols-2 gap-2.5 bg-[#0d1525]">
               {[
-                ["Noise type",         "fractalNoise (animated)"],
-                ["baseFrequency",      "0.006–0.011 · 18 s morph"],
+                ["Noise type",         "fractalNoise (static)"],
+                ["baseFrequency",      "0.006 0.009 · cached map"],
                 ["Displacement scale", "40 px · refined"],
                 ["Button filter",      "Same fractalNoise, no PNG"],
                 ["White tint",         "bg-white/18 on element"],
@@ -289,7 +289,7 @@ export default function ComparisonPage() {
                   [
                     "Glass distortion noise",
                     "Static feTurbulence · seed 92",
-                    "Animated feTurbulence · SVG <animate> breathes every 18 s",
+                    "GPU-composited cached displacement map · 60fps stable",
                     true,
                   ],
                   [

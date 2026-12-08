@@ -8,6 +8,8 @@ import { BlendFunction } from "postprocessing";
 import * as THREE from "three";
 import MiniHubMenu from "@/components/MiniHubMenu";
 
+const CHROMATIC_OFFSET = new THREE.Vector2(0.0012, 0.0012);
+
 function SpectralCoreModel(props: ThreeElements["group"]) {
   const group = useRef<THREE.Group>(null);
   const inner = useRef<THREE.Mesh>(null);
@@ -91,7 +93,7 @@ function SpectralCoreModel(props: ThreeElements["group"]) {
               Math.PI / 2 + index * 0.33,
             ]}
           >
-            <torusGeometry args={[1.85 + index * 0.22, 0.01, 12, 160]} />
+            <torusGeometry args={[1.85 + index * 0.22, 0.01, 8, 64]} />
             <meshBasicMaterial
               color={index === 1 ? "#ffffff" : "#d7ff3f"}
               transparent
@@ -106,7 +108,7 @@ function SpectralCoreModel(props: ThreeElements["group"]) {
 
 function Scene() {
   return (
-    <Canvas shadows dpr={[1, 1.8]} gl={{ antialias: true }}>
+    <Canvas shadows dpr={[1, 1.5]} gl={{ antialias: true, powerPreference: "high-performance" }}>
       <PerspectiveCamera makeDefault position={[0, 0.2, 6]} fov={48} />
       <color attach="background" args={["#050606"]} />
       <fog attach="fog" args={["#050606", 6, 13]} />
@@ -116,7 +118,7 @@ function Scene() {
         position={[5, 7, 5]}
         intensity={1.45}
         castShadow
-        shadow-mapSize={[2048, 2048]}
+        shadow-mapSize={[1024, 1024]}
       />
       <pointLight position={[-4.5, 2.8, -2.4]} intensity={4} color="#d7ff3f" />
       <pointLight position={[3.2, -1.5, 2.5]} intensity={1.8} color="#58f0ff" />
@@ -146,7 +148,7 @@ function Scene() {
         <Bloom intensity={1.35} luminanceThreshold={0.18} luminanceSmoothing={0.9} mipmapBlur />
         <ChromaticAberration
           blendFunction={BlendFunction.NORMAL}
-          offset={new THREE.Vector2(0.0012, 0.0012)}
+          offset={CHROMATIC_OFFSET}
         />
         <Vignette eskil={false} offset={0.18} darkness={0.92} />
       </EffectComposer>

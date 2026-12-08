@@ -146,14 +146,17 @@ function DistortedMesh({
 
   useFrame((_, delta) => {
     if (!materialRef.current) return;
-    materialRef.current.uniforms.uTime.value += delta;
+    // Cap delta to avoid huge jumps on tab switch
+    const dt = Math.min(delta, 0.05);
+    materialRef.current.uniforms.uTime.value += dt;
     
     // Dampen mouse coords into uniform for fluid lag
     smoothMouse.current.x = THREE.MathUtils.lerp(smoothMouse.current.x, mouse.current[0], 0.05);
     smoothMouse.current.y = THREE.MathUtils.lerp(smoothMouse.current.y, mouse.current[1], 0.05);
     materialRef.current.uniforms.uMouse.value.copy(smoothMouse.current);
     
-    // Smooth scroll velocity damping
+    // Smooth scroll velocity damping and natural decay
+    velocity.current *= 0.92;
     materialRef.current.uniforms.uVelocity.value = THREE.MathUtils.lerp(
       materialRef.current.uniforms.uVelocity.value,
       velocity.current,
@@ -163,14 +166,14 @@ function DistortedMesh({
 
   return (
     <mesh ref={meshRef} rotation={[-Math.PI / 4.2, 0, Math.PI / 7]}>
-      <planeGeometry args={[7.5, 6, 96, 96]} />
+      <planeGeometry args={[7.5, 6, 56, 56]} />
       <shaderMaterial
         ref={materialRef}
         vertexShader={vertexShader}
         fragmentShader={fragmentShader}
         uniforms={uniforms}
         wireframe={false}
-        side={THREE.DoubleSide}
+        side={THREE.FrontSide}
       />
     </mesh>
   );
@@ -242,6 +245,8 @@ export default function AvantGardeHero() {
      ----------------------------------------------------------------------- */
   useEffect(() => {
     if (typeof window === "undefined") return;
+    // Skip RAF loop and listeners entirely on touch/coarse devices
+    if (window.matchMedia("(pointer: coarse)").matches) return;
 
     let targetX = window.innerWidth / 2;
     let targetY = window.innerHeight / 2;
@@ -315,17 +320,15 @@ export default function AvantGardeHero() {
         gsap.fromTo(
           wordSpans,
           {
-            opacity: 0.12,
-            y: 40,
-            skewX: -12,
-            filter: "blur(5px)",
+            opacity: 0.15,
+            y: 32,
+            skewX: -8,
           },
           {
             opacity: 1,
             y: 0,
             skewX: 0,
-            filter: "blur(0px)",
-            stagger: 0.08,
+            stagger: 0.06,
             ease: "power2.out",
             scrollTrigger: {
               trigger: kineticPinRef.current,
@@ -436,9 +439,9 @@ export default function AvantGardeHero() {
           =================================================================== */}
       <div className="fixed inset-0 z-0 pointer-events-none opacity-45 mix-blend-multiply">
         <Canvas
-          dpr={[1, 1.8]}
+          dpr={[1, 1.5]}
           camera={{ position: [0, 0, 4.2], fov: 45 }}
-          gl={{ antialias: true, alpha: true }}
+          gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
         >
           <ambientLight intensity={0.4} />
           <DistortedMesh mouse={mouseNormCoords} velocity={scrollVelocity} />

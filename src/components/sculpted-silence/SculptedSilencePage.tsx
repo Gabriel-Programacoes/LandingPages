@@ -124,9 +124,9 @@ export default function SculptedSilencePage() {
           src="/sculpted-silence/hero-opening.jpeg"
           alt="Cinematic opening frame"
           draggable={false}
-          className="absolute inset-0 h-full w-full object-cover opacity-30"
-          initial={{ scale: 1.08 }}
-          animate={{ scale: 1, filter: ["brightness(0.85)", "brightness(1)", "brightness(0.9)"] }}
+          className="absolute inset-0 h-full w-full object-cover will-change-transform"
+          initial={{ scale: 1.08, opacity: 0.22 }}
+          animate={{ scale: 1, opacity: 0.3 }}
           transition={{ duration: 8, ease: "easeInOut" }}
         />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.25)_0%,rgba(243,242,238,0.88)_55%,#F3F2EE_100%)]" />
@@ -160,7 +160,7 @@ export default function SculptedSilencePage() {
               src="/sculpted-silence/hero_portrait.jpeg"
               alt="Hero editorial model portrait"
               draggable={false}
-              className="absolute inset-0 h-full w-full object-cover"
+              className="absolute inset-0 h-full w-full object-cover will-change-transform"
               animate={{ y: [0, -18, 0] }}
               transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
             />

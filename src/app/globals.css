@@ -97,7 +97,7 @@
 }
 
 @keyframes nexa-nav-in{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
-@keyframes nexa-hero-in{from{opacity:0;transform:translateY(24px);filter:blur(5px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes nexa-hero-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes nexa-dashboard-in{from{opacity:0;transform:perspective(1300px) rotateX(7deg) translateY(55px) scale(.97)}to{opacity:1;transform:perspective(1300px) rotateX(2deg) translateY(0) scale(1)}}
 @keyframes nexa-orbit-one{to{transform:translate(20px,28px) rotate(38deg) scale(1.08)}}
 @keyframes nexa-orbit-two{to{transform:translate(-24px,-18px) rotate(-8deg) scale(.93)}}
@@ -218,8 +218,9 @@ body {
 }
 
 /* ─── Liquid Glass — Densify ──────────────────────────────────────────────────
-   Keep the lens almost unblurred: the material should bend the composed
-   backdrop, not flatten it into a cloudy panel.
+   .densify-lg uses the cached SVG displacement map for hero/showcase elements;
+   .liquid-glass uses GPU-composited backdrop-filter + specular rim for repeated
+   cards, marquee items, and interactive controls without CPU filter readbacks.
 ───────────────────────────────────────────────────────────────────────────── */
 .densify-lg,
 .liquid-glass {
@@ -229,9 +230,9 @@ body {
   transform: translateZ(0);
   backface-visibility: hidden;
   -webkit-font-smoothing: antialiased;
-  transition-property: box-shadow, border-color, background-color, transform, padding;
-  transition-duration: 700ms;
-  transition-timing-function: cubic-bezier(0.175, 0.885, 0.32, 2.2);
+  transition-property: box-shadow, border-color, background-color, transform;
+  transition-duration: 350ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .densify-lg::before,
@@ -252,12 +253,29 @@ body {
     inset -1px -1px 0 rgba(255, 255, 255, 0.24),
     inset 0 0 0 1px rgba(255, 255, 255, 0.22),
     inset 0 -18px 42px rgba(48, 78, 120, 0.08);
-  mix-blend-mode: screen;
   opacity: 0.86;
 }
 
-.densify-lg::after,
 .liquid-glass::after {
+  content: '';
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.045) 48%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+  -webkit-backdrop-filter: blur(10px) saturate(140%);
+          backdrop-filter: blur(10px) saturate(140%);
+  opacity: 0.92;
+}
+
+.densify-lg::after {
   content: '';
   display: block;
   position: absolute;
@@ -271,8 +289,8 @@ body {
     rgba(255, 255, 255, 0.045) 48%,
     rgba(255, 255, 255, 0.1) 100%
   );
-  -webkit-backdrop-filter: blur(0.85px) saturate(158%) contrast(110%);
-          backdrop-filter: blur(0.85px) saturate(158%) contrast(110%);
+  -webkit-backdrop-filter: blur(1px) saturate(150%) contrast(108%);
+          backdrop-filter: blur(1px) saturate(150%) contrast(108%);
   -webkit-filter: url(#densify-lg);
           filter: url(#densify-lg);
   opacity: 0.9;
@@ -286,13 +304,11 @@ body {
     rgba(255, 255, 255, 0.075) 54%,
     rgba(255, 255, 255, 0.15)
   );
-  -webkit-backdrop-filter: blur(7px) saturate(145%) contrast(104%);
-          backdrop-filter: blur(7px) saturate(145%) contrast(104%);
+  -webkit-backdrop-filter: blur(8px) saturate(145%);
+          backdrop-filter: blur(8px) saturate(145%);
   -webkit-filter: none;
           filter: none;
   opacity: 1;
-  animation: densify-control-breathe 9s ease-in-out infinite;
-  transform-origin: center;
 }
 
 .densify-control::before {
@@ -300,9 +316,17 @@ body {
     linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0 1px, transparent 1px 52%),
     radial-gradient(100% 86% at 18% 8%, rgba(255, 255, 255, 0.24), transparent 34%),
     linear-gradient(155deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.035) 54%, rgba(255, 255, 255, 0.11));
-  background-size: 220% 100%, 160% 160%, 220% 100%;
   opacity: 0.76;
-  animation: densify-control-shimmer 13s ease-in-out infinite;
+}
+
+@media (max-width: 768px), (hover: none) {
+  .densify-lg::after,
+  .orig-lg::after {
+    -webkit-filter: none !important;
+            filter: none !important;
+    -webkit-backdrop-filter: blur(10px) saturate(135%);
+            backdrop-filter: blur(10px) saturate(135%);
+  }
 }
 
 .densify-control > *,

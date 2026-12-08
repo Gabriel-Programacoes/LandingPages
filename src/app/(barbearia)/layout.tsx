@@ -4,14 +4,12 @@ import { Cinzel, Plus_Jakarta_Sans } from "next/font/google";
 const cinzel = Cinzel({
   variable: "--font-valmont-display",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
 const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-valmont-sans",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });
 

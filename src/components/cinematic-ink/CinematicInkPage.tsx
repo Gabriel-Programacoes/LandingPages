@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
 import MiniHubMenu from "@/components/MiniHubMenu";
 
 type SpineBook = {
@@ -47,7 +47,10 @@ const bestsellerLayout = [
 
 export default function CinematicInkPage() {
   const [hoveringBook, setHoveringBook] = useState(false);
-  const [cursor, setCursor] = useState({ x: -200, y: -200 });
+  const cursorX = useMotionValue(-200);
+  const cursorY = useMotionValue(-200);
+  const springX = useSpring(cursorX, { damping: 32, stiffness: 500, mass: 0.25 });
+  const springY = useSpring(cursorY, { damping: 32, stiffness: 500, mass: 0.25 });
   const [activeBook, setActiveBook] = useState<SpineBook | null>(null);
   const [dragLimit, setDragLimit] = useState(0);
   const [spineBooks, setSpineBooks] = useState<SpineBook[]>(fallbackBooks);
@@ -120,14 +123,16 @@ export default function CinematicInkPage() {
   return (
     <main
       className="min-h-screen bg-[#0A0A0A] text-[#E8E3D9] overflow-x-hidden"
-      onMouseMove={(e) => setCursor({ x: e.clientX, y: e.clientY })}
+      onMouseMove={(e) => {
+        cursorX.set(e.clientX - 22);
+        cursorY.set(e.clientY - 22);
+      }}
     >
       <MiniHubMenu />
       <motion.div
         aria-hidden
-        className="fixed z-[100] pointer-events-none hidden md:block mix-blend-difference"
-        animate={{ x: cursor.x - 22, y: cursor.y - 22 }}
-        transition={{ type: "spring", damping: 32, stiffness: 500, mass: 0.25 }}
+        className="fixed z-[100] pointer-events-none hidden md:block mix-blend-difference will-change-transform"
+        style={{ x: springX, y: springY }}
       >
         <div className="text-[#E8E3D9] font-[family-name:var(--font-space-mono-books)] text-xl">
           {hoveringBook ? "[  ]" : "•"}

@@ -9,7 +9,6 @@ const bodoni = Bodoni_Moda({
 const manrope = Manrope({
   variable: "--font-manrope-atelier",
   subsets: ["latin"],
-  weight: ["300", "400", "500"],
   display: "swap",
 });
 

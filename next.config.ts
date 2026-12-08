@@ -14,12 +14,25 @@ const nextConfig: NextConfig = {
   // Strict output for Vercel serverless/edge deployment
   output: "standalone",
 
-  // Image optimization for Unsplash
+  // Automatically tree-shake barrel imports for icon and animation packages
+  experimental: {
+    optimizePackageImports: [
+      "@phosphor-icons/react",
+      "@icons-pack/react-simple-icons",
+      "framer-motion",
+    ],
+  },
+
+  // Image optimization for external assets
   images: {
     remotePatterns: [
       {
         protocol: "https",
         hostname: "images.unsplash.com",
+      },
+      {
+        protocol: "https",
+        hostname: "covers.openlibrary.org",
       },
     ],
   },
