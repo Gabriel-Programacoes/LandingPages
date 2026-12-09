@@ -3,12 +3,30 @@ export type Locale = "en" | "pt-BR" | "es";
 export type ProfileLink = {
   label: string;
   href: string;
-  kind: "email" | "github" | "linkedin";
+  kind: "email" | "github" | "linkedin" | "whatsapp";
 };
 
 export type StackGroup = {
   label: string;
   items: string[];
+};
+
+export type ProductionSystem = {
+  name: string;
+  role: string;
+  period: string;
+  badge: string;
+  impact: string;
+  summary: string;
+  stack: string[];
+};
+
+export type EducationInfo = {
+  heading: string;
+  institution: string;
+  degree: string;
+  period: string;
+  languages: string;
 };
 
 export type ProfileData = {
@@ -31,6 +49,9 @@ export type ProfileData = {
   about: string;
   specialties: string[];
   stack: StackGroup[];
+  productionHeading: string;
+  productionSystems: ProductionSystem[];
+  education: EducationInfo;
   links: ProfileLink[];
 };
 

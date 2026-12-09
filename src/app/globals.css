@@ -2,10 +2,22 @@
 
 /* ─── LegisFlow Brutalista Palette ───────────────────────── */
 :root {
+  --font-editorial: 'Synonym', var(--font-geist-sans), sans-serif;
   --background: #F5F2EC;
   --foreground: #0A0A0A;
   --accent-green: #2D6A4F;
   --border-ink: #0A0A0A;
+}
+
+/* Hide native browser scrollbar on the 3D Spatial Hub while preserving native scroll */
+html.hub-hide-scrollbar,
+html.hub-hide-scrollbar body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+html.hub-hide-scrollbar::-webkit-scrollbar,
+html.hub-hide-scrollbar body::-webkit-scrollbar {
+  display: none;
 }
 
 .nexa-soft {

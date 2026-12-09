@@ -1,5 +1,5 @@
 import { Dictionary, Locale, ProfileData, ProjectCapability, ProjectData } from "./types";
-import { CONTACT_EMAIL } from "@/lib/profile";
+import { CONTACT_EMAIL, CONTACT_WHATSAPP } from "@/lib/profile";
 
 export const CAPABILITY_FILTERS: ProjectCapability[] = [
   "3D",
@@ -288,207 +288,270 @@ export const LOCALIZED_PROFILES: Record<Locale, ProfileData> = {
     name: "Gabriel Henrique A. S. Barbosa",
     shortName: "Gabriel Henrique",
     title: "Full-Stack Developer",
-    location: "Brazil",
-    availability: ["Freelance", "Frontend roles", "Remote collaboration"],
+    location: "Aparecida de Goiânia, GO · Brazil",
+    availability: ["Freelance", "Full-Stack & Frontend roles", "Remote"],
     positioning:
-      "Full-Stack Developer focused on premium frontend experiences, scalable web applications, and workflow automation.",
+      "Full-Stack Developer focused on internal enterprise platforms, authenticated workflows (JWT/RBAC), Windows desktop apps, and process automation.",
     hero: {
       eyebrow: "Portfolio / Full-Stack Developer",
       headline: "Gabriel Henrique",
       subheadline:
-        "Full-Stack Developer building premium frontend experiences, scalable web apps, and workflow automation.",
+        "Full-Stack Developer building enterprise web platforms, Windows desktop apps, and workflow automation.",
       supporting:
-        "TypeScript, Next.js, Node.js, Python, motion-rich interfaces, and production-minded UI systems.",
+        "React, Next.js, TypeScript, Node.js, Python (FastAPI), C#/.NET, PostgreSQL, Docker, and WebGL.",
       primaryCta: "View selected work",
       secondaryCta: "Contact",
       tertiaryCta: "GitHub",
     },
-    bio: "I am a Full-Stack Developer and Information Systems student driven by building scalable web applications and automating workflows. Specializing in the TypeScript ecosystem with Next.js and Node.js, plus Python for practical automation, I bridge complex business rules and seamless user experiences through clean, efficient code.",
+    bio: "I am a Full-Stack Developer and Information Systems student at UFG (Federal University of Goiás) building production web platforms, desktop systems, and automated data pipelines. Working across React, Next.js, TypeScript, Node.js, Python (FastAPI), and C#/.NET, I bridge complex business rules and fast, reliable interfaces.",
     about:
-      "I work across frontend, backend, and automation with a strong bias for interfaces that feel refined, useful, and production-ready. My projects combine visual direction, responsive UI, motion, validation flows, and technical systems that can support real business use.",
+      "Beyond the 10 interactive landing pages above, my day-to-day work centers on internal enterprise systems in production: RBAC/JWT authenticated flows, real-time SignalR/XMPP messaging, PostgreSQL pipelines, and automated test suites (Vitest, Pytest, Playwright).",
     specialties: [
-      "Premium frontend interfaces",
-      "Scalable web applications",
-      "Workflow automation",
-      "WebGL and motion experiments",
-      "Business-rule translation into usable products",
+      "Internal enterprise platforms & dashboards (RBAC/JWT, SignalR)",
+      "Responsive frontend architecture & WebGL/motion craft",
+      "Windows desktop engineering (C# / .NET 10 + React WebView2)",
+      "Backend APIs & automated data pipelines (FastAPI, PostgreSQL, Docker)",
+      "Process automation & automated testing (Vitest, Pytest, Playwright)",
     ],
     stack: [
       {
         label: "Frontend",
-        items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion"],
+        items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Radix UI", "Framer Motion", "Three.js"],
       },
       {
-        label: "Backend",
-        items: ["Node.js", "Server Actions", "Zod", "API workflows"],
+        label: "Backend & Data",
+        items: ["Node.js", "FastAPI", "C# / .NET", "PostgreSQL", "Supabase", "SQLAlchemy", "Prisma", "SignalR", "RBAC / JWT"],
       },
       {
-        label: "Automation",
-        items: ["Python", "Workflow optimization", "Operational scripts"],
-      },
-      {
-        label: "Creative Tech",
-        items: ["Three.js", "React Three Fiber", "WebGL", "Post-processing"],
-      },
-      {
-        label: "Product",
-        items: ["Forms", "Validation", "Conversion flows", "Responsive UI"],
+        label: "Testing, DevOps & Automation",
+        items: ["Python", "Vitest", "Pytest", "Playwright", "Docker", "GitHub Actions", "WebView2", "PowerShell"],
       },
     ],
+    productionHeading: "Production Systems & Experience",
+    productionSystems: [
+      {
+        name: "MetaHub",
+        role: "Frontend Lead · Grupo Meta Contabilidade",
+        period: "Dec 2025 – Present",
+        badge: "Internal Platform · Production",
+        impact: "150+ active users · 1,100+ companies · tripled process throughput (7/h to 23/h)",
+        summary:
+          "Sole frontend developer for an internal operations platform managing 1,700+ legalization and 200+ corporate workflows, integrated with a .NET REST API and real-time SignalR, drag-and-drop Kanban, ECharts/Recharts dashboards, JWT/RBAC, and 35 Vitest/Testing Library test files.",
+        stack: ["Next.js 15", "TypeScript", "shadcn/ui", "SignalR", "RBAC/JWT", "Vitest"],
+      },
+      {
+        name: "Nexo",
+        role: "End-to-End Developer · Grupo Meta Contabilidade",
+        period: "Oct 2026 – Present",
+        badge: "Windows Desktop v1.1.2 · Production",
+        impact: "100+ users across 20+ departments · cut internal response time from 5 min to 1 min",
+        summary:
+          "Built end-to-end internal Windows desktop messenger with React/TypeScript (WebView2), .NET 10 (XMPP/TLS), Velopack auto-updates, custom Openfire plugin, Spark history migration, certificate pinning, and 11 automated test suites.",
+        stack: ["C# / .NET 10", "React", "TypeScript", "WebView2", "XMPP/TLS", "Velopack"],
+      },
+      {
+        name: "LicitaGoias",
+        role: "Full-Stack & Data Pipeline · Personal Product",
+        period: "Jul 2026 – Present",
+        badge: "Web Platform & Automated Pipeline",
+        impact: "Automated PNCP public procurement ingestion · audited /admin observability · 19 Pytest suites",
+        summary:
+          "Web platform and automated pipeline collecting, normalizing, and classifying public procurement tenders (PNCP) in Goiás using FastAPI, SQLAlchemy, Alembic, PostgreSQL/Supabase, Playwright, Docker, and scheduled GitHub Actions.",
+        stack: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Playwright", "Docker", "Pytest"],
+      },
+    ],
+    education: {
+      heading: "Education & Languages",
+      institution: "Universidade Federal de Goiás (UFG)",
+      degree: "B.Sc. in Information Systems",
+      period: "Mar 2024 – Nov 2029 (Expected)",
+      languages: "Portuguese (Native) / English (Advanced)",
+    },
     links: [
-      {
-        label: "Email",
-        href: `mailto:${CONTACT_EMAIL}`,
-        kind: "email",
-      },
-      {
-        label: "GitHub",
-        href: "https://github.com/Gabriel-Programacoes",
-        kind: "github",
-      },
-      {
-        label: "LinkedIn",
-        href: "https://www.linkedin.com/in/ghalvess/",
-        kind: "linkedin",
-      },
+      { label: "Email", href: `mailto:${CONTACT_EMAIL}`, kind: "email" },
+      { label: "WhatsApp", href: CONTACT_WHATSAPP, kind: "whatsapp" },
+      { label: "GitHub", href: "https://github.com/Gabriel-Programacoes", kind: "github" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/ghalvess/", kind: "linkedin" },
     ],
   },
   "pt-BR": {
     name: "Gabriel Henrique A. S. Barbosa",
     shortName: "Gabriel Henrique",
     title: "Desenvolvedor Full-Stack",
-    location: "Brasil",
-    availability: ["Projetos Freelance", "Vagas Frontend", "Trabalho Remoto"],
+    location: "Aparecida de Goiânia, GO · Brasil",
+    availability: ["Freelance", "Vagas Full-Stack & Frontend", "Remoto"],
     positioning:
-      "Desenvolvedor Full-Stack focado em experiências frontend premium, aplicações web escaláveis e automação de processos.",
+      "Desenvolvedor Full-Stack com foco em plataformas empresariais internas, fluxos autenticados (JWT/RBAC), aplicações desktop Windows e automação de processos.",
     hero: {
       eyebrow: "Portfólio / Desenvolvedor Full-Stack",
       headline: "Gabriel Henrique",
       subheadline:
-        "Desenvolvedor Full-Stack focado em experiências frontend premium, aplicações web escaláveis e automação de fluxos.",
+        "Desenvolvedor Full-Stack construindo plataformas empresariais, apps desktop Windows e automação de processos.",
       supporting:
-        "TypeScript, Next.js, Node.js, Python, interfaces com motion refinado e sistemas de UI pensados para produção.",
+        "React, Next.js, TypeScript, Node.js, Python (FastAPI), C#/.NET, PostgreSQL, Docker e WebGL.",
       primaryCta: "Ver projetos selecionados",
       secondaryCta: "Contato",
       tertiaryCta: "GitHub",
     },
-    bio: "Sou Desenvolvedor Full-Stack e estudante de Sistemas de Informação, motivado pela construção de aplicações web escaláveis e automação de processos. Especializado no ecossistema TypeScript com Next.js e Node.js, somado ao Python para automações práticas, conecto regras de negócio complexas a experiências fluidas por meio de código limpo e eficiente.",
+    bio: "Sou Desenvolvedor Full-Stack e graduando em Sistemas de Informação pela UFG (Universidade Federal de Goiás), construindo plataformas web em produção, aplicações desktop e pipelines automatizados. Atuo com React, Next.js, TypeScript, Node.js, Python (FastAPI) e C#/.NET conectando regras de negócio complexas a interfaces rápidas e confiáveis.",
     about:
-      "Atuo em frontend, backend e automação com forte compromisso com interfaces refinadas, intuitivas e prontas para ambiente de produção. Meus projetos combinam direção visual, UI responsiva, motion, fluxos de validação e arquitetura técnica preparada para resolver problemas reais de negócio.",
+      "Além das 10 landing pages interativas acima, meu foco diário está em sistemas internos em produção: autenticação JWT/RBAC, comunicação em tempo real com SignalR e XMPP, pipelines PostgreSQL e suítes de testes automatizados (Vitest, Pytest, Playwright).",
     specialties: [
-      "Interfaces frontend de alto padrão",
-      "Aplicações web escaláveis",
-      "Automação de fluxos e rotinas",
-      "Experiências com WebGL e motion",
-      "Tradução de regras de negócio em produtos",
+      "Plataformas empresariais internas e dashboards (RBAC/JWT, SignalR)",
+      "Arquitetura frontend responsiva e experiências WebGL/motion",
+      "Engenharia desktop Windows (C# / .NET 10 + React WebView2)",
+      "APIs backend e pipelines automatizados (FastAPI, PostgreSQL, Docker)",
+      "Automação operacional e testes automatizados (Vitest, Pytest, Playwright)",
     ],
     stack: [
       {
         label: "Frontend",
-        items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion"],
+        items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Radix UI", "Framer Motion", "Three.js"],
       },
       {
-        label: "Backend",
-        items: ["Node.js", "Server Actions", "Zod", "Workflows de API"],
+        label: "Backend & Dados",
+        items: ["Node.js", "FastAPI", "C# / .NET", "PostgreSQL", "Supabase", "SQLAlchemy", "Prisma", "SignalR", "RBAC / JWT"],
       },
       {
-        label: "Automação",
-        items: ["Python", "Otimização de fluxos", "Scripts operacionais"],
-      },
-      {
-        label: "Tech Criativa",
-        items: ["Three.js", "React Three Fiber", "WebGL", "Pós-processamento"],
-      },
-      {
-        label: "Produto",
-        items: ["Formulários", "Validação", "Fluxos de conversão", "UI responsiva"],
+        label: "Testes, DevOps & Automação",
+        items: ["Python", "Vitest", "Pytest", "Playwright", "Docker", "GitHub Actions", "WebView2", "PowerShell"],
       },
     ],
+    productionHeading: "Sistemas em Produção & Experiência",
+    productionSystems: [
+      {
+        name: "MetaHub",
+        role: "Frontend Exclusivo · Grupo Meta Contabilidade",
+        period: "Dez. 2025 – Presente",
+        badge: "Plataforma Interna · Produção",
+        impact: "150+ usuários ativos · 1.100+ empresas · triplicou abertura de processos (7/h para 23/h)",
+        summary:
+          "Desenvolvimento e manutenção exclusiva do frontend da plataforma interna (1.700+ processos de legalização e 200+ societários), integrada à API REST .NET e tempo real via SignalR, Kanban drag-and-drop, dashboards ECharts/Recharts, JWT/RBAC e 35 arquivos de testes com Vitest.",
+        stack: ["Next.js 15", "TypeScript", "shadcn/ui", "SignalR", "RBAC/JWT", "Vitest"],
+      },
+      {
+        name: "Nexo",
+        role: "Desenvolvedor Ponta a Ponta · Grupo Meta Contabilidade",
+        period: "Out. 2026 – Presente",
+        badge: "Desktop Windows v1.1.2 · Produção",
+        impact: "100+ usuários em 20+ departamentos · reduziu atendimento interno de 5 min para 1 min",
+        summary:
+          "Cliente desktop interno de mensagens para Windows em produção com React/TypeScript (WebView2), .NET 10 (XMPP/TLS), Velopack, plugin Openfire, migração do Spark, certificate pinning e 11 suítes de testes automatizados.",
+        stack: ["C# / .NET 10", "React", "TypeScript", "WebView2", "XMPP/TLS", "Velopack"],
+      },
+      {
+        name: "LicitaGoias",
+        role: "Full-Stack & Pipeline de Dados · Projeto Autoral",
+        period: "Jul. 2026 – Presente",
+        badge: "Plataforma Web & Pipeline",
+        impact: "Coleta e classificação automática PNCP · painel /admin auditado · 19 arquivos Pytest",
+        summary:
+          "Plataforma web e pipeline automatizado para coletar, normalizar e classificar licitações públicas (PNCP) em Goiás com FastAPI, SQLAlchemy, Alembic, PostgreSQL/Supabase, Playwright, Docker e sincronização via GitHub Actions.",
+        stack: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Playwright", "Docker", "Pytest"],
+      },
+    ],
+    education: {
+      heading: "Formação & Idiomas",
+      institution: "Universidade Federal de Goiás (UFG)",
+      degree: "Bacharelado em Sistemas de Informação",
+      period: "Mar. 2024 – Nov. 2029 (Previsão)",
+      languages: "Português (Nativo) / Inglês (Avançado)",
+    },
     links: [
-      {
-        label: "E-mail",
-        href: `mailto:${CONTACT_EMAIL}`,
-        kind: "email",
-      },
-      {
-        label: "GitHub",
-        href: "https://github.com/Gabriel-Programacoes",
-        kind: "github",
-      },
-      {
-        label: "LinkedIn",
-        href: "https://www.linkedin.com/in/ghalvess/",
-        kind: "linkedin",
-      },
+      { label: "E-mail", href: `mailto:${CONTACT_EMAIL}`, kind: "email" },
+      { label: "WhatsApp", href: CONTACT_WHATSAPP, kind: "whatsapp" },
+      { label: "GitHub", href: "https://github.com/Gabriel-Programacoes", kind: "github" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/ghalvess/", kind: "linkedin" },
     ],
   },
   es: {
     name: "Gabriel Henrique A. S. Barbosa",
     shortName: "Gabriel Henrique",
     title: "Desarrollador Full-Stack",
-    location: "Brasil",
-    availability: ["Proyectos freelance", "Puestos frontend", "Colaboración remota"],
+    location: "Aparecida de Goiânia, GO · Brasil",
+    availability: ["Freelance", "Puestos Full-Stack & Frontend", "Remoto"],
     positioning:
-      "Desarrollador Full-Stack especializado en experiencias frontend de alto nivel, aplicaciones web escalables y automatización de procesos.",
+      "Desarrollador Full-Stack enfocado en plataformas empresariales internas, flujos autenticados (JWT/RBAC), aplicaciones desktop Windows y automatización de procesos.",
     hero: {
       eyebrow: "Portafolio / Desarrollador Full-Stack",
       headline: "Gabriel Henrique",
       subheadline:
-        "Desarrollador Full-Stack que crea experiencias frontend de alto nivel, aplicaciones web escalables y automatización de procesos.",
+        "Desarrollador Full-Stack creando plataformas empresariales, apps desktop Windows y automatización de procesos.",
       supporting:
-        "TypeScript, Next.js, Node.js, Python, interfaces con animación cuidada y sistemas de UI preparados para producción.",
+        "React, Next.js, TypeScript, Node.js, Python (FastAPI), C#/.NET, PostgreSQL, Docker y WebGL.",
       primaryCta: "Ver proyectos seleccionados",
       secondaryCta: "Contacto",
       tertiaryCta: "GitHub",
     },
-    bio: "Soy desarrollador Full-Stack y estudiante de Sistemas de Información. Me motiva construir aplicaciones web escalables y automatizar procesos. Trabajo principalmente con el ecosistema TypeScript —Next.js y Node.js— y utilizo Python para automatizaciones prácticas. Conecto reglas de negocio complejas con experiencias fluidas mediante código limpio y eficiente.",
+    bio: "Soy Desarrollador Full-Stack y estudiante de Sistemas de Información en la UFG (Universidad Federal de Goiás), construyendo plataformas web en producción, sistemas desktop y pipelines automatizados con React, Next.js, TypeScript, Node.js, Python (FastAPI) y C#/.NET.",
     about:
-      "Trabajo en frontend, backend y automatización, con especial atención a interfaces refinadas, útiles y preparadas para producción. Mis proyectos combinan dirección visual, UI adaptable, animación, flujos de validación y sistemas técnicos capaces de resolver necesidades reales de negocio.",
+      "Más allá de las 10 landing pages interactivas, mi trabajo diario se centra en sistemas internos en producción: autenticación JWT/RBAC, tiempo real con SignalR y XMPP, pipelines PostgreSQL y suites de pruebas automatizadas (Vitest, Pytest, Playwright).",
     specialties: [
-      "Interfaces frontend de alto nivel",
-      "Aplicaciones web escalables",
-      "Automatización de procesos",
-      "Experiencias con WebGL y motion",
-      "Conversión de reglas de negocio en productos usables",
+      "Plataformas empresariales internas y dashboards (RBAC/JWT, SignalR)",
+      "Arquitectura frontend responsiva y experiencias WebGL/motion",
+      "Ingeniería desktop Windows (C# / .NET 10 + React WebView2)",
+      "APIs backend y pipelines de datos (FastAPI, PostgreSQL, Docker)",
+      "Automatización de procesos y pruebas automatizadas (Vitest, Pytest, Playwright)",
     ],
     stack: [
       {
         label: "Frontend",
-        items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Framer Motion"],
+        items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "shadcn/ui", "Radix UI", "Framer Motion", "Three.js"],
       },
       {
-        label: "Backend",
-        items: ["Node.js", "Server Actions", "Zod", "Flujos de API"],
+        label: "Backend y Datos",
+        items: ["Node.js", "FastAPI", "C# / .NET", "PostgreSQL", "Supabase", "SQLAlchemy", "Prisma", "SignalR", "RBAC / JWT"],
       },
       {
-        label: "Automatización",
-        items: ["Python", "Optimización de flujos", "Scripts operativos"],
-      },
-      {
-        label: "Tecnología creativa",
-        items: ["Three.js", "React Three Fiber", "WebGL", "Posprocesamiento"],
-      },
-      {
-        label: "Producto",
-        items: ["Formularios", "Validación", "Flujos de conversión", "UI adaptable"],
+        label: "Pruebas, DevOps y Automatización",
+        items: ["Python", "Vitest", "Pytest", "Playwright", "Docker", "GitHub Actions", "WebView2", "PowerShell"],
       },
     ],
+    productionHeading: "Sistemas en Producción y Experiencia",
+    productionSystems: [
+      {
+        name: "MetaHub",
+        role: "Frontend Exclusivo · Grupo Meta Contabilidade",
+        period: "Dic. 2025 – Presente",
+        badge: "Plataforma Interna · Producción",
+        impact: "150+ usuarios activos · 1.100+ empresas · triplicó la apertura de procesos (7/h a 23/h)",
+        summary:
+          "Desarrollo y mantenimiento exclusivo del frontend interno (1.700+ procesos de legalización y 200+ societarios), integrado a API REST .NET y tiempo real con SignalR, Kanban drag-and-drop, dashboards ECharts/Recharts, JWT/RBAC y 35 archivos Vitest.",
+        stack: ["Next.js 15", "TypeScript", "shadcn/ui", "SignalR", "RBAC/JWT", "Vitest"],
+      },
+      {
+        name: "Nexo",
+        role: "Desarrollador End-to-End · Grupo Meta Contabilidade",
+        period: "Oct. 2026 – Presente",
+        badge: "Desktop Windows v1.1.2 · Producción",
+        impact: "100+ usuarios en 20+ departamentos · redujo atención interna de 5 min a 1 min",
+        summary:
+          "Cliente desktop interno de mensajería para Windows en producción con React/TypeScript (WebView2), .NET 10 (XMPP/TLS), Velopack, plugin Openfire, migración de Spark, certificate pinning y 11 suites de pruebas.",
+        stack: ["C# / .NET 10", "React", "TypeScript", "WebView2", "XMPP/TLS", "Velopack"],
+      },
+      {
+        name: "LicitaGoias",
+        role: "Full-Stack y Pipeline de Datos · Proyecto Propio",
+        period: "Jul. 2026 – Presente",
+        badge: "Plataforma Web y Pipeline",
+        impact: "Recolección y clasificación automática PNCP · panel /admin auditado · 19 suites Pytest",
+        summary:
+          "Plataforma web y pipeline automatizado para recolectar, normalizar y clasificar licitaciones públicas (PNCP) en Goiás con FastAPI, SQLAlchemy, Alembic, PostgreSQL/Supabase, Playwright, Docker y GitHub Actions.",
+        stack: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Playwright", "Docker", "Pytest"],
+      },
+    ],
+    education: {
+      heading: "Formación e Idiomas",
+      institution: "Universidade Federal de Goiás (UFG)",
+      degree: "Grado en Sistemas de Información",
+      period: "Mar. 2024 – Nov. 2029 (Previsto)",
+      languages: "Portugués (Nativo) / Inglés (Avanzado)",
+    },
     links: [
-      {
-        label: "Correo",
-        href: `mailto:${CONTACT_EMAIL}`,
-        kind: "email",
-      },
-      {
-        label: "GitHub",
-        href: "https://github.com/Gabriel-Programacoes",
-        kind: "github",
-      },
-      {
-        label: "LinkedIn",
-        href: "https://www.linkedin.com/in/ghalvess/",
-        kind: "linkedin",
-      },
+      { label: "Correo", href: `mailto:${CONTACT_EMAIL}`, kind: "email" },
+      { label: "WhatsApp", href: CONTACT_WHATSAPP, kind: "whatsapp" },
+      { label: "GitHub", href: "https://github.com/Gabriel-Programacoes", kind: "github" },
+      { label: "LinkedIn", href: "https://www.linkedin.com/in/ghalvess/", kind: "linkedin" },
     ],
   },
 };
