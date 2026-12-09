@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, initial-scale=1.0" />
+  <title>Stories dos Destaques — @gabrielalves.fdev (1080x1920)</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=synonym@400,500,600,700&display=swap" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050507;
+      --surface: #0e1015;
+      --paper: #f3f4f0;
+      --ink-light: #f4f5f8;
+      --ink-dark: #07080b;
+      --muted-dark: #8c93a3;
+      --muted-light: #565c68;
+      --line-dark: rgba(255, 255, 255, 0.12);
+      --line-light: rgba(7, 8, 11, 0.14);
+      --accent: #d7ff3f;
+      --font-display: 'Synonym', system-ui, sans-serif;
+      --font-sans: 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #14161c;
+      font-family: var(--font-sans);
+      padding: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      justify-content: center;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.export-single {
+      padding: 0;
+      margin: 0;
+      gap: 0;
+      overflow: hidden;
+      background: var(--bg);
+    }
+    body.export-single .story { display: none; }
+    body.export-single .story.is-target { display: flex; }
+
+    .story {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 195px 72px 215px;
+      flex-shrink: 0;
+    }
+
+    /* Ultra-subtle film grain (editorial print texture, zero blur) */
+    .story::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      z-index: 20;
+    }
+
+    .story.is-dark {
+      background: var(--bg);
+      color: var(--ink-light);
+    }
+    .story.is-paper {
+      background: var(--paper);
+      color: var(--ink-dark);
+    }
+
+    /* Editorial Top Bar (respects Instagram Story header safe zone) */
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--line-dark);
+      font-family: var(--font-mono);
+      font-size: 20px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted-dark);
+      position: relative;
+      z-index: 5;
+    }
+    .story.is-paper .masthead {
+      border-bottom-color: var(--line-light);
+      color: var(--muted-light);
+    }
+    .masthead-accent {
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .story.is-paper .masthead-accent {
+      color: var(--ink-dark);
+      background: var(--accent);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .colophon {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 24px;
+      border-top: 1px solid var(--line-dark);
+      font-family: var(--font-mono);
+      font-size: 19px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted-dark);
+      position: relative;
+      z-index: 5;
+    }
+    .story.is-paper .colophon {
+      border-top-color: var(--line-light);
+      color: var(--muted-light);
+    }
+
+    /* Dedicated Instagram Link Sticker Cue (clean, uncrowded) */
+    .sticker-dock {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 28px 36px;
+      border: 1.5px dashed rgba(215, 255, 63, 0.36);
+      border-radius: 28px;
+      background: rgba(215, 255, 63, 0.035);
+      text-align: center;
+      position: relative;
+      z-index: 5;
+    }
+    .sticker-dock-label {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .sticker-dock-hint {
+      font-size: 22px;
+      color: var(--muted-dark);
+    }
+
+    /* ============================================================
+       STORY 01 — PROJETOS (Exhibition Contact Sheet)
+       ============================================================ */
+    .s1-bg-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 108px 108px;
+      pointer-events: none;
+    }
+    .s1-hero {
+      margin-top: 38px;
+      position: relative;
+      z-index: 5;
+    }
+    .s1-display {
+      font-family: var(--font-display);
+      font-size: 132px;
+      font-weight: 700;
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+    }
+    .s1-display .lime { color: var(--accent); }
+    .s1-lead {
+      margin-top: 24px;
+      font-size: 29px;
+      line-height: 1.38;
+      color: var(--muted-dark);
+      max-width: 780px;
+    }
+
+    .exhibition-stack {
+      position: relative;
+      height: 760px;
+      margin: 28px 0 24px;
+      z-index: 5;
+    }
+    .plate {
+      position: absolute;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #0d0f14;
+      box-shadow: 0 32px 72px rgba(0, 0, 0, 0.72);
+    }
+    .plate img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .plate-tag {
+      position: absolute;
+      bottom: 16px;
+      left: 16px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(5, 5, 7, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-family: var(--font-mono);
+      font-size: 17px;
+      letter-spacing: 0.12em;
+      color: var(--ink-light);
+      text-transform: uppercase;
+    }
+    .plate-tag b { color: var(--accent); margin-right: 8px; }
+
+    .plate-1 {
+      top: 0;
+      left: 0;
+      width: 640px;
+      height: 400px;
+      z-index: 2;
+    }
+    .plate-2 {
+      top: 175px;
+      right: 0;
+      width: 570px;
+      height: 360px;
+      z-index: 3;
+      border-color: rgba(215, 255, 63, 0.35);
+    }
+    .plate-2 .plate-tag {
+      left: auto;
+      right: 16px;
+    }
+    .plate-3 {
+      bottom: 0;
+      left: 56px;
+      width: 590px;
+      height: 350px;
+      z-index: 4;
+    }
+    .plate-3 .plate-tag {
+      top: 16px;
+      right: 16px;
+      bottom: auto;
+      left: auto;
+    }
+
+    /* ============================================================
+       STORY 02 — SISTEMAS (Architectural Index / Production Ledger)
+       ============================================================ */
+    .s2-watermark {
+      position: absolute;
+      right: -28px;
+      top: 250px;
+      font-family: var(--font-display);
+      font-size: 460px;
+      font-weight: 700;
+      line-height: 0.8;
+      color: rgba(215, 255, 63, 0.055);
+      letter-spacing: -0.06em;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .s2-hero {
+      margin-top: 34px;
+      position: relative;
+      z-index: 5;
+    }
+    .s2-display {
+      font-family: var(--font-display);
+      font-size: 122px;
+      font-weight: 700;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+    }
+    .s2-display .lime { color: var(--accent); }
+    .s2-sub {
+      margin-top: 24px;
+      font-size: 29px;
+      line-height: 1.4;
+      color: var(--muted-dark);
+      max-width: 780px;
+    }
+
+    .ledger {
+      position: relative;
+      z-index: 5;
+      margin: 26px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .ledger-row {
+      display: grid;
+      grid-template-columns: 84px 1fr;
+      gap: 24px;
+      padding: 40px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      align-items: start;
+    }
+    .ledger-num {
+      font-family: var(--font-mono);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--accent);
+      padding-top: 8px;
+    }
+    .ledger-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .ledger-name {
+      font-family: var(--font-display);
+      font-size: 56px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1;
+      color: var(--ink-light);
+    }
+    .ledger-status {
+      font-family: var(--font-mono);
+      font-size: 17px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .ledger-desc {
+      margin-top: 14px;
+      font-size: 27px;
+      line-height: 1.38;
+      color: var(--muted-dark);
+    }
+
+    /* ============================================================
+       STORY 03 — SOBRE (Editorial Monograph Cover — Light Paper)
+       ============================================================ */
+    .s3-body {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      flex: 1;
+      gap: 44px;
+    }
+    .s3-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted-light);
+    }
+    .s3-manifesto {
+      font-family: var(--font-display);
+      font-size: 126px;
+      font-weight: 700;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      color: var(--ink-dark);
+    }
+    .s3-hl {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--ink-dark);
+      padding: 0 22px 6px;
+      border-radius: 18px;
+      margin: 4px 0;
+    }
+    .s3-bio-grid {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 40px;
+      padding-top: 36px;
+      border-top: 2px solid var(--ink-dark);
+      align-items: start;
+    }
+    .s3-bio {
+      font-size: 30px;
+      line-height: 1.44;
+      color: #262930;
+      font-weight: 400;
+    }
+    .s3-bio strong {
+      color: var(--ink-dark);
+      font-weight: 600;
+    }
+    .s3-facts {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      border-left: 1px solid var(--line-light);
+      padding-left: 28px;
+    }
+    .s3-fact-k {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted-light);
+      margin-bottom: 4px;
+    }
+    .s3-fact-v {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--ink-dark);
+      line-height: 1.1;
+    }
+    .s3-stack-bar {
+      display: flex;
+      justify-content: space-between;
+      padding: 22px 28px;
+      background: var(--ink-dark);
+      color: var(--ink-light);
+      border-radius: 22px;
+      font-family: var(--font-mono);
+      font-size: 20px;
+      letter-spacing: 0.08em;
+    }
+    .s3-stack-bar span { color: var(--accent); }
+
+    /* ============================================================
+       STORY 04 — ORÇAMENTO (Swiss High-Contrast Poster)
+       ============================================================ */
+    .s4-hero-block {
+      position: relative;
+      z-index: 5;
+      background: var(--accent);
+      color: var(--ink-dark);
+      border-radius: 36px;
+      padding: 64px 56px 58px;
+      margin-top: 32px;
+    }
+    .s4-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: var(--ink-dark);
+      color: var(--accent);
+      margin-bottom: 34px;
+    }
+    .s4-display {
+      font-family: var(--font-display);
+      font-size: 118px;
+      font-weight: 700;
+      line-height: 0.92;
+      letter-spacing: -0.04em;
+    }
+    .s4-sub {
+      margin-top: 28px;
+      font-size: 29px;
+      line-height: 1.38;
+      color: rgba(7, 8, 11, 0.78);
+      font-weight: 500;
+    }
+
+    .s4-process {
+      position: relative;
+      z-index: 5;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin: 34px 0 28px;
+    }
+    .s4-step {
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+    }
+    .s4-step-num {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .s4-step-title {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--ink-light);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+    .s4-step-desc {
+      font-size: 22px;
+      line-height: 1.35;
+      color: var(--muted-dark);
+    }
+
+    .s4-direct {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .s4-email {
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 21px;
+      letter-spacing: 0.06em;
+      color: var(--muted-dark);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STORY 01: PROJETOS -->
+  <section class="story is-dark" data-story="story-1">
+    <div class="s1-bg-grid"></div>
+    <header class="masthead">
+      <span>GABRIEL HENRIQUE</span>
+      <span class="masthead-accent">01 · PROJETOS</span>
+    </header>
+
+    <div class="s1-hero">
+      <h1 class="s1-display">Obra<br /><span class="lime">viva.</span></h1>
+      <p class="s1-lead">Landing pages autorais, direção de arte e interfaces 3D pensadas para converter — nunca template pronto.</p>
+    </div>
+
+    <div class="exhibition-stack">
+      <div class="plate plate-1">
+        <img src="../../public/previews/valmont.png" alt="Valmont" />
+        <span class="plate-tag"><b>01</b> Valmont</span>
+      </div>
+      <div class="plate plate-2">
+        <img src="../../public/previews/lexdossier.png" alt="LexDossier" />
+        <span class="plate-tag"><b>02</b> LexDossier</span>
+      </div>
+      <div class="plate plate-3">
+        <img src="../../public/previews/sculptedsilence.png" alt="Sculpted Silence" />
+        <span class="plate-tag"><b>03</b> Sculpted Silence</span>
+      </div>
+    </div>
+
+    <div class="sticker-dock">
+      <span class="sticker-dock-label">EXPLORE OS 10 PROJETOS NA GALERIA 3D</span>
+      <span class="sticker-dock-hint">Toque no link para navegar ao vivo</span>
+    </div>
+
+    <footer class="colophon">
+      <span>@gabrielalves.fdev</span>
+      <span>landingpages-hub.vercel.app</span>
+    </footer>
+  </section>
+
+  <!-- STORY 02: SISTEMAS -->
+  <section class="story is-dark" data-story="story-2">
+    <div class="s1-bg-grid"></div>
+    <div class="s2-watermark">03</div>
+
+    <header class="masthead">
+      <span>GABRIEL HENRIQUE</span>
+      <span class="masthead-accent">02 · SISTEMAS</span>
+    </header>
+
+    <div class="s2-hero">
+      <h1 class="s2-display">Além da<br /><span class="lime">fachada.</span></h1>
+      <p class="s2-sub">Arquitetura, backend e software real rodando em produção todos os dias.</p>
+    </div>
+
+    <div class="ledger">
+      <div class="ledger-row">
+        <span class="ledger-num">01</span>
+        <div>
+          <div class="ledger-top">
+            <h2 class="ledger-name">Nexo</h2>
+            <span class="ledger-status">● PRODUÇÃO</span>
+          </div>
+          <p class="ledger-desc">Plataforma de atendimento, protocolos e roteamento operacional sob medida.</p>
+        </div>
+      </div>
+
+      <div class="ledger-row">
+        <span class="ledger-num">02</span>
+        <div>
+          <div class="ledger-top">
+            <h2 class="ledger-name">MetaHub</h2>
+            <span class="ledger-status">● PRODUÇÃO</span>
+          </div>
+          <p class="ledger-desc">Sistema interno de gestão técnica, automação e controle operacional.</p>
+        </div>
+      </div>
+
+      <div class="ledger-row">
+        <span class="ledger-num">03</span>
+        <div>
+          <div class="ledger-top">
+            <h2 class="ledger-name">Tem Feira?</h2>
+            <span class="ledger-status">temfeira.app.br</span>
+          </div>
+          <p class="ledger-desc">108 feiras em tempo real em Goiânia e Aparecida — status ao vivo e rota 1 toque.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sticker-dock">
+      <span class="sticker-dock-label">TESTE O TEM FEIRA? AO VIVO</span>
+      <span class="sticker-dock-hint">Produto real em produção no navegador</span>
+    </div>
+
+    <footer class="colophon">
+      <span>@gabrielalves.fdev</span>
+      <span>ENGENHARIA DE PRODUTO</span>
+    </footer>
+  </section>
+
+  <!-- STORY 03: SOBRE (Editorial Light Monograph) -->
+  <section class="story is-paper" data-story="story-3">
+    <header class="masthead">
+      <span>GABRIEL HENRIQUE</span>
+      <span class="masthead-accent">03 · SOBRE</span>
+    </header>
+
+    <div class="s3-body">
+      <div class="s3-eyebrow">ENGENHARIA DE SOFTWARE · DESIGN DE INTERFACE</div>
+      <h1 class="s3-manifesto">
+        Design que<br />
+        <span class="s3-hl">vende.</span><br />
+        Código que<br />
+        sustenta.
+      </h1>
+
+      <div class="s3-bio-grid">
+        <p class="s3-bio">
+          Sou <strong>Gabriel Henrique</strong>, desenvolvedor full-stack focado em produtos digitais de alto acabamento. Uno direção de arte, performance e engenharia limpa — do primeiro esboço ao deploy em produção.
+        </p>
+        <div class="s3-facts">
+          <div>
+            <div class="s3-fact-k">BASE</div>
+            <div class="s3-fact-v">Goiânia, BR</div>
+          </div>
+          <div>
+            <div class="s3-fact-k">FORMAÇÃO</div>
+            <div class="s3-fact-v">UFG</div>
+          </div>
+          <div>
+            <div class="s3-fact-k">ATUAÇÃO</div>
+            <div class="s3-fact-v">Remoto · Global</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s3-stack-bar">
+        <span>STACK</span>
+        <div>Next.js · TypeScript · Three.js · Go · Postgres</div>
+      </div>
+    </div>
+
+    <footer class="colophon">
+      <span>@gabrielalves.fdev</span>
+      <span>MONOGRAFIA · 2026</span>
+    </footer>
+  </section>
+
+  <!-- STORY 04: ORÇAMENTO (Swiss Conversion Poster) -->
+  <section class="story is-dark" data-story="story-4">
+    <div class="s1-bg-grid"></div>
+    <header class="masthead">
+      <span>GABRIEL HENRIQUE</span>
+      <span class="masthead-accent">04 · ORÇAMENTO</span>
+    </header>
+
+    <div class="s4-hero-block">
+      <span class="s4-badge">AGENDA ABERTA · PROJETOS SOB MEDIDA</span>
+      <h1 class="s4-display">Vamos tirar<br />seu projeto<br />do papel.</h1>
+      <p class="s4-sub">Landing pages de alta conversão, portfólios autorais e sistemas web completos.</p>
+    </div>
+
+    <div class="s4-process">
+      <div class="s4-step">
+        <div class="s4-step-num">01</div>
+        <div class="s4-step-title">Briefing</div>
+        <div class="s4-step-desc">Alinhamento direto de objetivo e prazo.</div>
+      </div>
+      <div class="s4-step">
+        <div class="s4-step-num">02</div>
+        <div class="s4-step-title">Direção</div>
+        <div class="s4-step-desc">Identidade visual e protótipo sob medida.</div>
+      </div>
+      <div class="s4-step">
+        <div class="s4-step-num">03</div>
+        <div class="s4-step-title">Produção</div>
+        <div class="s4-step-desc">Código rápido, responsivo e no ar.</div>
+      </div>
+    </div>
+
+    <div class="s4-direct">
+      <div class="sticker-dock">
+        <span class="sticker-dock-label">CONVERSAR NO WHATSAPP</span>
+        <span class="sticker-dock-hint">Ou envie "PROJETO" direto na DM</span>
+      </div>
+      <div class="s4-email">gabrielbarbosa.fdev@gmail.com</div>
+    </div>
+
+    <footer class="colophon">
+      <span>@gabrielalves.fdev</span>
+      <span>RESPOSTA NO MESMO DIA</span>
+    </footer>
+  </section>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const target = params.get("story");
+    if (target) {
+      document.body.classList.add("export-single");
+      const el = document.querySelector(`[data-story="${target}"]`);
+      if (el) el.classList.add("is-target");
+    }
+  </script>
+</body>
+</html>
