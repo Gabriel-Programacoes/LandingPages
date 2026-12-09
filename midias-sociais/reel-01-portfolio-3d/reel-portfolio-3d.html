@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, initial-scale=1.0" />
+  <title>Gabriel Henrique — Showreel Portfólio 3D (1080x1920, 15s)</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=synonym@400,500,600,700&display=swap" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #050507;
+      --paper: #f3f4f0;
+      --ink-light: #f4f5f8;
+      --ink-dark: #07080b;
+      --muted: #8c93a3;
+      --accent: #d7ff3f;
+      --font-display: 'Synonym', system-ui, sans-serif;
+      --font-sans: 'Inter', system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: var(--bg);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #stage {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      opacity: 0;
+      will-change: transform, opacity;
+    }
+
+    .arch-grid {
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+      background-size: 108px 108px;
+    }
+
+    /* Fixed Editorial Chrome (respects TikTok/Reels safe zones) */
+    #hud-top {
+      position: absolute;
+      top: 190px;
+      left: 72px;
+      right: 72px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      font-family: var(--font-mono);
+      font-size: 20px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      z-index: 40;
+    }
+    #hud-top.is-light {
+      border-bottom-color: rgba(7, 8, 11, 0.16);
+      color: #565c68;
+    }
+    #hud-tag { color: var(--accent); font-weight: 700; }
+    #hud-top.is-light #hud-tag {
+      color: var(--ink-dark);
+      background: var(--accent);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    #progress-bar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 8px;
+      width: 0%;
+      background: var(--accent);
+      z-index: 45;
+    }
+
+    /* ================= SCENE 1: HOOK (0.0s - 2.6s) ================= */
+    #scene-1 {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 240px 72px 360px;
+      background-color: var(--bg);
+      color: var(--ink-light);
+    }
+    .s1-kicker {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 34px;
+    }
+    .s1-display {
+      font-family: var(--font-display);
+      font-size: 136px;
+      font-weight: 700;
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+    }
+    .mask { overflow: hidden; padding-bottom: 10px; }
+    .line { display: block; }
+    .strike-wrap {
+      position: relative;
+      display: inline-block;
+      color: rgba(244, 245, 248, 0.42);
+    }
+    .strike-line {
+      position: absolute;
+      left: -10px;
+      right: -10px;
+      top: 54%;
+      height: 14px;
+      background: var(--accent);
+      border-radius: 999px;
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+    .s1-sub {
+      margin-top: 46px;
+      font-size: 34px;
+      line-height: 1.38;
+      color: var(--muted);
+      max-width: 780px;
+    }
+
+    /* ================= SCENE 2: 3D SPATIAL GALLERY (2.6s - 7.4s) ================= */
+    #scene-2 {
+      background-color: var(--bg);
+      color: var(--ink-light);
+      perspective: 1450px;
+      perspective-origin: 50% 48%;
+      overflow: hidden;
+    }
+    .gallery-3d-world {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+    }
+    .gallery-card {
+      position: absolute;
+      left: 50%;
+      top: 46%;
+      width: 840px;
+      height: 540px;
+      margin-left: -420px;
+      margin-top: -270px;
+      border-radius: 36px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      background: #0c0e13;
+      box-shadow: 0 50px 120px rgba(0, 0, 0, 0.85);
+      backface-visibility: hidden;
+    }
+    .gallery-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    .s2-caption {
+      position: absolute;
+      bottom: 350px;
+      left: 72px;
+      right: 72px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding-top: 26px;
+      z-index: 20;
+    }
+    #s2-proj-num {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    #s2-proj-name {
+      font-family: var(--font-display);
+      font-size: 74px;
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+    }
+    #s2-proj-cat {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      text-transform: uppercase;
+      text-align: right;
+    }
+
+    /* ================= SCENE 3: SPLIT PARALLAX CRAFT (7.4s - 10.6s) ================= */
+    #scene-3 {
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 24px;
+      padding: 250px 56px 350px;
+    }
+    .split-frame {
+      position: relative;
+      width: 100%;
+      height: 550px;
+      border-radius: 34px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      background: #101218;
+    }
+    .split-frame img {
+      width: 118%;
+      height: 118%;
+      object-fit: cover;
+      object-position: top left;
+      display: block;
+    }
+    .split-center-pill {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      padding: 24px 44px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--ink-dark);
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.72);
+      z-index: 15;
+    }
+
+    /* ================= SCENE 4: LIGHT EDITORIAL IMPACT (10.6s - 13.0s) ================= */
+    #scene-4 {
+      background: var(--paper);
+      color: var(--ink-dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 260px 72px 360px;
+    }
+    .s4-big-row {
+      display: flex;
+      align-items: baseline;
+      gap: 24px;
+    }
+    .s4-num {
+      font-family: var(--font-display);
+      font-size: 250px;
+      font-weight: 700;
+      line-height: 0.85;
+      letter-spacing: -0.05em;
+      color: var(--ink-dark);
+    }
+    .s4-label {
+      font-family: var(--font-display);
+      font-size: 76px;
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+    }
+    .s4-divider {
+      height: 2px;
+      background: var(--ink-dark);
+      margin: 44px 0 38px;
+      transform-origin: left center;
+    }
+    .s4-sys-kicker {
+      font-family: var(--font-mono);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #565c68;
+      margin-bottom: 18px;
+    }
+    .s4-sys-list {
+      font-family: var(--font-display);
+      font-size: 62px;
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+    }
+    .s4-sys-list .hl {
+      background: var(--accent);
+      padding: 0 18px 4px;
+      border-radius: 14px;
+    }
+
+    /* ================= SCENE 5: SIGNATURE CTA (13.0s - 15.0s) ================= */
+    #scene-5 {
+      background-color: var(--bg);
+      color: var(--ink-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 250px 72px 360px;
+    }
+    .s5-title {
+      font-family: var(--font-display);
+      font-size: 112px;
+      font-weight: 700;
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+      margin-bottom: 48px;
+    }
+    .s5-title .lime { color: var(--accent); }
+    .s5-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      padding: 30px 54px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--ink-dark);
+      font-family: var(--font-mono);
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 40px;
+    }
+    .s5-handle {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      letter-spacing: 0.18em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div id="progress-bar"></div>
+    <div id="hud-top">
+      <span>GABRIEL HENRIQUE</span>
+      <span id="hud-tag">SHOWREEL · 2026</span>
+    </div>
+
+    <!-- SCENE 1: HOOK (0.0 - 2.6s) -->
+    <section id="scene-1" class="scene arch-grid">
+      <div class="s1-kicker" id="s1-kicker">DIREÇÃO DE ARTE · ENGENHARIA FRONT-END</div>
+      <h1 class="s1-display">
+        <span class="mask"><span class="line" id="s1-l1">Não faço</span></span>
+        <span class="mask"><span class="line" id="s1-l2">sites</span></span>
+        <span class="mask"><span class="line" id="s1-l3"><span class="strike-wrap">genéricos.<span class="strike-line" id="s1-strike"></span></span></span></span>
+      </h1>
+      <p class="s1-sub" id="s1-sub">Interfaces autorais, WebGL e sistemas sob medida.</p>
+    </section>
+
+    <!-- SCENE 2: 3D SPATIAL GALLERY CORRIDOR (2.6 - 7.4s) -->
+    <section id="scene-2" class="scene arch-grid">
+      <div class="gallery-3d-world" id="s2-world">
+        <div class="gallery-card" id="card-0"><img src="../../public/previews/valmont.png" alt="Valmont" /></div>
+        <div class="gallery-card" id="card-1"><img src="../../public/previews/lexdossier.png" alt="LexDossier" /></div>
+        <div class="gallery-card" id="card-2"><img src="../../public/previews/sculptedsilence.png" alt="Sculpted Silence" /></div>
+        <div class="gallery-card" id="card-3"><img src="../../public/previews/avantgarde.png" alt="Avant-Garde" /></div>
+      </div>
+      <div class="s2-caption" id="s2-caption">
+        <div>
+          <div id="s2-proj-num">01 / 10</div>
+          <div id="s2-proj-name">Valmont</div>
+        </div>
+        <div id="s2-proj-cat">BARBER CLUB<br />HIGH CONVERSION</div>
+      </div>
+    </section>
+
+    <!-- SCENE 3: SPLIT PARALLAX CRAFT (7.4 - 10.6s) -->
+    <section id="scene-3" class="scene arch-grid">
+      <div class="split-frame" id="s3-top">
+        <img id="s3-img-top" src="../../public/previews/lexdossier.png" alt="LexDossier" />
+      </div>
+      <div class="split-frame" id="s3-bot">
+        <img id="s3-img-bot" src="../../public/previews/draftedobsidian.png" alt="Drafted Obsidian" />
+      </div>
+      <div class="split-center-pill" id="s3-pill">DESIGN · WEBGL · FULL-STACK</div>
+    </section>
+
+    <!-- SCENE 4: LIGHT EDITORIAL IMPACT (10.6 - 13.0s) -->
+    <section id="scene-4" class="scene">
+      <div class="s4-big-row" id="s4-row">
+        <span class="s4-num" id="s4-num">0</span>
+        <span class="s4-label">projetos<br />autorais</span>
+      </div>
+      <div class="s4-divider" id="s4-div"></div>
+      <div class="s4-sys-kicker" id="s4-kicker">E SISTEMAS REAIS EM PRODUÇÃO</div>
+      <div class="s4-sys-list" id="s4-list">
+        Nexo · MetaHub<br /><span class="hl">Tem Feira?</span>
+      </div>
+    </section>
+
+    <!-- SCENE 5: SIGNATURE CTA (13.0 - 15.0s) -->
+    <section id="scene-5" class="scene arch-grid">
+      <h2 class="s5-title" id="s5-title">Explore a<br /><span class="lime">galeria 3D.</span></h2>
+      <div class="s5-pill" id="s5-pill">landingpages-hub.vercel.app</div>
+      <div class="s5-handle" id="s5-handle">@GABRIELALVES.FDEV · LINK NA BIO</div>
+    </section>
+  </div>
+
+  <script>
+    const DURATION = 15.0;
+    const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+    const norm = (t, s, d) => clamp((t - s) / d, 0, 1);
+    const easeOutExpo = (x) => (x === 1 ? 1 : 1 - Math.pow(2, -10 * x));
+    const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+    const easeInOutCubic = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    const springOut = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : 1 - Math.exp(-7.5 * x) * Math.cos(10.5 * x));
+
+    const el = (id) => document.getElementById(id);
+    const scenes = [el("scene-1"), el("scene-2"), el("scene-3"), el("scene-4"), el("scene-5")];
+    const hudTop = el("hud-top");
+    const progressBar = el("progress-bar");
+
+    const PROJECTS = [
+      { num: "01 / 10", name: "Valmont", cat: "BARBER CLUB<br/>HIGH CONVERSION" },
+      { num: "02 / 10", name: "LexDossier", cat: "PARALEGAL<br/>EDITORIAL LIGHT" },
+      { num: "03 / 10", name: "Sculpted Silence", cat: "QUIET OPULENCE<br/>LUXURY WEB" },
+      { num: "04 / 10", name: "Avant-Garde", cat: "THREE.JS SHADER<br/>INTERACTIVE 3D" },
+    ];
+
+    window.setFrameTime = function setFrameTime(t) {
+      t = clamp(t, 0, DURATION);
+      progressBar.style.width = `${(t / DURATION) * 100}%`;
+
+      const idx =
+        t < 2.6 ? 0 :
+        t < 7.4 ? 1 :
+        t < 10.6 ? 2 :
+        t < 13.0 ? 3 : 4;
+
+      hudTop.className = idx === 3 ? "is-light" : "";
+      progressBar.style.background = idx === 3 ? "#07080b" : "#d7ff3f";
+
+      scenes.forEach((s, i) => {
+        s.style.opacity = i === idx ? "1" : "0";
+      });
+
+      // ================= SCENE 1 (0.0 - 2.6s) =================
+      if (idx === 0) {
+        const lt = t;
+        const kP = easeOutCubic(norm(lt, 0.05, 0.4));
+        el("s1-kicker").style.opacity = kP;
+        el("s1-kicker").style.transform = `translateY(${(1 - kP) * 18}px)`;
+
+        const l1 = easeOutExpo(norm(lt, 0.15, 0.5));
+        const l2 = easeOutExpo(norm(lt, 0.32, 0.5));
+        const l3 = easeOutExpo(norm(lt, 0.50, 0.5));
+        el("s1-l1").style.transform = `translateY(${(1 - l1) * 120}%)`;
+        el("s1-l2").style.transform = `translateY(${(1 - l2) * 120}%)`;
+        el("s1-l3").style.transform = `translateY(${(1 - l3) * 120}%)`;
+
+        const strike = easeOutExpo(norm(lt, 1.05, 0.45));
+        el("s1-strike").style.transform = `scaleX(${strike})`;
+
+        const sub = easeOutCubic(norm(lt, 1.25, 0.5));
+        el("s1-sub").style.opacity = sub;
+        el("s1-sub").style.transform = `translateY(${(1 - sub) * 20}px)`;
+
+        const outP = easeInOutCubic(norm(lt, 2.32, 0.28));
+        scenes[0].style.transform = `scale(${1 + outP * 0.06})`;
+        scenes[0].style.opacity = `${1 - outP}`;
+      }
+
+      // ================= SCENE 2: 3D SPATIAL CORRIDOR (2.6 - 7.4s) =================
+      if (idx === 1) {
+        const lt = t - 2.6; // 0..4.8s
+        const progress = lt / 4.8; // 0..1 across 4 cards
+        const focusFloat = progress * 3.0; // 0..3
+
+        for (let i = 0; i < 4; i++) {
+          const card = el(`card-${i}`);
+          const rel = i - focusFloat; // 0 = centered in front of camera
+          const tx = rel * 230;
+          const ty = rel * -110;
+          const tz = -Math.abs(rel) * 520 + (rel < 0 ? -rel * 280 : 0);
+          const ry = clamp(rel * -14, -22, 22);
+          const rx = clamp(rel * 5, -8, 8);
+          const op = clamp(1 - Math.abs(rel) * 0.65, 0, 1);
+
+          card.style.transform = `translate3d(${tx}px, ${ty}px, ${tz}px) rotateY(${ry}deg) rotateX(${rx}deg)`;
+          card.style.opacity = op;
+          card.style.zIndex = String(10 - Math.round(Math.abs(rel) * 3));
+        }
+
+        const activeCard = clamp(Math.round(focusFloat), 0, 3);
+        const p = PROJECTS[activeCard];
+        el("s2-proj-num").textContent = p.num;
+        el("s2-proj-name").textContent = p.name;
+        el("s2-proj-cat").innerHTML = p.cat;
+
+        const capIn = easeOutCubic(norm(lt, 0.1, 0.45));
+        el("s2-caption").style.opacity = capIn;
+
+        const outP = easeInOutCubic(norm(lt, 4.5, 0.3));
+        scenes[1].style.opacity = `${1 - outP}`;
+      }
+
+      // ================= SCENE 3: SPLIT PARALLAX CRAFT (7.4 - 10.6s) =================
+      if (idx === 2) {
+        const lt = t - 7.4; // 0..3.2s
+        const inP = easeOutExpo(norm(lt, 0.0, 0.65));
+        el("s3-top").style.transform = `translateX(${(1 - inP) * -140}px)`;
+        el("s3-bot").style.transform = `translateX(${(1 - inP) * 140}px)`;
+
+        const pan = easeInOutCubic(norm(lt, 0.0, 3.2));
+        el("s3-img-top").style.transform = `translate3d(${-pan * 110}px, ${-pan * 30}px, 0)`;
+        el("s3-img-bot").style.transform = `translate3d(${-110 + pan * 110}px, ${-pan * 30}px, 0)`;
+
+        const pillP = springOut(norm(lt, 0.35, 0.65));
+        el("s3-pill").style.opacity = clamp(pillP * 1.4);
+        el("s3-pill").style.transform = `translate(-50%, -50%) scale(${0.75 + 0.25 * pillP})`;
+
+        const outP = easeInOutCubic(norm(lt, 2.92, 0.28));
+        scenes[2].style.opacity = `${1 - outP}`;
+      }
+
+      // ================= SCENE 4: LIGHT EDITORIAL IMPACT (10.6 - 13.0s) =================
+      if (idx === 3) {
+        const lt = t - 10.6; // 0..2.4s
+        const numP = easeOutExpo(norm(lt, 0.0, 0.85));
+        el("s4-num").textContent = `${Math.round(numP * 10)}+`;
+
+        const rowIn = easeOutExpo(norm(lt, 0.0, 0.5));
+        el("s4-row").style.opacity = rowIn;
+        el("s4-row").style.transform = `translateY(${(1 - rowIn) * 44}px)`;
+
+        const divP = easeOutExpo(norm(lt, 0.25, 0.55));
+        el("s4-div").style.transform = `scaleX(${divP})`;
+
+        const kP = easeOutCubic(norm(lt, 0.45, 0.4));
+        el("s4-kicker").style.opacity = kP;
+
+        const listP = easeOutExpo(norm(lt, 0.6, 0.55));
+        el("s4-list").style.opacity = listP;
+        el("s4-list").style.transform = `translateY(${(1 - listP) * 32}px)`;
+
+        const outP = easeInOutCubic(norm(lt, 2.15, 0.25));
+        scenes[3].style.opacity = `${1 - outP}`;
+      }
+
+      // ================= SCENE 5: SIGNATURE CTA (13.0 - 15.0s) =================
+      if (idx === 4) {
+        const lt = t - 13.0; // 0..2.0s
+        const tP = easeOutExpo(norm(lt, 0.0, 0.55));
+        el("s5-title").style.opacity = tP;
+        el("s5-title").style.transform = `translateY(${(1 - tP) * 40}px)`;
+
+        const pP = springOut(norm(lt, 0.28, 0.65));
+        el("s5-pill").style.opacity = clamp(pP * 1.4);
+        el("s5-pill").style.transform = `scale(${0.86 + 0.14 * pP})`;
+
+        const hP = easeOutCubic(norm(lt, 0.65, 0.45));
+        el("s5-handle").style.opacity = hP;
+      }
+    };
+
+    const params = new URLSearchParams(location.search);
+    if (params.has("t")) {
+      window.setFrameTime(parseFloat(params.get("t")) || 0);
+    } else if (!params.has("manual")) {
+      let start = performance.now();
+      function loop(now) {
+        window.setFrameTime(((now - start) / 1000) % DURATION);
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    } else {
+      window.setFrameTime(0);
+    }
+  </script>
+</body>
+</html>
