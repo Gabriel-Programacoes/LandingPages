@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#060A13"/>
+      <stop offset="100%" stop-color="#091120"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="55%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#1E293B" stroke-width="1" stroke-opacity="0.28"/>
+    </pattern>
+  </defs>
+
+  <rect width="1080" height="1350" fill="url(#bg)"/>
+  <rect width="1080" height="1350" fill="url(#grid)"/>
+  <rect width="1080" height="1350" fill="url(#glow)"/>
+
+  <!-- Header -->
+  <text x="84" y="112" fill="#38BDF8" font-family="Consolas, JetBrains Mono, monospace" font-size="19" font-weight="700" letter-spacing="2.5">ENGENHARIA &amp; QUALIDADE</text>
+  <text x="84" y="182" fill="#F8FAFC" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="54" font-weight="800" letter-spacing="-1.5">Números do projeto</text>
+  <text x="84" y="232" fill="#94A3B8" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="25">Métricas técnicas de confiabilidade, entrega e performance.</text>
+
+  <!-- 2x2 Big Stat Cards -->
+  <!-- Card 1 -->
+  <rect x="84" y="294" width="440" height="270" rx="24" fill="#0F172A" stroke="#38BDF8" stroke-width="1.8"/>
+  <text x="122" y="346" fill="#38BDF8" font-family="Consolas, JetBrains Mono, monospace" font-size="16" font-weight="700" letter-spacing="1.8">TESTES AUTOMATIZADOS</text>
+  <text x="122" y="454" fill="#F8FAFC" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="94" font-weight="800" letter-spacing="-3">193</text>
+  <text x="122" y="518" fill="#94A3B8" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="21">110 .NET (xUnit) · 83 Web (Vitest)</text>
+
+  <!-- Card 2 -->
+  <rect x="556" y="294" width="440" height="270" rx="24" fill="#0F172A" stroke="#4ADE80" stroke-width="1.8"/>
+  <text x="594" y="346" fill="#4ADE80" font-family="Consolas, JetBrains Mono, monospace" font-size="16" font-weight="700" letter-spacing="1.8">RELEASES EM PRODUÇÃO</text>
+  <text x="594" y="454" fill="#F8FAFC" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="94" font-weight="800" letter-spacing="-3">21</text>
+  <text x="594" y="518" fill="#94A3B8" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="21">v1.0.0 → v1.1.4 com delta updates</text>
+
+  <!-- Card 3 -->
+  <rect x="84" y="596" width="440" height="270" rx="24" fill="#0F172A" stroke="#60A5FA" stroke-width="1.8"/>
+  <text x="122" y="648" fill="#60A5FA" font-family="Consolas, JetBrains Mono, monospace" font-size="16" font-weight="700" letter-spacing="1.8">TRANSFERÊNCIA DE ARQUIVOS</text>
+  <text x="122" y="756" fill="#F8FAFC" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="84" font-weight="800" letter-spacing="-3">150 MB</text>
+  <text x="122" y="820" fill="#94A3B8" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="21">Por anexo · Prévia de imagem + OOB</text>
+
+  <!-- Card 4 -->
+  <rect x="556" y="596" width="440" height="270" rx="24" fill="#0F172A" stroke="#A78BFA" stroke-width="1.8"/>
+  <text x="594" y="648" fill="#C4B5FD" font-family="Consolas, JetBrains Mono, monospace" font-size="16" font-weight="700" letter-spacing="1.8">PRIVACIDADE &amp; SEGURANÇA</text>
+  <text x="594" y="756" fill="#F8FAFC" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="84" font-weight="800" letter-spacing="-3">100%</text>
+  <text x="594" y="820" fill="#94A3B8" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="21">On-premise · TLS + cofre DPAPI</text>
+
+  <!-- Optimization Highlights Card -->
+  <rect x="84" y="902" width="912" height="280" rx="24" fill="#0B1324" stroke="#1E293B" stroke-width="2"/>
+  <text x="122" y="956" fill="#7DD3FC" font-family="Consolas, JetBrains Mono, monospace" font-size="17" font-weight="700" letter-spacing="2">OTIMIZAÇÕES DE PERFORMANCE APLICADAS</text>
+
+  <circle cx="134" cy="1008" r="5" fill="#38BDF8"/>
+  <text x="156" y="1015" fill="#E2E8F0" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="22">Leitor XMPP em blocos (redução drástica de CPU e Garbage Collector)</text>
+
+  <circle cx="134" cy="1058" r="5" fill="#38BDF8"/>
+  <text x="156" y="1065" fill="#E2E8F0" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="22">Contenção de processos WebView2 e controle de concorrência de avatares</text>
+
+  <circle cx="134" cy="1108" r="5" fill="#38BDF8"/>
+  <text x="156" y="1115" fill="#E2E8F0" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="22">Memoização de threads de chat e indexação O(1) de conversas recentes</text>
+
+  <circle cx="134" cy="1158" r="5" fill="#38BDF8"/>
+  <text x="156" y="1165" fill="#E2E8F0" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="22">Corretor ortográfico PT-BR nativo com aprendizado incremental</text>
+
+  <!-- Footer -->
+  <line x1="84" y1="1222" x2="996" y2="1222" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="84" y="1274" fill="#64748B" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="20" font-weight="600">Nexo · Arquitetura &amp; Engenharia</text>
+  <text x="996" y="1274" text-anchor="end" fill="#64748B" font-family="Consolas, JetBrains Mono, monospace" font-size="22" font-weight="700">05 / 06</text>
+</svg>

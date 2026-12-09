@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capas de Destaques — @gabrielalves.fdev</title>
+  <link rel="preconnect" href="https://api.fontshare.com" />
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=synonym@500,600,700&display=swap" />
+  <style>
+    :root {
+      --bg: #050507;
+      --text: #f5f6f9;
+      --accent: #d7ff3f;
+      --font-display: 'Synonym', system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #0d0e12;
+      padding: 40px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    body.export-single {
+      padding: 0;
+      margin: 0;
+      gap: 0;
+      background: var(--bg);
+      overflow: hidden;
+    }
+    body.export-single .cover { display: none; box-shadow: none; }
+    body.export-single .cover.is-target { display: flex; }
+
+    /* Native 1080x1920 Instagram Highlight Cover — artwork centered in 680x680 circular safe zone */
+    .cover {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      background: var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 36px 96px rgba(0, 0, 0, 0.75);
+      flex-shrink: 0;
+    }
+
+    .glow {
+      position: absolute;
+      width: 920px;
+      height: 920px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(215, 255, 63, 0.16) 0%, rgba(215, 255, 63, 0.045) 38%, transparent 68%);
+      pointer-events: none;
+    }
+
+    .glow-cool {
+      position: absolute;
+      width: 820px;
+      height: 820px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(130, 175, 255, 0.12) 0%, transparent 64%);
+      transform: translate(120px, -110px);
+      pointer-events: none;
+    }
+
+    .grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.045;
+      pointer-events: none;
+      z-index: 5;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' width='180' height='180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Sculpted obsidian medallion inside the highlight circle */
+    .medallion {
+      position: relative;
+      z-index: 2;
+      width: 680px;
+      height: 680px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 35% 25%, rgba(28, 32, 44, 0.72) 0%, rgba(10, 11, 16, 0.94) 72%);
+      border: 2px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        inset 0 2px 0 rgba(255, 255, 255, 0.14),
+        0 0 120px rgba(215, 255, 63, 0.08);
+    }
+
+    .medallion::before {
+      content: "";
+      position: absolute;
+      inset: 28px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.07);
+      pointer-events: none;
+    }
+
+    .monogram {
+      font-family: var(--font-display);
+      font-size: 210px;
+      font-weight: 600;
+      letter-spacing: -0.05em;
+      color: var(--text);
+      line-height: 1;
+    }
+    .monogram span {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CAPA 01: PROJETOS (Spatial 3D Layered Gallery Cards) -->
+  <section class="cover" data-cover="1" data-name="capa-01-projetos">
+    <div class="glow"></div>
+    <div class="glow-cool"></div>
+    <div class="grain"></div>
+    <div class="medallion">
+      <svg width="340" height="340" viewBox="0 0 340 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Back floating plane -->
+        <rect x="96" y="64" width="184" height="126" rx="26" stroke="rgba(245,246,249,0.28)" stroke-width="10" />
+        <!-- Middle floating plane -->
+        <rect x="78" y="106" width="184" height="126" rx="26" fill="#090b10" stroke="rgba(245,246,249,0.58)" stroke-width="10" />
+        <!-- Foreground hero plane with lime accent -->
+        <rect x="60" y="148" width="184" height="126" rx="26" fill="#0d1016" stroke="#d7ff3f" stroke-width="12" />
+        <line x1="94" y1="210" x2="176" y2="210" stroke="#f5f6f9" stroke-width="12" stroke-linecap="round" />
+        <line x1="94" y1="240" x2="142" y2="240" stroke="#d7ff3f" stroke-width="10" stroke-linecap="round" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- CAPA 02: SISTEMAS (Connected Architecture Nodes) -->
+  <section class="cover" data-cover="2" data-name="capa-02-sistemas">
+    <div class="glow"></div>
+    <div class="glow-cool"></div>
+    <div class="grain"></div>
+    <div class="medallion">
+      <svg width="340" height="340" viewBox="0 0 340 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Connection lines -->
+        <path d="M116 116 L224 116 M116 116 L116 224 M224 116 L224 224 M116 224 L224 224" stroke="rgba(245,246,249,0.30)" stroke-width="10" stroke-linecap="round" />
+        <path d="M116 116 L224 224" stroke="#d7ff3f" stroke-width="10" stroke-linecap="round" />
+        <!-- 4 Rounded System Modules -->
+        <rect x="64" y="64" width="92" height="92" rx="24" fill="#0d1016" stroke="#d7ff3f" stroke-width="12" />
+        <rect x="184" y="64" width="92" height="92" rx="24" fill="#0d1016" stroke="#f5f6f9" stroke-width="11" />
+        <rect x="64" y="184" width="92" height="92" rx="24" fill="#0d1016" stroke="#f5f6f9" stroke-width="11" />
+        <rect x="184" y="184" width="92" height="92" rx="24" fill="#0d1016" stroke="#d7ff3f" stroke-width="12" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- CAPA 03: SOBRE (Sculpted GH Monogram in Synonym) -->
+  <section class="cover" data-cover="3" data-name="capa-03-sobre">
+    <div class="glow"></div>
+    <div class="glow-cool"></div>
+    <div class="grain"></div>
+    <div class="medallion">
+      <div class="monogram">G<span>H</span></div>
+    </div>
+  </section>
+
+  <!-- CAPA 04: ORÇAMENTO (Bold Sculpted Launch Arrow ↗) -->
+  <section class="cover" data-cover="4" data-name="capa-04-orcamento">
+    <div class="glow"></div>
+    <div class="glow-cool"></div>
+    <div class="grain"></div>
+    <div class="medallion">
+      <svg width="320" height="320" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="160" cy="160" r="126" stroke="rgba(245,246,249,0.22)" stroke-width="10" />
+        <path d="M112 208 L208 112" stroke="#d7ff3f" stroke-width="18" stroke-linecap="round" />
+        <path d="M126 112 H208 V194" stroke="#f5f6f9" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </div>
+  </section>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const target = params.get("cover");
+    if (target) {
+      document.body.classList.add("export-single");
+      const el = document.querySelector(`.cover[data-cover="${target}"]`);
+      if (el) el.classList.add("is-target");
+    }
+  </script>
+</body>
+</html>

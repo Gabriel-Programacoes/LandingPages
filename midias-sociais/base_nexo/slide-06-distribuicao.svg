@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#060A13"/>
+      <stop offset="100%" stop-color="#091120"/>
+    </linearGradient>
+    <linearGradient id="cta" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0E2947"/>
+      <stop offset="100%" stop-color="#0B1930"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#1E293B" stroke-width="1" stroke-opacity="0.28"/>
+    </pattern>
+  </defs>
+
+  <rect width="1080" height="1350" fill="url(#bg)"/>
+  <rect width="1080" height="1350" fill="url(#grid)"/>
+
+  <!-- Header -->
+  <text x="84" y="112" fill="#38BDF8" font-family="Consolas, JetBrains Mono, monospace" font-size="19" font-weight="700" letter-spacing="2.5">DISTRIBUIÇÃO &amp; CI/CD</text>
+  <text x="84" y="182" fill="#F8FAFC" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="54" font-weight="800" letter-spacing="-1.5">Updates sem atrito</text>
+  <text x="84" y="232" fill="#94A3B8" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="25">Pipeline automatizado com Velopack, deltas e verificação SHA-256.</text>
+
+  <!-- Pipeline 2x2 -->
+  <!-- Box 1 -->
+  <rect x="84" y="294" width="432" height="248" rx="22" fill="#0F172A" stroke="#38BDF8" stroke-width="1.8"/>
+  <text x="118" y="346" fill="#38BDF8" font-family="Consolas, JetBrains Mono, monospace" font-size="16" font-weight="700">ETAPA 01 · QUALIDADE</text>
+  <text x="118" y="396" fill="#F8FAFC" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="28" font-weight="700">Build &amp; Testes</text>
+  <text x="118" y="442" fill="#94A3B8" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="20">Vitest + xUnit + TypeScript</text>
+  <text x="118" y="476" fill="#94A3B8" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="20">build Release win-x64.</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="516" y1="418" x2="564" y2="418" stroke="#38BDF8" stroke-width="3"/>
+  <polygon points="564,418 552,411 552,425" fill="#38BDF8"/>
+
+  <!-- Box 2 -->
+  <rect x="564" y="294" width="432" height="248" rx="22" fill="#0F172A" stroke="#60A5FA" stroke-width="1.8"/>
+  <text x="598" y="346" fill="#60A5FA" font-family="Consolas, JetBrains Mono, monospace" font-size="16" font-weight="700">ETAPA 02 · EMPACOTAMENTO</text>
+  <text x="598" y="396" fill="#F8FAFC" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="28" font-weight="700">Velopack Delta</text>
+  <text x="598" y="442" fill="#94A3B8" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="20">Gera pacote Full + Delta leve</text>
+  <text x="598" y="476" fill="#94A3B8" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="20">somente com arquivos alterados.</text>
+
+  <!-- Arrow 2 -> 3 (down) -->
+  <line x1="780" y1="542" x2="780" y2="594" stroke="#60A5FA" stroke-width="3"/>
+  <polygon points="780,594 773,582 787,582" fill="#60A5FA"/>
+
+  <!-- Box 3 (bottom right) -->
+  <rect x="564" y="594" width="432" height="248" rx="22" fill="#0F172A" stroke="#A78BFA" stroke-width="1.8"/>
+  <text x="598" y="646" fill="#C4B5FD" font-family="Consolas, JetBrains Mono, monospace" font-size="16" font-weight="700">ETAPA 03 · INTEGRIDADE</text>
+  <text x="598" y="696" fill="#F8FAFC" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="28" font-weight="700">SHA-256 &amp; Tag Git</text>
+  <text x="598" y="742" fill="#94A3B8" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="20">Pacotes imutáveis, conferência</text>
+  <text x="598" y="776" fill="#94A3B8" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="20">de hash e manifesto atômico.</text>
+
+  <!-- Arrow 3 -> 4 (left) -->
+  <line x1="564" y1="718" x2="516" y2="718" stroke="#4ADE80" stroke-width="3"/>
+  <polygon points="516,718 528,711 528,725" fill="#4ADE80"/>
+
+  <!-- Box 4 (bottom left) -->
+  <rect x="84" y="594" width="432" height="248" rx="22" fill="#0F172A" stroke="#22C55E" stroke-width="1.8"/>
+  <text x="118" y="646" fill="#4ADE80" font-family="Consolas, JetBrains Mono, monospace" font-size="16" font-weight="700">ETAPA 04 · ESTAÇÃO FINAL</text>
+  <text x="118" y="696" fill="#F8FAFC" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="28" font-weight="700">Update Silencioso</text>
+  <text x="118" y="742" fill="#94A3B8" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="20">Download em segundo plano e</text>
+  <text x="118" y="776" fill="#94A3B8" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="20">reinício apenas sob confirmação.</text>
+
+  <!-- CTA Card -->
+  <rect x="84" y="902" width="912" height="278" rx="26" fill="url(#cta)" stroke="#38BDF8" stroke-width="2"/>
+  <text x="128" y="968" fill="#38BDF8" font-family="Consolas, JetBrains Mono, monospace" font-size="18" font-weight="700" letter-spacing="2">CURTIU A ARQUITETURA?</text>
+  <text x="128" y="1028" fill="#F8FAFC" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="36" font-weight="800">Salve este post para referência</text>
+  <text x="128" y="1082" fill="#CBD5E1" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="23">Comenta aqui se você também trabalha com .NET,</text>
+  <text x="128" y="1118" fill="#CBD5E1" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="23">WebView2, React ou sistemas em tempo real.</text>
+
+  <!-- Footer -->
+  <line x1="84" y1="1222" x2="996" y2="1222" stroke="#1E293B" stroke-width="1.5"/>
+  <text x="84" y="1274" fill="#64748B" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="20" font-weight="600">Nexo · Arquitetura &amp; Engenharia</text>
+  <text x="996" y="1274" text-anchor="end" fill="#64748B" font-family="Consolas, JetBrains Mono, monospace" font-size="22" font-weight="700">06 / 06</text>
+</svg>

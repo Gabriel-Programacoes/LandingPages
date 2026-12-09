@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carrossel 02 — Nexo (Identidade Oficial)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Real Nexo Design System tokens from design_base/nexo/DESIGN.md */
+      --surface: #f9f9ff;
+      --surface-low: #f0f3ff;
+      --surface-mid: #e7eeff;
+      --surface-high: #d9e3f9;
+      --white: #ffffff;
+      --ink: #121c2c;
+      --ink-soft: #424754;
+      --outline: #c2c6d7;
+      --blue: #0057c1;
+      --blue-bright: #106fed;
+      --blue-pale: #aec6ff;
+      --green: #16a34a;
+      --font-sans: 'Inter', system-ui, sans-serif;
+      --font-serif: 'Source Serif 4', Georgia, serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #141923;
+      font-family: var(--font-sans);
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 48px;
+    }
+
+    body.export-single { padding: 0; margin: 0; gap: 0; overflow: hidden; background: var(--surface); }
+    body.export-single .slide { display: none; box-shadow: none; }
+    body.export-single .slide.is-target { display: flex; }
+
+    @page { size: 1080px 1350px; margin: 0; }
+    @media print {
+      body { padding: 0 !important; margin: 0 !important; gap: 0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .slide { display: flex !important; box-shadow: none !important; page-break-after: always; break-after: page; }
+      .slide:last-child { page-break-after: auto; break-after: auto; }
+    }
+
+    .slide {
+      position: relative;
+      width: 1080px;
+      height: 1350px;
+      background: var(--surface);
+      color: var(--ink);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 68px 72px 60px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.45);
+      flex-shrink: 0;
+    }
+
+    .slide.is-blue {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .slide.is-navy {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    /* Clean top & bottom bars — zero blur, crisp hairlines */
+    .topbar, .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .slide.is-blue .topbar, .slide.is-blue .footer { color: rgba(255, 255, 255, 0.72); }
+    .slide.is-navy .topbar, .slide.is-navy .footer { color: rgba(236, 241, 255, 0.62); }
+
+    .nexo-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-sans);
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-transform: none;
+      color: var(--ink);
+    }
+    .slide.is-blue .nexo-brand, .slide.is-navy .nexo-brand { color: var(--white); }
+
+    .nexo-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--blue);
+      color: var(--white);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      font-weight: 800;
+    }
+    .slide.is-blue .nexo-icon { background: var(--white); color: var(--blue); }
+    .slide.is-navy .nexo-icon { background: var(--blue-bright); color: var(--white); }
+
+    .footer {
+      border-top: 1px solid var(--surface-high);
+      padding-top: 24px;
+    }
+    .slide.is-blue .footer { border-top-color: rgba(255, 255, 255, 0.18); }
+    .slide.is-navy .footer { border-top-color: rgba(255, 255, 255, 0.12); }
+
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--blue);
+    }
+    .slide.is-blue .kicker { color: var(--blue-pale); }
+    .slide.is-navy .kicker { color: var(--blue-pale); }
+
+    h1 {
+      font-size: 92px;
+      font-weight: 800;
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+    }
+
+    h2 {
+      font-size: 78px;
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -0.038em;
+    }
+
+    .serif-em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 500;
+      color: var(--blue);
+    }
+    .slide.is-blue .serif-em { color: var(--blue-pale); }
+    .slide.is-navy .serif-em { color: var(--blue-pale); }
+
+    .sub {
+      font-size: 30px;
+      line-height: 1.42;
+      color: var(--ink-soft);
+      font-weight: 400;
+      max-width: 820px;
+    }
+    .slide.is-blue .sub { color: rgba(255, 255, 255, 0.86); }
+    .slide.is-navy .sub { color: rgba(236, 241, 255, 0.78); }
+
+    /* Clean solid cards — zero muddy blur */
+    .solid-card {
+      background: var(--white);
+      border: 1.5px solid var(--surface-high);
+      border-radius: 28px;
+      padding: 36px 40px;
+    }
+
+    .window-frame {
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1.5px solid var(--surface-high);
+      background: var(--white);
+      box-shadow: 0 28px 64px rgba(18, 28, 44, 0.14);
+    }
+    .window-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .big-num {
+      font-size: 84px;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 0.95;
+      color: var(--blue);
+      white-space: nowrap;
+    }
+    .slide.is-navy .big-num { color: var(--blue-pale); }
+  </style>
+</head>
+<body>
+
+  <!-- ======================================================================
+       SLIDE 01 — CAPA (GANCHO CURTO + TELA REAL DO NEXO)
+       ====================================================================== -->
+  <section class="slide" data-slide="1">
+    <header class="topbar">
+      <div class="nexo-brand">
+        <span class="nexo-icon">N</span>
+        <span>Nexo</span>
+      </div>
+      <span>01 / 06</span>
+    </header>
+
+    <div style="display: flex; flex-direction: column; gap: 26px; margin-top: 16px;">
+      <span class="kicker">Case Real · Desktop Windows v1.1.4</span>
+      <h1>A gente largou<br />o <span class="serif-em">Spark.</span></h1>
+      <p class="sub">
+        E construiu um chat corporativo próprio em .NET 10 + React para mais de 100 pessoas.
+      </p>
+    </div>
+
+    <div class="window-frame" style="margin: 28px 0 8px; max-height: 540px;">
+      <img src="file:///C:/Users/Ti-03/Desktop/Codigos/trabalho/Nexo/design_base/nexo/nexo_md/screen.png" alt="Interface do Nexo Desktop" style="object-fit: cover; object-position: top left;" />
+    </div>
+
+    <footer class="footer">
+      <span>Gabriel Henrique</span>
+      <span>Deslize →</span>
+    </footer>
+  </section>
+
+  <!-- ======================================================================
+       SLIDE 02 — A DOR REAL (1 NÚMERO QUE PRENDE A ATENÇÃO)
+       ====================================================================== -->
+  <section class="slide is-blue" data-slide="2">
+    <header class="topbar">
+      <div class="nexo-brand">
+        <span class="nexo-icon">N</span>
+        <span>Nexo</span>
+      </div>
+      <span>02 / 06</span>
+    </header>
+
+    <div style="display: flex; flex-direction: column; gap: 36px; margin: auto 0;">
+      <span class="kicker">O Problema</span>
+      <h1>5 minutos para<br />uma resposta <span class="serif-em">simples.</span></h1>
+      <p class="sub">
+        Interface presa em 2008, perda de contexto entre 20 departamentos e busca lenta travando o dia inteiro.
+      </p>
+
+      <div class="solid-card" style="color: var(--ink); border-color: transparent; display: flex; align-items: center; justify-content: space-between; padding: 44px 48px; margin-top: 12px;">
+        <div>
+          <div style="font-family: var(--font-mono); font-size: 14px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 10px;">
+            Tempo médio de atendimento interno
+          </div>
+          <div style="font-size: 84px; font-weight: 800; letter-spacing: -0.04em; color: var(--blue); line-height: 1;">
+            5 min → 1 min
+          </div>
+        </div>
+        <div style="text-align: right; font-family: var(--font-mono); font-size: 16px; color: var(--ink-soft); line-height: 1.8;">
+          100+ usuários<br />20+ setores
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span>Impacto em Produção</span>
+      <span>Como funciona? →</span>
+    </footer>
+  </section>
+
+  <!-- ======================================================================
+       SLIDE 03 — ARQUITETURA LIMPA EM 3 BLOCOS (ZERO PAREDE DE TEXTO)
+       ====================================================================== -->
+  <section class="slide" data-slide="3">
+    <header class="topbar">
+      <div class="nexo-brand">
+        <span class="nexo-icon">N</span>
+        <span>Nexo</span>
+      </div>
+      <span>03 / 06</span>
+    </header>
+
+    <div style="display: flex; flex-direction: column; gap: 36px; margin: auto 0;">
+      <div>
+        <span class="kicker">Arquitetura Híbrida</span>
+        <h2 style="margin-top: 14px;">Web na frente.<br /><span class="serif-em">Nativo</span> por trás.</h2>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: stretch; gap: 14px;">
+        <div class="solid-card" style="padding: 36px 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px;">
+          <span style="font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--blue); letter-spacing: 0.16em;">01 · UI</span>
+          <div>
+            <div style="font-size: 32px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 10px;">React + TS</div>
+            <p style="font-size: 20px; color: var(--ink-soft); line-height: 1.4;">Rodando dentro do WebView2.</p>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 14px; font-weight: 600; color: var(--blue);">
+          <span>IPC</span>
+          <span style="font-size: 22px; margin-top: 4px;">↔</span>
+        </div>
+
+        <div class="solid-card" style="padding: 36px 26px; border-color: var(--blue); border-width: 2px; background: var(--surface-low); display: flex; flex-direction: column; justify-content: space-between; gap: 22px;">
+          <span style="font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--blue); letter-spacing: 0.16em;">02 · HOST</span>
+          <div>
+            <div style="font-size: 32px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 10px;">.NET 10</div>
+            <p style="font-size: 20px; color: var(--ink-soft); line-height: 1.4;">XMPP, cofre DPAPI e Toast Windows.</p>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--font-mono); font-size: 14px; font-weight: 600; color: var(--blue);">
+          <span>TLS</span>
+          <span style="font-size: 22px; margin-top: 4px;">↔</span>
+        </div>
+
+        <div class="solid-card" style="padding: 36px 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 22px;">
+          <span style="font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--blue); letter-spacing: 0.16em;">03 · SERVER</span>
+          <div>
+            <div style="font-size: 32px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 10px;">Openfire</div>
+            <p style="font-size: 20px; color: var(--ink-soft); line-height: 1.4;">Rede interna + plugin Java próprio.</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="background: var(--surface-mid); border-radius: 22px; padding: 26px 34px; display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-size: 24px; font-weight: 600; color: var(--ink);">100% on-premise. Nenhum dado sai da rede interna.</span>
+        <span style="font-family: var(--font-mono); font-size: 15px; font-weight: 600; color: var(--blue);">TLS + PINNING</span>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span>Nexo · Arquitetura</span>
+      <span>Por baixo do capô →</span>
+    </footer>
+  </section>
+
+  <!-- ======================================================================
+       SLIDE 04 — O DETALHE DE ENGENHARIA (3 NÚMEROS LIMPOS)
+       ====================================================================== -->
+  <section class="slide is-navy" data-slide="4">
+    <header class="topbar">
+      <div class="nexo-brand">
+        <span class="nexo-icon">N</span>
+        <span>Nexo</span>
+      </div>
+      <span>04 / 06</span>
+    </header>
+
+    <div style="display: flex; flex-direction: column; gap: 38px; margin: auto 0;">
+      <div>
+        <span class="kicker">Engenharia de Protocolo</span>
+        <h2 style="margin-top: 14px;">Cliente XMPP <span class="serif-em">próprio</span><br />em C# puro.</h2>
+      </div>
+
+      <div style="display: flex; flex-direction: column; border-top: 1px solid rgba(255,255,255,0.14);">
+        <div style="display: grid; grid-template-columns: 280px 1fr; align-items: baseline; gap: 28px; padding: 34px 0; border-bottom: 1px solid rgba(255,255,255,0.14);">
+          <div class="big-num">12+</div>
+          <div>
+            <div style="font-size: 30px; font-weight: 700; margin-bottom: 6px;">RFCs &amp; XEPs nativos</div>
+            <p style="font-size: 22px; color: rgba(236,241,255,0.72); line-height: 1.4;">Entrega, leitura, reações, salas MUC e presença sem lib pesada.</p>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 280px 1fr; align-items: baseline; gap: 28px; padding: 34px 0; border-bottom: 1px solid rgba(255,255,255,0.14);">
+          <div class="big-num">8 KB</div>
+          <div>
+            <div style="font-size: 30px; font-weight: 700; margin-bottom: 6px;">Stream lido em blocos</div>
+            <p style="font-size: 22px; color: rgba(236,241,255,0.72); line-height: 1.4;">Redução drástica de CPU e Garbage Collector sob pico de mensagens.</p>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 280px 1fr; align-items: baseline; gap: 28px; padding: 34px 0;">
+          <div class="big-num">150 MB</div>
+          <div>
+            <div style="font-size: 30px; font-weight: 700; margin-bottom: 6px;">Anexos diretos na rede</div>
+            <p style="font-size: 22px; color: rgba(236,241,255,0.72); line-height: 1.4;">Upload HTTP interno (XEP-0363) com prévia instantânea.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span>Zero dependência de nuvem</span>
+      <span>Qualidade &amp; Deploy →</span>
+    </footer>
+  </section>
+
+  <!-- ======================================================================
+       SLIDE 05 — PROVA DE PRODUÇÃO (LIMPO E DIRETO)
+       ====================================================================== -->
+  <section class="slide" data-slide="5">
+    <header class="topbar">
+      <div class="nexo-brand">
+        <span class="nexo-icon">N</span>
+        <span>Nexo</span>
+      </div>
+      <span>05 / 06</span>
+    </header>
+
+    <div style="display: flex; flex-direction: column; gap: 36px; margin: auto 0;">
+      <div>
+        <span class="kicker">Confiabilidade &amp; CI/CD</span>
+        <h2 style="margin-top: 14px;">Não é protótipo.<br /><span class="serif-em">Roda todo dia.</span></h2>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+        <div class="solid-card" style="padding: 46px 40px;">
+          <span style="font-family: var(--font-mono); font-size: 14px; font-weight: 600; letter-spacing: 0.16em; color: var(--ink-soft);">TESTES AUTOMATIZADOS</span>
+          <div class="big-num" style="margin: 18px 0 14px;">193</div>
+          <p style="font-size: 22px; color: var(--ink-soft); line-height: 1.4;">110 no backend .NET (xUnit) e 83 no frontend (Vitest).</p>
+        </div>
+
+        <div class="solid-card" style="padding: 46px 40px;">
+          <span style="font-family: var(--font-mono); font-size: 14px; font-weight: 600; letter-spacing: 0.16em; color: var(--ink-soft);">RELEASES PUBLICADAS</span>
+          <div class="big-num" style="margin: 18px 0 14px;">21</div>
+          <p style="font-size: 22px; color: var(--ink-soft); line-height: 1.4;">Da v1.0.0 à v1.1.4 com delta updates leves via Velopack.</p>
+        </div>
+      </div>
+
+      <div class="solid-card" style="background: var(--surface-low); display: flex; justify-content: space-between; align-items: center; padding: 30px 38px;">
+        <div>
+          <div style="font-size: 24px; font-weight: 700; color: var(--ink);">Atualização silenciosa na máquina do usuário</div>
+          <div style="font-size: 19px; color: var(--ink-soft); margin-top: 4px;">Hash SHA-256 verificado + reinício só com confirmação.</div>
+        </div>
+        <span style="font-family: var(--font-mono); font-size: 15px; font-weight: 700; color: var(--blue);">VELOPACK</span>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span>v1.1.4 · Estável</span>
+      <span>Último slide →</span>
+    </footer>
+  </section>
+
+  <!-- ======================================================================
+       SLIDE 06 — FECHAMENTO & CONVERSA
+       ====================================================================== -->
+  <section class="slide is-blue" data-slide="6">
+    <header class="topbar">
+      <div class="nexo-brand">
+        <span class="nexo-icon">N</span>
+        <span>Nexo</span>
+      </div>
+      <span>06 / 06</span>
+    </header>
+
+    <div style="display: flex; flex-direction: column; gap: 36px; margin: auto 0;">
+      <span class="kicker">Sua vez</span>
+      <h1>Você já construiu uma ferramenta interna <span class="serif-em">do zero?</span></h1>
+      <p class="sub">
+        Conta nos comentários qual stack você escolheria hoje para um app desktop Windows corporativo.
+      </p>
+
+      <div class="solid-card" style="color: var(--ink); border-color: transparent; display: flex; justify-content: space-between; align-items: center; padding: 34px 42px; margin-top: 12px;">
+        <div>
+          <div style="font-family: var(--font-mono); font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--blue); margin-bottom: 6px;">Portfólio &amp; Mais Cases</div>
+          <div style="font-size: 32px; font-weight: 800; letter-spacing: -0.03em;">landingpages-hub.vercel.app</div>
+        </div>
+        <span style="font-size: 36px; font-weight: 700; color: var(--blue);">↗</span>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <span>Salve para referência</span>
+      <span>@gabrielalves.fdev</span>
+    </footer>
+  </section>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const target = params.get("slide");
+    if (target) {
+      document.body.classList.add("export-single");
+      const el = document.querySelector(`.slide[data-slide="${target}"]`);
+      if (el) el.classList.add("is-target");
+    }
+  </script>
+</body>
+</html>

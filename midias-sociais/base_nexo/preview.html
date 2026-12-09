@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nexo — Carrossel Instagram (1080×1350)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 32px; background: #04070f; color: #e2e8f0; font-family: "Segoe UI", Inter, system-ui, sans-serif; }
+    header { max-width: 1280px; margin: 0 auto 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    h1 { margin: 0; font-size: 24px; }
+    p { margin: 4px 0 0; color: #94a3b8; font-size: 14px; }
+    .grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+    .card { background: #0b1324; border: 1px solid #1e293b; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .card img { width: 100%; aspect-ratio: 4 / 5; display: block; border-radius: 10px; border: 1px solid #1e293b; }
+    .meta { display: flex; align-items: center; justify-content: space-between; font-size: 13px; color: #94a3b8; }
+    .meta strong { color: #f8fafc; }
+    a { color: #38bdf8; text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Nexo · Carrossel Instagram (1080×1350)</h1>
+      <p>Pré-visualização dos 6 slides vetoriais (SVG). Para gerar os PNGs prontos, rode <code>.\gerar-pngs.ps1</code> nesta pasta ou importe os SVGs no Figma/Canva.</p>
+    </div>
+  </header>
+  <main class="grid">
+    <article class="card"><img src="slide-01-capa.svg" alt="Slide 1 - Capa" /><div class="meta"><strong>01 · Capa</strong><a href="slide-01-capa.svg" download>Baixar SVG</a></div></article>
+    <article class="card"><img src="slide-02-arquitetura.svg" alt="Slide 2 - Arquitetura" /><div class="meta"><strong>02 · Arquitetura</strong><a href="slide-02-arquitetura.svg" download>Baixar SVG</a></div></article>
+    <article class="card"><img src="slide-03-fluxo.svg" alt="Slide 3 - Fluxo" /><div class="meta"><strong>03 · Fluxo em Tempo Real</strong><a href="slide-03-fluxo.svg" download>Baixar SVG</a></div></article>
+    <article class="card"><img src="slide-04-protocolos.svg" alt="Slide 4 - Protocolos" /><div class="meta"><strong>04 · Protocolos XMPP</strong><a href="slide-04-protocolos.svg" download>Baixar SVG</a></div></article>
+    <article class="card"><img src="slide-05-estatisticas.svg" alt="Slide 5 - Estatísticas" /><div class="meta"><strong>05 · Números &amp; Otimizações</strong><a href="slide-05-estatisticas.svg" download>Baixar SVG</a></div></article>
+    <article class="card"><img src="slide-06-distribuicao.svg" alt="Slide 6 - Distribuição" /><div class="meta"><strong>06 · Distribuição &amp; CTA</strong><a href="slide-06-distribuicao.svg" download>Baixar SVG</a></div></article>
+  </main>
+</body>
+</html>
