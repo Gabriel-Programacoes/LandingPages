@@ -52,14 +52,14 @@ export default function LanguageSelector({
     return (
       <div
         ref={trackRef}
-        className={`relative flex items-center gap-1 rounded-xl border border-white/[0.08] bg-white/[0.03] p-1 ${className}`}
+        className={`relative flex items-center gap-1 rounded-full border border-white/[0.10] bg-white/[0.04] p-1 ${className}`}
         role="group"
         aria-label={t.common.language}
       >
         {indicator.ready && (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute top-1 bottom-1 left-0 rounded-lg border border-white/14 bg-white/12 shadow-[0_0_12px_rgba(255,255,255,0.06)] transition-[transform,width] duration-200 ease-out will-change-transform"
+            className="pointer-events-none absolute top-1 bottom-1 left-0 rounded-full border border-white/18 bg-white/[0.14] transition-[transform,width] duration-200 ease-out will-change-transform"
             style={{
               width: indicator.width,
               transform: `translate3d(${indicator.left}px, 0, 0)`,
@@ -78,8 +78,8 @@ export default function LanguageSelector({
               onClick={() => setLocale(opt.locale)}
               aria-pressed={isActive}
               title={opt.fullLabel}
-              className={`relative z-10 flex-1 py-1.5 px-2 text-center font-[family-name:var(--font-geist-mono)] text-[10px] font-bold uppercase tracking-[0.14em] transition-colors ${
-                isActive ? "text-white" : "text-white/40 hover:text-white/75"
+              className={`relative z-10 flex-1 rounded-full py-1.5 px-3 text-center font-[family-name:var(--font-geist-mono)] text-[10px] font-bold uppercase tracking-[0.14em] transition-colors ${
+                isActive ? "text-white" : "text-white/45 hover:text-white/80"
               }`}
             >
               {opt.label}
@@ -92,12 +92,12 @@ export default function LanguageSelector({
 
   return (
     <div
-      className={`inline-flex items-center rounded-lg border border-white/[0.10] bg-black/40 p-0.5 backdrop-blur-md shadow-[0_2px_12px_rgba(0,0,0,0.4)] ${className}`}
+      className={`inline-flex items-center rounded-full border border-white/[0.10] bg-white/[0.04] p-0.5 ${className}`}
       role="group"
       aria-label={t.common.language}
     >
       {showIcon && (
-        <span className="pl-2 pr-1 text-white/30" aria-hidden>
+        <span className="pl-2.5 pr-1 text-white/35" aria-hidden>
           <GlobeHemisphereWestIcon className="size-3.5" weight="duotone" />
         </span>
       )}
@@ -105,7 +105,7 @@ export default function LanguageSelector({
         {indicator.ready && (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 rounded-md border border-white/20 bg-white/[0.14] shadow-[0_0_14px_rgba(255,255,255,0.08)] transition-[transform,width] duration-200 ease-out will-change-transform"
+            className="pointer-events-none absolute inset-y-0 left-0 rounded-full border border-white/20 bg-white/[0.15] transition-[transform,width] duration-200 ease-out will-change-transform"
             style={{
               width: indicator.width,
               transform: `translate3d(${indicator.left}px, 0, 0)`,
@@ -124,8 +124,8 @@ export default function LanguageSelector({
               onClick={() => setLocale(opt.locale)}
               aria-pressed={isActive}
               title={opt.fullLabel}
-              className={`relative z-10 rounded-md px-2.5 py-1 font-[family-name:var(--font-geist-mono)] text-[10px] font-bold uppercase tracking-[0.15em] transition-colors ${
-                isActive ? "text-white" : "text-white/40 hover:text-white/75"
+              className={`relative z-10 inline-flex h-7 items-center justify-center rounded-full px-2.5 font-[family-name:var(--font-geist-mono)] text-[10px] font-semibold uppercase tracking-[0.14em] transition-colors ${
+                isActive ? "text-white" : "text-white/45 hover:text-white/80"
               }`}
             >
               {opt.label}
