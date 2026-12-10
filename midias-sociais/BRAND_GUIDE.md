@@ -39,3 +39,8 @@ Identidade visual unificada com o **Landing Page Hub** (`landingpages-hub.vercel
 | **EffectCraft** | `C:\Program Files\EffectCraft\effectcraft-cli.exe` | Motion graphics e efeitos visuais para Reels |
 | **FilmCraft** | `C:\Program Files\FilmCraft\filmcraft-cli.exe` | Edição e renderização de Reels 1080×1920 |
 | **SoundCraft** | `C:\Program Files\SoundCraft\soundcraft-cli.exe` | Trilha, SFX e design sonoro de Reels |
+
+## 5. Regras de Legendas (Instagram / TikTok)
+
+- Texto limpo pronto para copiar e colar: **sem `>`** (blockquote) e **sem `**`** (negrito Markdown).
+- **Sem URLs/links na legenda:** citar apenas o nome da ferramenta, site ou software (ex.: `SwissTransfer`, `Photopea`, `Fontshare`, `Cal.com`) para não quebrar a atenção nem poluir o texto. Usar `"link na bio"` quando houver CTA.
