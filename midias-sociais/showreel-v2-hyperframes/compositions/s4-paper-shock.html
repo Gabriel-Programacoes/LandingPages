@@ -1,0 +1,157 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Inter", sans-serif;
+    }
+    #s4-bg {
+      position: absolute;
+      inset: 0;
+      background: #efefe9;
+    }
+    #s4-grid {
+      position: absolute;
+      inset: 0;
+      padding: 265px 88px 365px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #050507;
+      z-index: 4;
+    }
+    .s4-giant-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      border-bottom: 3px solid #050507;
+      padding-bottom: 28px;
+    }
+    #s4-num {
+      font-family: "Outfit", sans-serif;
+      font-size: 310px;
+      font-weight: 900;
+      line-height: 0.74;
+      letter-spacing: -0.065em;
+      color: #050507;
+    }
+    .s4-giant-meta {
+      text-align: right;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      line-height: 1.5;
+      text-transform: uppercase;
+    }
+    .s4-cells {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 3px solid #050507;
+    }
+    .s4-cell {
+      padding: 36px 26px 36px 0;
+    }
+    .s4-cell + .s4-cell {
+      border-left: 3px solid #050507;
+      padding-left: 28px;
+      padding-right: 0;
+    }
+    .s4-cell-k {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #555a66;
+      margin-bottom: 14px;
+    }
+    .s4-cell-v {
+      font-family: "Outfit", sans-serif;
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: #050507;
+    }
+    #s4-stamp {
+      background: var(--accentColor, #d7ff3f);
+      border: 3px solid #050507;
+      padding: 32px 38px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .s4-stamp-text {
+      font-family: "Outfit", sans-serif;
+      font-size: 56px;
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      text-transform: uppercase;
+      line-height: 0.95;
+    }
+    .s4-stamp-serif {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 44px;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s4-paper-shock" data-width="1080" data-height="1920">
+    <div id="s4-bg"></div>
+    <div id="s4-grid">
+      <div class="s4-giant-row" id="s4-row">
+        <span id="s4-num">10+</span>
+        <div class="s4-giant-meta">
+          PROJETOS<br />AUTORAIS<br />EM PROD.
+        </div>
+      </div>
+
+      <div class="s4-cells" id="s4-cells">
+        <div class="s4-cell">
+          <div class="s4-cell-k">INTERFACES & 3D</div>
+          <div class="s4-cell-v">Valmont<br />LexDossier<br />Avant-Garde</div>
+        </div>
+        <div class="s4-cell">
+          <div class="s4-cell-k">SISTEMAS REAIS</div>
+          <div class="s4-cell-v">Nexo<br />MetaHub<br />Tem Feira?</div>
+        </div>
+      </div>
+
+      <div id="s4-stamp">
+        <span class="s4-stamp-text">DO DESIGN</span>
+        <span class="s4-stamp-serif">ao deploy.</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const numEl = document.getElementById("s4-num");
+      const counter = { v: 1 };
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo(
+        counter,
+        { v: 1 },
+        {
+          v: 10,
+          duration: 0.72,
+          ease: "expo.out",
+          onUpdate: () => {
+            numEl.textContent = Math.round(counter.v) + "+";
+          },
+        },
+        0
+      );
+      tl.fromTo("#s4-row", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, ease: "expo.out" }, 0);
+      tl.fromTo("#s4-cells", { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, 0.25);
+      tl.fromTo("#s4-stamp", { scaleY: 0.2, opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.42, ease: "expo.out" }, 0.55);
+
+      window.__timelines["s4-paper-shock"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

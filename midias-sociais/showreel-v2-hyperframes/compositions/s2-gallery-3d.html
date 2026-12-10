@@ -1,0 +1,221 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Inter", sans-serif;
+    }
+    #s2-bg {
+      position: absolute;
+      inset: 0;
+      background: #050507;
+    }
+    #s2-shake-rig {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .s2-shot {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+    }
+    .s2-frame {
+      position: relative;
+      width: 960px;
+      height: 1120px;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      background: #0d0f15;
+    }
+    .s2-frame.is-wide {
+      width: 1000px;
+      height: 660px;
+    }
+    .s2-frame.is-lime-border {
+      border-color: var(--accentColor, #d7ff3f);
+    }
+    .s2-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    /* Brutalist giant kinetic stamp overlaid asymmetrically */
+    #s2-hud {
+      position: absolute;
+      inset: 0;
+      padding: 255px 86px 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      pointer-events: none;
+      z-index: 15;
+    }
+    .s2-hud-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    #s2-index-stamp {
+      font-family: "Outfit", sans-serif;
+      font-size: 168px;
+      font-weight: 900;
+      line-height: 0.78;
+      letter-spacing: -0.06em;
+      color: var(--accentColor, #d7ff3f);
+      text-shadow: 0 12px 36px rgba(0, 0, 0, 0.8);
+    }
+    #s2-bpm-tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      padding: 10px 20px;
+      background: #050507;
+      border: 1.5px solid var(--accentColor, #d7ff3f);
+      color: var(--accentColor, #d7ff3f);
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .s2-hud-bot {
+      background: #050507;
+      border: 1.5px solid rgba(255, 255, 255, 0.22);
+      border-radius: 24px;
+      padding: 24px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 20px;
+    }
+    #s2-title {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 58px;
+      line-height: 1;
+      color: #f4f5f8;
+    }
+    #s2-cat {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 19px;
+      letter-spacing: 0.16em;
+      color: var(--accentColor, #d7ff3f);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    /* Crisp 2-frame acid-lime strobe flash on mid-beat cut */
+    #s2-flash {
+      position: absolute;
+      inset: 0;
+      background: var(--accentColor, #d7ff3f);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 25;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s2-gallery-3d" data-width="1080" data-height="1920">
+    <div id="s2-bg"></div>
+
+    <div id="s2-shake-rig" data-layout-allow-overlap="true" data-layout-allow-overflow="true">
+      <div class="s2-shot" id="sh-0"><div class="s2-frame is-wide is-lime-border"><img src="assets/images/valmont.png" alt="Valmont" /></div></div>
+      <div class="s2-shot" id="sh-1"><div class="s2-frame"><img src="assets/images/lexdossier.png" alt="LexDossier" /></div></div>
+      <div class="s2-shot" id="sh-2"><div class="s2-frame is-wide"><img src="assets/images/sculptedsilence.png" alt="Sculpted Silence" /></div></div>
+      <div class="s2-shot" id="sh-3"><div class="s2-frame is-lime-border"><img src="assets/images/avantgarde.png" alt="Avant-Garde" /></div></div>
+      <div class="s2-shot" id="sh-4"><div class="s2-frame is-wide"><img src="assets/images/draftedobsidian.png" alt="Drafted Obsidian" /></div></div>
+      <div class="s2-shot" id="sh-5"><div class="s2-frame is-lime-border"><img src="assets/images/cinematicinkconcrete.png" alt="Ink & Concrete" /></div></div>
+      <div class="s2-shot" id="sh-6"><div class="s2-frame is-wide"><img src="assets/images/nexa.png" alt="Nexa" /></div></div>
+      <div class="s2-shot" id="sh-7"><div class="s2-frame is-lime-border"><img src="assets/images/spectralcore.png" alt="Spectral Core" /></div></div>
+    </div>
+
+    <div id="s2-hud" data-layout-allow-overlap="true">
+      <div class="s2-hud-top">
+        <div id="s2-index-stamp">01</div>
+        <div id="s2-bpm-tag">SELECTED WORKS</div>
+      </div>
+      <div class="s2-hud-bot">
+        <div id="s2-title">Valmont</div>
+        <div id="s2-cat">BARBER CLUB</div>
+      </div>
+    </div>
+
+    <div id="s2-flash"></div>
+  </div>
+
+  <script>
+    (function () {
+      const BEAT = 0.46875; // 128 BPM exact
+      const SHOTS = [
+        { num: "01", title: "Valmont", cat: "BARBER CLUB", rot: -2.5 },
+        { num: "02", title: "LexDossier", cat: "LEGAL EDITORIAL", rot: 2.0 },
+        { num: "03", title: "Sculpted Silence", cat: "QUIET LUXURY", rot: -1.8 },
+        { num: "04", title: "Avant-Garde", cat: "WEBGL 3D", rot: 2.6 },
+        { num: "05", title: "Drafted Obsidian", cat: "ARCHITECTURE", rot: -2.2 },
+        { num: "06", title: "Ink & Concrete", cat: "BRUTALIST FILM", rot: 1.8 },
+        { num: "07", title: "Nexa", cat: "PRODUCT DESIGN", rot: -2.0 },
+        { num: "08", title: "Spectral Core", cat: "KINETIC UI", rot: 1.5 },
+      ];
+
+      const shotEls = SHOTS.map((_, i) => document.getElementById("sh-" + i));
+      const rig = document.getElementById("s2-shake-rig");
+      const flash = document.getElementById("s2-flash");
+      const numEl = document.getElementById("s2-index-stamp");
+      const titleEl = document.getElementById("s2-title");
+      const catEl = document.getElementById("s2-cat");
+
+      const proxy = { t: 0 };
+
+      function renderStaccato() {
+        const t = proxy.t;
+        const idx = Math.min(SHOTS.length - 1, Math.floor(t / BEAT));
+        const local = t - idx * BEAT; // 0..0.46875s
+        const p = Math.min(1, local / BEAT);
+
+        for (let i = 0; i < shotEls.length; i++) {
+          if (i === idx) {
+            const punchScale = 1.12 - 0.1 * Math.pow(p, 0.45);
+            const rot = SHOTS[i].rot * (1 - p * 0.4);
+            shotEls[i].style.opacity = "1";
+            shotEls[i].style.transform = `scale(${punchScale.toFixed(4)}) rotate(${rot.toFixed(2)}deg)`;
+          } else {
+            shotEls[i].style.opacity = "0";
+          }
+        }
+
+        // Crisp 3-frame micro-shake on every beat impact
+        const shakeAmp = Math.exp(-local * 26) * 18;
+        const sx = Math.sin(local * 140 + idx * 3.1) * shakeAmp;
+        const sy = Math.cos(local * 120 + idx * 2.3) * shakeAmp * 0.7;
+        rig.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0)`;
+
+        // 2-frame acid-lime editorial flash right on beat 4 (mid-montage shock)
+        const isFlash = idx === 4 && local < 0.065;
+        flash.style.opacity = isFlash ? "0.78" : "0";
+
+        numEl.textContent = SHOTS[idx].num;
+        titleEl.textContent = SHOTS[idx].title;
+        catEl.textContent = SHOTS[idx].cat;
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(
+        proxy,
+        { t: 0 },
+        { t: 3.74, duration: 3.75, ease: "none", onUpdate: renderStaccato },
+        0
+      );
+
+      window.__timelines["s2-gallery-3d"] = tl;
+      renderStaccato();
+      tl.seek(0);
+    })();
+  </script>
+</template>

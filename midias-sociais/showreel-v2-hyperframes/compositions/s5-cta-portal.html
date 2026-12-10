@@ -1,0 +1,221 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Inter", sans-serif;
+    }
+    #s5-bg {
+      position: absolute;
+      inset: 0;
+      background: #050507;
+    }
+    #s5-shader {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+    }
+    #s5-wrap {
+      position: absolute;
+      inset: 0;
+      padding: 270px 92px 370px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #f4f5f8;
+      z-index: 5;
+    }
+    .s5-index {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 20px;
+      letter-spacing: 0.2em;
+      color: rgba(244, 245, 248, 0.52);
+      text-transform: uppercase;
+    }
+    .s5-index b {
+      color: var(--accentColor, #d7ff3f);
+    }
+    .s5-lockup {
+      margin: auto 0;
+    }
+    #s5-serif {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 138px;
+      line-height: 0.92;
+      color: #f4f5f8;
+    }
+    #s5-grotesk {
+      font-family: "Outfit", sans-serif;
+      font-weight: 900;
+      font-size: 122px;
+      line-height: 0.9;
+      letter-spacing: -0.05em;
+      color: var(--accentColor, #d7ff3f);
+      text-transform: uppercase;
+      margin-bottom: 54px;
+    }
+    #s5-url-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      padding: 28px 42px;
+      background: #f4f5f8;
+      color: #050507;
+      border-radius: 18px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 31px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .s5-arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 10px;
+      background: var(--accentColor, #d7ff3f);
+      color: #050507;
+      font-size: 28px;
+      font-weight: 900;
+    }
+    #s5-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 24px;
+      border-top: 1.5px solid rgba(255, 255, 255, 0.18);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 21px;
+      letter-spacing: 0.16em;
+      color: #b4bccb;
+      text-transform: uppercase;
+    }
+    #s5-foot b {
+      color: var(--accentColor, #d7ff3f);
+    }
+  </style>
+
+  <div id="root" data-composition-id="s5-cta-portal" data-width="1080" data-height="1920">
+    <div id="s5-bg"></div>
+    <canvas id="s5-shader" width="540" height="960"></canvas>
+
+    <div id="s5-wrap">
+      <div class="s5-index" id="s5-idx">
+        <b>PORTFÓLIO 3D</b> · LINK NA BIO
+      </div>
+
+      <div class="s5-lockup">
+        <div id="s5-serif">Explore</div>
+        <div id="s5-grotesk">A GALERIA 3D.</div>
+        <div id="s5-url-bar">
+          <span data-var-text="siteUrl">landingpages-hub.vercel.app</span>
+          <span class="s5-arrow">↗</span>
+        </div>
+      </div>
+
+      <div id="s5-foot">
+        <span data-var-text="handle">@GABRIELALVES.FDEV</span>
+        <b>AGENDA ABERTA</b>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById("s5-shader");
+      const gl = canvas.getContext("webgl", { preserveDrawingBuffer: true, antialias: false });
+      let drawShader = () => {};
+
+      if (gl) {
+        const vs = `
+          attribute vec2 aPos;
+          varying vec2 vUv;
+          void main() {
+            vUv = aPos * 0.5 + 0.5;
+            gl_Position = vec4(aPos, 0.0, 1.0);
+          }
+        `;
+        // Zero-glow razor-sharp architectural diagonal hatch + kinetic shutter sweep
+        const fs = `
+          precision highp float;
+          varying vec2 vUv;
+          uniform float uTime;
+
+          void main() {
+            vec2 uv = vUv;
+            vec3 bg = vec3(0.0196, 0.0196, 0.0275);
+            vec3 lime = vec3(0.843, 1.0, 0.247);
+
+            // Razor-fine diagonal architectural drafting lines (zero blur)
+            float diag = abs(fract((uv.x * 16.0 - uv.y * 28.0) + uTime * 0.35) - 0.5);
+            float hatch = 1.0 - smoothstep(0.0, 0.024, diag);
+
+            // Single crisp sweeping shutter beam passing once in the first 0.9s
+            float sweepPos = -0.3 + uTime * 1.45;
+            float beam = 1.0 - smoothstep(0.0, 0.045, abs((uv.x * 0.6 + uv.y) - sweepPos));
+
+            // Fine cross-registration hairlines
+            float vLine = 1.0 - smoothstep(0.0, 0.0025, abs(uv.x - 0.88));
+            float hLine = 1.0 - smoothstep(0.0, 0.0018, abs(uv.y - 0.19));
+
+            vec3 col = bg;
+            col += vec3(0.14, 0.16, 0.2) * hatch * 0.16;
+            col += lime * beam * 0.42 * (1.0 - smoothstep(0.85, 1.35, uTime));
+            col += vec3(1.0) * (vLine + hLine) * 0.08;
+
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `;
+        const compile = (type, src) => {
+          const s = gl.createShader(type);
+          gl.shaderSource(s, src);
+          gl.compileShader(s);
+          return s;
+        };
+        const prog = gl.createProgram();
+        gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
+        gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
+        gl.linkProgram(prog);
+        gl.useProgram(prog);
+
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        const loc = gl.getAttribLocation(prog, "aPos");
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+        const uTimeLoc = gl.getUniformLocation(prog, "uTime");
+
+        drawShader = (t) => {
+          gl.viewport(0, 0, canvas.width, canvas.height);
+          gl.uniform1f(uTimeLoc, t);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        };
+      }
+
+      const proxy = { t: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(
+        proxy,
+        { t: 0 },
+        { t: 2.875, duration: 2.875, ease: "none", onUpdate: () => drawShader(proxy.t) },
+        0
+      );
+      tl.fromTo("#s5-idx", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, 0.04);
+      tl.fromTo("#s5-serif", { y: 48, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, 0.06);
+      tl.fromTo("#s5-grotesk", { y: 48, opacity: 0 }, { y: 0, opacity: 1, duration: 0.48, ease: "expo.out" }, 0.16);
+      tl.fromTo("#s5-url-bar", { y: 32, opacity: 0, scale: 0.94 }, { y: 0, opacity: 1, scale: 1, duration: 0.45, ease: "expo.out" }, 0.3);
+      tl.fromTo("#s5-foot", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 0.4);
+
+      window.__timelines["s5-cta-portal"] = tl;
+      drawShader(0);
+      tl.seek(0);
+    })();
+  </script>
+</template>

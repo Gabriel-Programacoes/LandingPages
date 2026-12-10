@@ -1,0 +1,138 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Inter", sans-serif;
+    }
+    #s3-bg {
+      position: absolute;
+      inset: 0;
+      background: #07080b;
+    }
+    /* Giant architectural kinetic marquee drifting behind the 3D plates */
+    #s3-marquee-wrap {
+      position: absolute;
+      left: -120px;
+      top: 41%;
+      white-space: nowrap;
+      font-family: "Outfit", sans-serif;
+      font-size: 270px;
+      font-weight: 900;
+      line-height: 0.85;
+      letter-spacing: -0.05em;
+      color: transparent;
+      -webkit-text-stroke: 2px rgba(215, 255, 63, 0.18);
+      z-index: 2;
+    }
+    #s3-perspective {
+      position: absolute;
+      inset: 0;
+      perspective: 1400px;
+      perspective-origin: 50% 48%;
+      z-index: 6;
+    }
+    .s3-plate {
+      position: absolute;
+      border-radius: 30px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      background: #0d0f14;
+      box-shadow: 0 50px 120px rgba(0, 0, 0, 0.88);
+    }
+    .s3-plate img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+    }
+    #s3-plate-a {
+      left: 72px;
+      top: 330px;
+      width: 720px;
+      height: 465px;
+    }
+    #s3-plate-b {
+      right: 72px;
+      top: 760px;
+      width: 740px;
+      height: 475px;
+      border-color: var(--accentColor, #d7ff3f);
+    }
+    #s3-editorial {
+      position: absolute;
+      left: 88px;
+      right: 88px;
+      bottom: 350px;
+      z-index: 12;
+    }
+    .s3-serif {
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 86px;
+      line-height: 0.96;
+      color: #f4f5f8;
+    }
+    .s3-grotesk {
+      font-family: "Outfit", sans-serif;
+      font-weight: 900;
+      font-size: 88px;
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+      color: var(--accentColor, #d7ff3f);
+      text-transform: uppercase;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s3-split-prism" data-width="1080" data-height="1920">
+    <div id="s3-bg"></div>
+
+    <div id="s3-marquee-wrap" data-layout-allow-overflow="true">
+      WEBGL · DIRECTION · SYSTEMS · CRAFT · WEBGL · DIRECTION ·
+    </div>
+
+    <div id="s3-perspective" data-layout-allow-overlap="true">
+      <div class="s3-plate" id="s3-plate-a">
+        <img src="assets/images/valmont.png" alt="Valmont" />
+      </div>
+      <div class="s3-plate" id="s3-plate-b">
+        <img src="assets/images/lexdossier.png" alt="LexDossier" />
+      </div>
+    </div>
+
+    <div id="s3-editorial" data-layout-allow-overlap="true">
+      <div class="s3-serif" id="s3-t1">Direção de arte</div>
+      <div class="s3-grotesk" id="s3-t2">QUE CONVERTE.</div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo("#s3-marquee-wrap", { x: 0 }, { x: -720, duration: 3.75, ease: "none" }, 0);
+
+      tl.fromTo(
+        "#s3-plate-a",
+        { x: -140, y: 50, rotateY: 16, opacity: 0 },
+        { x: 24, y: -18, rotateY: 6, opacity: 1, duration: 3.55, ease: "power2.out" },
+        0
+      );
+      tl.fromTo(
+        "#s3-plate-b",
+        { x: 140, y: 80, rotateY: -16, opacity: 0 },
+        { x: -24, y: -22, rotateY: -6, opacity: 1, duration: 3.55, ease: "power2.out" },
+        0.12
+      );
+
+      tl.fromTo("#s3-t1", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "expo.out" }, 0.35);
+      tl.fromTo("#s3-t2", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "expo.out" }, 0.52);
+
+      window.__timelines["s3-split-prism"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

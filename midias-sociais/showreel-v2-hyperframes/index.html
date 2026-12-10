@@ -1,0 +1,155 @@
+<!doctype html>
+<html
+  lang="pt-BR"
+  data-composition-variables='[
+    {"id":"brandName","type":"string","label":"Nome da Marca","default":"GABRIEL HENRIQUE"},
+    {"id":"handle","type":"string","label":"Arroba","default":"@GABRIELALVES.FDEV"},
+    {"id":"siteUrl","type":"string","label":"URL do Portfólio","default":"landingpages-hub.vercel.app"},
+    {"id":"accentColor","type":"color","label":"Cor de Acento","default":"#d7ff3f"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #050507;
+        --paper: #efefe9;
+        --ink: #f4f5f8;
+        --accentColor: #d7ff3f;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      }
+      #root-bg {
+        position: absolute;
+        inset: 0;
+        background: #050507;
+        z-index: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="16"
+      data-width="1080"
+      data-height="1920"
+    >
+      <div id="root-bg"></div>
+
+      <!-- Scene 1: WebGL Topographic Kinetic Contours + Bleed Editorial Manifesto (0.00 - 2.81s) -->
+      <div
+        id="s1-shader-hook"
+        class="clip"
+        data-composition-id="s1-shader-hook"
+        data-composition-src="compositions/s1-shader-hook.html"
+        data-start="0"
+        data-duration="2.8125"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 1"
+      ></div>
+
+      <!-- Scene 2: 8-Shot Staccato Montage locked to 128 BPM + Micro-Shake + RGB Split (2.81 - 6.56s) -->
+      <div
+        id="s2-gallery-3d"
+        class="clip"
+        data-composition-id="s2-gallery-3d"
+        data-composition-src="compositions/s2-gallery-3d.html"
+        data-start="2.8125"
+        data-duration="3.75"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 2"
+      ></div>
+
+      <!-- Scene 3: Hypnotic Sculptural 3D Museum Gallery + Kinetic Marquee (6.56 - 10.31s) -->
+      <div
+        id="s3-split-prism"
+        class="clip"
+        data-composition-id="s3-split-prism"
+        data-composition-src="compositions/s3-split-prism.html"
+        data-start="6.5625"
+        data-duration="3.75"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 3"
+      ></div>
+
+      <!-- Scene 4: Swiss International Paper Poster Shock (10.31 - 13.12s) -->
+      <div
+        id="s4-paper-shock"
+        class="clip"
+        data-composition-id="s4-paper-shock"
+        data-composition-src="compositions/s4-paper-shock.html"
+        data-start="10.3125"
+        data-duration="2.8125"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 4"
+      ></div>
+
+      <!-- Scene 5: Zero-Glow Surgical Finale + Kinetic Slit-Scan Shader (13.12 - 16.00s) -->
+      <div
+        id="s5-cta-portal"
+        class="clip"
+        data-composition-id="s5-cta-portal"
+        data-composition-src="compositions/s5-cta-portal.html"
+        data-start="13.125"
+        data-duration="2.875"
+        data-track-index="0"
+        data-track-kind="graphics"
+        data-width="1080"
+        data-height="1920"
+        style="z-index: 5"
+      ></div>
+
+      <!-- 128 BPM Berlin-Minimal Electro + Staccato Cut Snaps -->
+      <audio
+        id="showreel-bgm"
+        class="clip"
+        src="assets/audio/showreel-score.wav"
+        data-start="0"
+        data-duration="16"
+        data-volume="0.94"
+        data-track-index="1"
+      ></audio>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

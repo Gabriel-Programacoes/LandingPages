@@ -1,0 +1,281 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      font-family: "Inter", sans-serif;
+    }
+    #s1-bg {
+      position: absolute;
+      inset: 0;
+      background: #050507;
+    }
+    #s1-shader {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+    }
+    #s1-ghost-num {
+      position: absolute;
+      right: -68px;
+      top: 235px;
+      font-family: "Outfit", sans-serif;
+      font-size: 460px;
+      font-weight: 900;
+      line-height: 0.78;
+      letter-spacing: -0.06em;
+      color: transparent;
+      -webkit-text-stroke: 2px rgba(244, 245, 248, 0.14);
+      pointer-events: none;
+      z-index: 2;
+    }
+    #s1-stage {
+      position: absolute;
+      inset: 0;
+      padding: 280px 96px 390px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 5;
+    }
+    .s1-coord {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 19px;
+      letter-spacing: 0.2em;
+      color: rgba(244, 245, 248, 0.54);
+      text-transform: uppercase;
+    }
+    .s1-coord b {
+      color: var(--accentColor, #d7ff3f);
+      font-weight: 700;
+    }
+    .s1-type-block {
+      margin: auto 0;
+    }
+    .s1-mask {
+      overflow: hidden;
+      padding: 0 24px 20px 0;
+    }
+    .s1-grotesk {
+      display: block;
+      font-family: "Outfit", sans-serif;
+      font-size: 152px;
+      font-weight: 900;
+      line-height: 0.86;
+      letter-spacing: -0.05em;
+      color: #f4f5f8;
+      text-transform: uppercase;
+    }
+    .s1-serif-italic {
+      display: block;
+      font-family: "Playfair Display", serif;
+      font-style: italic;
+      font-weight: 700;
+      font-size: 144px;
+      line-height: 0.94;
+      letter-spacing: -0.03em;
+      color: #f4f5f8;
+    }
+    .s1-strike-wrap {
+      position: relative;
+      display: inline-block;
+      color: rgba(244, 245, 248, 0.45);
+    }
+    #s1-blade {
+      position: absolute;
+      left: -18px;
+      right: -18px;
+      top: 52%;
+      height: 18px;
+      background: var(--accentColor, #d7ff3f);
+      transform-origin: left center;
+    }
+    .s1-sub {
+      margin-top: 44px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 22px;
+      line-height: 1.5;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(244, 245, 248, 0.72);
+      border-left: 3px solid var(--accentColor, #d7ff3f);
+      padding-left: 22px;
+      max-width: 720px;
+    }
+    .s1-meta-bot {
+      display: flex;
+      justify-content: space-between;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 18px;
+      letter-spacing: 0.18em;
+      color: rgba(244, 245, 248, 0.48);
+      text-transform: uppercase;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s1-shader-hook" data-width="1080" data-height="1920">
+    <div id="s1-bg"></div>
+    <canvas id="s1-shader" width="540" height="960"></canvas>
+    <div id="s1-ghost-num" data-layout-allow-overflow="true">26</div>
+
+    <div id="s1-stage">
+      <div class="s1-coord" id="s1-coord">
+        <b>REC ●</b> 16.68°S 49.26°W · <span data-var-text="brandName">GABRIEL HENRIQUE</span>
+      </div>
+
+      <div class="s1-type-block">
+        <div class="s1-mask"><span class="s1-grotesk" id="s1-l1">NÃO FAÇO</span></div>
+        <div class="s1-mask"><span class="s1-serif-italic" id="s1-l2">sites</span></div>
+        <div class="s1-mask">
+          <span class="s1-serif-italic" id="s1-l3">
+            <span class="s1-strike-wrap">genéricos.<span id="s1-blade"></span></span>
+          </span>
+        </div>
+        <div class="s1-sub" id="s1-sub">DIREÇÃO DE ARTE · WEBGL · ENGENHARIA AUTORAL</div>
+      </div>
+
+      <div class="s1-meta-bot" id="s1-bot">
+        <span data-var-text="handle">@GABRIELALVES.FDEV</span>
+        <span>REEL // V3</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById("s1-shader");
+      const gl = canvas.getContext("webgl", { preserveDrawingBuffer: true, antialias: false });
+      let drawShader = () => {};
+
+      if (gl) {
+        const vs = `
+          attribute vec2 aPos;
+          varying vec2 vUv;
+          void main() {
+            vUv = aPos * 0.5 + 0.5;
+            gl_Position = vec4(aPos, 0.0, 1.0);
+          }
+        `;
+        // Crisp sculptural WebGL Topographic Elevation Contours + Bayer Dithering (zero blurry glow)
+        const fs = `
+          precision highp float;
+          varying vec2 vUv;
+          uniform float uTime;
+
+          float bayer4(vec2 p) {
+            vec2 m = mod(floor(p), 4.0);
+            int idx = int(m.x) + int(m.y) * 4;
+            if (idx == 0) return 0.0/16.0;
+            if (idx == 1) return 8.0/16.0;
+            if (idx == 2) return 2.0/16.0;
+            if (idx == 3) return 10.0/16.0;
+            if (idx == 4) return 12.0/16.0;
+            if (idx == 5) return 4.0/16.0;
+            if (idx == 6) return 14.0/16.0;
+            if (idx == 7) return 6.0/16.0;
+            if (idx == 8) return 3.0/16.0;
+            if (idx == 9) return 11.0/16.0;
+            if (idx == 10) return 1.0/16.0;
+            if (idx == 11) return 9.0/16.0;
+            if (idx == 12) return 15.0/16.0;
+            if (idx == 13) return 7.0/16.0;
+            if (idx == 14) return 13.0/16.0;
+            return 5.0/16.0;
+          }
+
+          float field(vec2 p, float t) {
+            float a = sin(p.x * 2.4 + t * 0.85) * cos(p.y * 2.1 - t * 0.65);
+            float b = sin(length(p - vec2(0.32, 0.25)) * 4.2 - t * 1.1) * 0.55;
+            float c = cos((p.x + p.y) * 3.1 + t * 0.5) * 0.35;
+            return a + b + c;
+          }
+
+          void main() {
+            vec2 p = (vUv - 0.5) * vec2(1.0, 1.777);
+            float t = uTime;
+            float e = field(p, t);
+
+            // Razor-sharp topographic isolines
+            float bands = e * 7.5;
+            float distToLine = abs(fract(bands + 0.5) - 0.5);
+            float thinLine = 1.0 - smoothstep(0.0, 0.048, distToLine);
+
+            // Every 5th contour is a crisp acid-lime master elevation line
+            float masterDist = abs(fract(e * 1.5 + 0.5) - 0.5);
+            float masterLine = 1.0 - smoothstep(0.0, 0.018, masterDist);
+
+            // Sculptural vignette mask so lines frame the typography dramatically
+            float edge = smoothstep(0.15, 0.92, length(p * vec2(1.1, 0.72)));
+
+            vec3 bg = vec3(0.0196, 0.0196, 0.0275);
+            vec3 wire = vec3(0.24, 0.27, 0.34);
+            vec3 lime = vec3(0.843, 1.0, 0.247);
+
+            vec3 col = mix(bg, wire, thinLine * (0.22 + 0.42 * edge));
+            col = mix(col, lime, masterLine * (0.28 + 0.55 * edge));
+
+            // Tactile Bayer 4x4 print dither
+            col += (bayer4(gl_FragCoord.xy * 0.5) - 0.5) * 0.025;
+            gl_FragColor = vec4(col, 1.0);
+          }
+        `;
+        const compile = (type, src) => {
+          const s = gl.createShader(type);
+          gl.shaderSource(s, src);
+          gl.compileShader(s);
+          return s;
+        };
+        const prog = gl.createProgram();
+        gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
+        gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
+        gl.linkProgram(prog);
+        gl.useProgram(prog);
+
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+        const loc = gl.getAttribLocation(prog, "aPos");
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+        const uTimeLoc = gl.getUniformLocation(prog, "uTime");
+
+        drawShader = (t) => {
+          gl.viewport(0, 0, canvas.width, canvas.height);
+          gl.uniform1f(uTimeLoc, t);
+          gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        };
+      }
+
+      const proxy = { t: 0 };
+      const tl = gsap.timeline({ paused: true });
+
+      tl.fromTo(
+        proxy,
+        { t: 0 },
+        { t: 2.8125, duration: 2.8125, ease: "none", onUpdate: () => drawShader(proxy.t) },
+        0
+      );
+
+      tl.fromTo("#s1-ghost-num", { x: 90, opacity: 0 }, { x: 0, opacity: 1, duration: 0.7, ease: "expo.out" }, 0);
+      tl.fromTo("#s1-coord", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.05);
+      tl.fromTo("#s1-l1", { yPercent: 118 }, { yPercent: 0, duration: 0.5, ease: "expo.out" }, 0.12);
+      tl.fromTo("#s1-l2", { yPercent: 118 }, { yPercent: 0, duration: 0.5, ease: "expo.out" }, 0.28);
+      tl.fromTo("#s1-l3", { yPercent: 118 }, { yPercent: 0, duration: 0.5, ease: "expo.out" }, 0.42);
+
+      // Razor blade diagonal slash + micro camera jolt at 1.15s
+      tl.fromTo("#s1-blade", { scaleX: 0, rotation: -2.2 }, { scaleX: 1, rotation: -2.2, duration: 0.32, ease: "expo.out" }, 1.12);
+      tl.fromTo("#s1-stage", { x: 0, y: 0 }, { x: -12, y: 6, duration: 0.05, ease: "power4.out" }, 1.15);
+      tl.to("#s1-stage", { x: 0, y: 0, duration: 0.22, ease: "elastic.out(1.2, 0.4)", immediateRender: false }, 1.2);
+
+      tl.fromTo("#s1-sub", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 1.35);
+      tl.fromTo("#s1-bot", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 1.45);
+
+      window.__timelines["s1-shader-hook"] = tl;
+      drawShader(0);
+      tl.seek(0);
+    })();
+  </script>
+</template>
