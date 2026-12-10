@@ -1,5 +1,6 @@
 "use client";
 
+import { useId } from "react";
 import { motion } from "framer-motion";
 import { GlobeHemisphereWestIcon } from "@phosphor-icons/react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
@@ -23,6 +24,7 @@ export default function LanguageSelector({
   showIcon = true,
 }: LanguageSelectorProps) {
   const { locale, setLocale, t } = useLanguage();
+  const instanceId = useId();
 
   if (variant === "compact") {
     return (
@@ -46,7 +48,7 @@ export default function LanguageSelector({
             >
               {isActive && (
                 <motion.span
-                  layoutId="active-lang-compact"
+                  layoutId={`${instanceId}-compact`}
                   className="absolute inset-0 rounded-lg bg-white/12 border border-white/14 shadow-[0_0_12px_rgba(255,255,255,0.06)]"
                   transition={{ type: "spring", stiffness: 450, damping: 32 }}
                 />
@@ -86,7 +88,7 @@ export default function LanguageSelector({
             >
               {isActive && (
                 <motion.span
-                  layoutId="active-lang-pill"
+                  layoutId={`${instanceId}-pill`}
                   className="absolute inset-0 rounded-md bg-white/[0.14] border border-white/20 shadow-[0_0_14px_rgba(255,255,255,0.08)]"
                   transition={{ type: "spring", stiffness: 500, damping: 35 }}
                 />
