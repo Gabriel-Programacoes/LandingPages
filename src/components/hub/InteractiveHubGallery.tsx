@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import {
   ArrowDownIcon,
   ArrowLeftIcon,
@@ -105,6 +105,8 @@ export default function InteractiveHubGallery() {
 
   const total = projects.length;
   const safeIndex = Math.max(0, Math.min(total - 1, activeIndex));
+  const safeIndexRef = useRef(safeIndex);
+  safeIndexRef.current = safeIndex;
   const activeProject = projects[safeIndex] ?? projects[0];
   const caseProject = caseIndex !== null ? (projects[caseIndex] ?? null) : null;
 
@@ -173,24 +175,24 @@ export default function InteractiveHubGallery() {
   const handleSelect3D = useCallback(
     (index: number) => {
       triggerHaptic();
-      if (index !== safeIndex) {
+      if (index !== safeIndexRef.current) {
         scrollToProject(index);
       }
       setActiveIndex(index);
       setCaseIndex(index);
     },
-    [safeIndex, scrollToProject, triggerHaptic]
+    [scrollToProject, triggerHaptic]
   );
 
   const handleSwipeStep = useCallback(
     (delta: 1 | -1) => {
-      const next = Math.max(0, Math.min(total - 1, safeIndex + delta));
-      if (next !== safeIndex) {
+      const next = Math.max(0, Math.min(total - 1, safeIndexRef.current + delta));
+      if (next !== safeIndexRef.current) {
         triggerHaptic();
         scrollToProject(next);
       }
     },
-    [safeIndex, total, scrollToProject, triggerHaptic]
+    [total, scrollToProject, triggerHaptic]
   );
 
   const handleJumpFromIndex = useCallback(
@@ -326,9 +328,9 @@ export default function InteractiveHubGallery() {
                 className="pointer-events-none absolute right-4 top-1/2 z-20 hidden h-28 w-[2px] -translate-y-1/2 overflow-hidden rounded-full bg-white/[0.10] sm:block"
               >
                 <div
-                  className="w-full rounded-full transition-all duration-300 ease-out"
+                  className="h-full w-full origin-top rounded-full transition-transform duration-300 ease-out will-change-transform"
                   style={{
-                    height: `${((safeIndex + 1) / total) * 100}%`,
+                    transform: `scaleY(${(safeIndex + 1) / total})`,
                     backgroundColor: activeProject.accent,
                   }}
                 />
@@ -345,41 +347,39 @@ export default function InteractiveHubGallery() {
                     className="mb-3 h-[2px] w-full overflow-hidden rounded-full bg-white/[0.10] sm:hidden"
                   >
                     <div
-                      className="h-full rounded-full transition-all duration-300 ease-out"
+                      className="h-full w-full origin-left rounded-full transition-transform duration-300 ease-out will-change-transform"
                       style={{
-                        width: `${((safeIndex + 1) / total) * 100}%`,
+                        transform: `scaleX(${(safeIndex + 1) / total})`,
                         backgroundColor: activeProject.accent,
                       }}
                     />
                   </div>
 
-                  <AnimatePresence mode="wait" initial={false}>
-                    <motion.div
-                      key={activeProject.slug}
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8 }}
-                      transition={{ duration: isMobile ? 0.14 : 0.22, ease: [0.16, 1, 0.3, 1] }}
-                    >
-                      <div className="flex items-center gap-2 font-[family-name:var(--font-geist-mono)] text-[10px] uppercase tracking-[0.2em]">
-                        <span className="tabular-nums text-[oklch(74%_0.01_260)]">
-                          {String(safeIndex + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
-                        </span>
-                        <span className="text-white/20">/</span>
-                        <span style={{ color: activeProject.accent }}>{activeProject.tag}</span>
-                        <span className="hidden text-white/20 sm:inline">/</span>
-                        <span className="hidden text-[oklch(68%_0.01_260)] sm:inline">
-                          {activeProject.category}
-                        </span>
-                      </div>
-                      <h1 className="mt-1 font-[family-name:var(--font-editorial)] text-2xl font-semibold tracking-[-0.025em] text-white sm:mt-1.5 sm:text-5xl">
-                        {activeProject.name}
-                      </h1>
-                      <p className="mt-0.5 line-clamp-1 text-xs text-[oklch(74%_0.01_260)] sm:mt-1 sm:text-sm">
-                        {activeProject.strength}
-                      </p>
-                    </motion.div>
-                  </AnimatePresence>
+                  <motion.div
+                    key={activeProject.slug}
+                    initial={reducedMotion ? false : { opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                    className="will-change-transform"
+                  >
+                    <div className="flex items-center gap-2 font-[family-name:var(--font-geist-mono)] text-[10px] uppercase tracking-[0.2em]">
+                      <span className="tabular-nums text-[oklch(74%_0.01_260)]">
+                        {String(safeIndex + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+                      </span>
+                      <span className="text-white/20">/</span>
+                      <span style={{ color: activeProject.accent }}>{activeProject.tag}</span>
+                      <span className="hidden text-white/20 sm:inline">/</span>
+                      <span className="hidden text-[oklch(68%_0.01_260)] sm:inline">
+                        {activeProject.category}
+                      </span>
+                    </div>
+                    <h1 className="mt-1 font-[family-name:var(--font-editorial)] text-2xl font-semibold tracking-[-0.025em] text-white sm:mt-1.5 sm:text-5xl">
+                      {activeProject.name}
+                    </h1>
+                    <p className="mt-0.5 line-clamp-1 text-xs text-[oklch(74%_0.01_260)] sm:mt-1 sm:text-sm">
+                      {activeProject.strength}
+                    </p>
+                  </motion.div>
                 </div>
 
                 <div className="pointer-events-auto flex w-full items-center gap-2 sm:w-auto sm:justify-end">

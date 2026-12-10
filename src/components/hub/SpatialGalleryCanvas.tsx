@@ -1,6 +1,6 @@
 "use client";
 
-import React, { Component, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import React, { Component, memo, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
 import type { ProjectData } from "@/lib/i18n/types";
@@ -278,7 +278,7 @@ function ArtworkPlane({
     mesh.visible = opacity > 0.01;
     // Prevent passed/faded planes (z > 0.75 between camera and focused card) from hijacking raycast clicks
     mesh.raycast = opacity > 0.3 && z <= 0.75 ? THREE.Mesh.prototype.raycast : noopRaycast;
-    mesh.renderOrder = Math.round(1000 + z * 10);
+    mesh.renderOrder = total - index;
 
     material.uniforms.uVelocity.value = velocityRef.current;
     material.uniforms.uHover.value = hoverSmoothRef.current;
@@ -466,7 +466,7 @@ export type SpatialGalleryCanvasProps = {
   onWebGLUnavailable: () => void;
 };
 
-export default function SpatialGalleryCanvas({
+function SpatialGalleryCanvas({
   projects,
   targetProgressRef,
   focusedIndex,
@@ -545,7 +545,7 @@ export default function SpatialGalleryCanvas({
       <CanvasErrorBoundary onError={onWebGLUnavailable}>
         <Canvas
           frameloop={frameloop}
-          dpr={isMobile ? [1, 1.25] : [1, 2]}
+          dpr={isMobile ? [1, 1.25] : [1, 1.5]}
           camera={{ position: [0, 0, 4.55], fov: 46, near: 0.1, far: 60 }}
           gl={{
             antialias: !isMobile,
@@ -566,3 +566,5 @@ export default function SpatialGalleryCanvas({
     </div>
   );
 }
+
+export default memo(SpatialGalleryCanvas);
