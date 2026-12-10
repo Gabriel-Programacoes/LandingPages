@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #050507; font-family: "Inter", sans-serif; -webkit-font-smoothing: antialiased; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      #bg-shader { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; z-index: 1; }
+
+      /* Center-locked 1080x1350 Instagram Grid-Safe composition inside 1080x1920 */
+      .thumb {
+        position: absolute;
+        inset: 0;
+        padding: 365px 86px 365px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        opacity: 0;
+        z-index: 4;
+      }
+      .is-dark { color: #f4f5f8; }
+      .is-paper { color: #07080b; }
+      .is-lime { color: #07080b; }
+      .is-cobalt { color: #ffffff; }
+
+      .t-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 22px;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.16);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+      .is-paper .t-top, .is-lime .t-top { border-bottom-color: rgba(7, 8, 11, 0.22); }
+      .t-badge {
+        padding: 8px 18px;
+        border-radius: 999px;
+        background: #d7ff3f;
+        color: #07080b;
+        font-weight: 700;
+      }
+      .is-lime .t-badge { background: #07080b; color: #d7ff3f; }
+      .is-cobalt .t-badge { background: #fbbc05; color: #051937; }
+
+      .t-mid { margin: auto 0; display: flex; flex-direction: column; gap: 10px; }
+      .t-kicker {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 21px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        color: #d7ff3f;
+        margin-bottom: 14px;
+      }
+      .is-paper .t-kicker, .is-lime .t-kicker { color: #07080b; }
+      .is-cobalt .t-kicker { color: #fbbc05; }
+
+      .grotesk {
+        font-family: "Outfit", sans-serif;
+        font-size: 132px;
+        font-weight: 900;
+        line-height: 0.88;
+        letter-spacing: -0.045em;
+        text-transform: uppercase;
+      }
+      .serif-it {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-weight: 700;
+        font-size: 124px;
+        line-height: 0.96;
+      }
+      .stamp {
+        display: inline-block;
+        align-self: flex-start;
+        margin-top: 8px;
+        padding: 6px 28px 12px;
+        border-radius: 18px;
+        background: #d7ff3f;
+        color: #07080b;
+      }
+      .is-lime .stamp { background: #07080b; color: #d7ff3f; }
+      .is-cobalt .stamp { background: #fbbc05; color: #051937; border: 4px solid #ffffff; box-shadow: 10px 10px 0 #051937; }
+
+      .t-bot {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 22px;
+        border-top: 2px solid rgba(255, 255, 255, 0.16);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 19px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+      .is-paper .t-bot, .is-lime .t-bot { border-top-color: rgba(7, 8, 11, 0.22); }
+
+      .tf-logo { height: 50px; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="7" data-width="1080" data-height="1920">
+      <canvas id="bg-shader" width="540" height="960"></canvas>
+
+      <!-- 0: SHOWREEL V3 (Post Fixado #1) -->
+      <section class="thumb is-dark" id="th-0">
+        <div class="t-top"><span>GABRIEL HENRIQUE</span><span class="t-badge">REEL · 2026</span></div>
+        <div class="t-mid">
+          <div class="t-kicker">DIREÇÃO DE ARTE · WEBGL · 3D</div>
+          <div class="grotesk">SHOWREEL</div>
+          <div class="serif-it">Portfólio</div>
+          <div class="grotesk"><span class="stamp">3D // V3.</span></div>
+        </div>
+        <div class="t-bot"><span>@GABRIELALVES.FDEV</span><span>▶ 0:16</span></div>
+      </section>
+
+      <!-- 1: TEM FEIRA? V2 -->
+      <section class="thumb is-cobalt" id="th-1">
+        <div class="t-top"><img class="tf-logo" src="assets/tem-feira-logo.svg" alt="Tem Feira?" /><span class="t-badge">AO VIVO</span></div>
+        <div class="t-mid">
+          <div class="t-kicker">108 FEIRAS · GOIÂNIA E APARECIDA</div>
+          <div class="grotesk">QUAL FEIRA</div>
+          <div class="serif-it">tá aberta</div>
+          <div class="grotesk"><span class="stamp">AGORA?</span></div>
+        </div>
+        <div class="t-bot"><span>TEMFEIRA.APP.BR</span><span>▶ 0:31</span></div>
+      </section>
+
+      <!-- 2: REEL 01 — 5 SITES ILEGAIS -->
+      <section class="thumb is-dark" id="th-2">
+        <div class="t-top"><span>RADAR // 01</span><span class="t-badge">SEM LOGIN</span></div>
+        <div class="t-mid">
+          <div class="t-kicker">UTILIDADE NO NAVEGADOR</div>
+          <div class="grotesk">5 SITES</div>
+          <div class="serif-it">que parecem</div>
+          <div class="grotesk"><span class="stamp">ILEGAIS.</span></div>
+        </div>
+        <div class="t-bot"><span>@GABRIELALVES.FDEV</span><span>▶ 0:14</span></div>
+      </section>
+
+      <!-- 3: REEL 02 — SAIR DE TEMPLATE -->
+      <section class="thumb is-paper" id="th-3">
+        <div class="t-top"><span>UI DESIGN // 02</span><span class="t-badge">21ST · MOBBIN</span></div>
+        <div class="t-mid">
+          <div class="t-kicker">FONTES · ÍCONES · COMPONENTES</div>
+          <div class="grotesk">5 SITES</div>
+          <div class="serif-it">matar cara de</div>
+          <div class="grotesk"><span class="stamp">TEMPLATE.</span></div>
+        </div>
+        <div class="t-bot"><span>@GABRIELALVES.FDEV</span><span>▶ 0:14</span></div>
+      </section>
+
+      <!-- 4: REEL 03 — OPEN-SOURCE -->
+      <section class="thumb is-dark" id="th-4">
+        <div class="t-top"><span>OPEN-SOURCE // 03</span><span class="t-badge">R$ 0 / MÊS</span></div>
+        <div class="t-mid">
+          <div class="t-kicker">CAL.COM · TALLY · EXCALIDRAW</div>
+          <div class="grotesk">4 GRÁTIS</div>
+          <div class="serif-it">no lugar de</div>
+          <div class="grotesk"><span class="stamp">SAAS CAROS.</span></div>
+        </div>
+        <div class="t-bot"><span>@GABRIELALVES.FDEV</span><span>▶ 0:14</span></div>
+      </section>
+
+      <!-- 5: REEL 04 — SITES CAROS -->
+      <section class="thumb is-dark" id="th-5">
+        <div class="t-top"><span>DIREÇÃO // 04</span><span class="t-badge">4 REGRAS</span></div>
+        <div class="t-mid">
+          <div class="t-kicker">ENGENHARIA VISUAL · CONVERSÃO</div>
+          <div class="grotesk">POR QUE</div>
+          <div class="serif-it">sites caros</div>
+          <div class="grotesk"><span class="stamp">PARECEM CAROS?</span></div>
+        </div>
+        <div class="t-bot"><span>@GABRIELALVES.FDEV</span><span>▶ 0:14</span></div>
+      </section>
+
+      <!-- 6: REEL 05 — PDF E IMAGEM -->
+      <section class="thumb is-lime" id="th-6">
+        <div class="t-top"><span>UTILIDADE // 05</span><span class="t-badge">ZERO CARTÃO</span></div>
+        <div class="t-mid">
+          <div class="t-kicker">TINYWOW · ILOVEPDF · PIXIAN</div>
+          <div class="grotesk">PARE DE</div>
+          <div class="serif-it">pagar pra</div>
+          <div class="grotesk"><span class="stamp">PDF E IMAGEM.</span></div>
+        </div>
+        <div class="t-bot"><span>@GABRIELALVES.FDEV</span><span>▶ 0:14</span></div>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const canvas = document.getElementById("bg-shader");
+        const gl = canvas.getContext("webgl", { preserveDrawingBuffer: true, antialias: false });
+        let draw = () => {};
+        if (gl) {
+          const vs = "attribute vec2 a; varying vec2 u; void main(){ u=a*0.5+0.5; gl_Position=vec4(a,0.0,1.0); }";
+          const fs = `
+            precision highp float;
+            varying vec2 u;
+            uniform float uS;
+            void main(){
+              float s = floor(uS);
+              vec2 p = (u - 0.5) * vec2(1.0, 1.777);
+              // 1: Tem Feira Cobalt Radar
+              if (s == 1.0) {
+                float r = length(p - vec2(0.15, -0.05));
+                vec3 bg = mix(vec3(0.047, 0.255, 0.525), vec3(0.019, 0.098, 0.215), smoothstep(0.0, 1.0, r));
+                float ring = 1.0 - smoothstep(0.0, 0.022, abs(fract(r * 7.5) - 0.5));
+                gl_FragColor = vec4(bg + vec3(0.55, 0.78, 1.0) * ring * 0.22, 1.0);
+                return;
+              }
+              // 6: Acid Lime Halftone
+              if (s == 6.0) {
+                vec2 cell = fract(u * vec2(24.0, 42.0)) - 0.5;
+                float d = 1.0 - smoothstep(0.12, 0.16, length(cell));
+                gl_FragColor = vec4(mix(vec3(0.843, 1.0, 0.247), vec3(0.03, 0.03, 0.04), d * 0.12), 1.0);
+                return;
+              }
+              // 3: Paper Topographic
+              if (s == 3.0) {
+                float e = sin(p.x*2.6 + 1.0)*cos(p.y*2.2) + sin(length(p)*4.2)*0.5;
+                float ln = 1.0 - smoothstep(0.0, 0.042, abs(fract(e*6.0 + 0.5) - 0.5));
+                gl_FragColor = vec4(mix(vec3(0.937, 0.937, 0.914), vec3(0.05, 0.05, 0.07), ln * 0.08), 1.0);
+                return;
+              }
+              // Dark Topographic / Silk (0, 2, 4, 5)
+              float e = sin(p.x*2.5 + s*1.3)*cos(p.y*2.2 - s*0.8) + sin(length(p)*4.4)*0.5;
+              float ln = 1.0 - smoothstep(0.0, 0.045, abs(fract(e*6.5 + 0.5) - 0.5));
+              float ml = 1.0 - smoothstep(0.0, 0.018, abs(fract(e*1.5 + 0.5) - 0.5));
+              vec3 bg = vec3(0.0196, 0.0196, 0.0275);
+              vec3 col = mix(bg, vec3(0.24, 0.27, 0.34), ln * 0.4);
+              col = mix(col, vec3(0.843, 1.0, 0.247), ml * 0.52);
+              gl_FragColor = vec4(col, 1.0);
+            }
+          `;
+          const cS = (tp, src) => { const sh = gl.createShader(tp); gl.shaderSource(sh, src); gl.compileShader(sh); return sh; };
+          const pr = gl.createProgram();
+          gl.attachShader(pr, cS(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, cS(gl.FRAGMENT_SHADER, fs));
+          gl.linkProgram(pr); gl.useProgram(pr);
+          const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+          const l = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
+          const uS = gl.getUniformLocation(pr, "uS");
+          draw = (s) => { gl.viewport(0,0,canvas.width,canvas.height); gl.uniform1f(uS, s); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); };
+        }
+        const els = [0,1,2,3,4,5,6].map((i) => document.getElementById("th-" + i));
+        const px = { t: 0 };
+        function render() {
+          const idx = Math.min(6, Math.max(0, Math.floor(px.t)));
+          draw(idx);
+          els.forEach((el, i) => { el.style.opacity = i === idx ? "1" : "0"; });
+        }
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo(px, { t: 0 }, { t: 6.99, duration: 7, ease: "none", onUpdate: render }, 0);
+        window.__timelines["main"] = tl;
+        render(); tl.seek(0);
+      })();
+    </script>
+  </body>
+</html>
