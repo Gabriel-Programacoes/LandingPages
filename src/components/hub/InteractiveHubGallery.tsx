@@ -52,7 +52,7 @@ function StackBrandIcon({ item }: { item: string }) {
 }
 
 export default function InteractiveHubGallery() {
-  const { t, profile, projects } = useLanguage();
+  const { locale, setLocale, t, profile, projects } = useLanguage();
   const framerReduced = useReducedMotion();
   const [mediaReduced, setMediaReduced] = useState(false);
 
@@ -284,6 +284,19 @@ export default function InteractiveHubGallery() {
             className="inline-flex min-h-[38px] sm:h-8 items-center rounded-full px-2 sm:px-3 text-[oklch(84%_0.01_260)] transition active:scale-[0.96] hover:bg-white/[0.08] hover:text-white"
           >
             {t.common.contact}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              triggerHaptic();
+              const order = ["pt-BR", "en", "es"] as const;
+              const next = order[(order.indexOf(locale) + 1) % order.length];
+              setLocale(next);
+            }}
+            aria-label={t.common.language}
+            className="inline-flex min-h-[38px] items-center justify-center rounded-full border-l border-white/[0.10] px-2.5 text-white transition active:scale-[0.94] hover:bg-white/[0.08] md:hidden"
+          >
+            {locale === "pt-BR" ? "PT" : locale.toUpperCase()}
           </button>
           <div className="hidden md:block">
             <LanguageSelector showIcon={false} className="rounded-full border-0 bg-white/[0.04] shadow-none" />
