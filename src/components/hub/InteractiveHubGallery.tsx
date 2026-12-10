@@ -173,11 +173,13 @@ export default function InteractiveHubGallery() {
   const handleSelect3D = useCallback(
     (index: number) => {
       triggerHaptic();
-      scrollToProject(index);
+      if (index !== safeIndex) {
+        scrollToProject(index);
+      }
       setActiveIndex(index);
       setCaseIndex(index);
     },
-    [scrollToProject, triggerHaptic]
+    [safeIndex, scrollToProject, triggerHaptic]
   );
 
   const handleSwipeStep = useCallback(
@@ -226,7 +228,7 @@ export default function InteractiveHubGallery() {
     if (el) el.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth" });
   };
 
-  const canvasPaused = indexOpen || !galleryInView;
+  const canvasPaused = indexOpen || !galleryInView || (isMobile && caseIndex !== null);
 
   return (
     <main className="relative min-h-dvh w-full overflow-x-clip bg-[oklch(7%_0.008_260)] text-[oklch(95%_0.005_260)] font-[family-name:var(--font-geist-sans)]">

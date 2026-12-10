@@ -122,7 +122,7 @@ export function CaseStudyDrawer({ project, t, onClose }: CaseStudyDrawerProps) {
             exit={reduced ? undefined : { opacity: 0 }}
             transition={{ duration: 0.22 }}
             onClick={onClose}
-            className="fixed inset-0 bg-black/55 backdrop-blur-[3px]"
+            className="fixed inset-0 bg-black/70 sm:bg-black/55 sm:backdrop-blur-[3px]"
             aria-hidden="true"
           />
 
@@ -136,11 +136,15 @@ export function CaseStudyDrawer({ project, t, onClose }: CaseStudyDrawerProps) {
             onDragEnd={(_, info) => {
               if (info.offset.y > 90 || info.velocity.y > 420) onClose();
             }}
-            initial={reduced ? false : isMobile ? { y: "100%", opacity: 0.9 } : { x: 48, opacity: 0 }}
+            initial={reduced ? false : isMobile ? { y: "100%" } : { x: 48, opacity: 0 }}
             animate={{ x: 0, y: 0, opacity: 1 }}
-            exit={reduced ? undefined : isMobile ? { y: "100%", opacity: 0.9 } : { x: 48, opacity: 0 }}
-            transition={{ type: "spring", stiffness: 360, damping: 34 }}
-            className="relative z-10 flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-t-3xl border border-white/[0.12] bg-[oklch(10%_0.008_260/0.95)] text-[oklch(95%_0.005_260)] backdrop-blur-2xl backdrop-saturate-[180%] shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_32px_96px_rgba(0,0,0,0.7)] sm:m-4 sm:max-h-[calc(100dvh-2rem)] sm:w-[460px] sm:rounded-3xl"
+            exit={reduced ? undefined : isMobile ? { y: "100%" } : { x: 48, opacity: 0 }}
+            transition={
+              isMobile
+                ? { duration: 0.28, ease: [0.22, 1, 0.36, 1] }
+                : { type: "spring", stiffness: 360, damping: 34 }
+            }
+            className="relative z-10 flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-t-3xl border border-white/[0.12] bg-[#0c0d12] text-[oklch(95%_0.005_260)] will-change-transform shadow-[0_-12px_40px_rgba(0,0,0,0.65)] sm:m-4 sm:max-h-[calc(100dvh-2rem)] sm:w-[460px] sm:rounded-3xl sm:bg-[oklch(10%_0.008_260/0.95)] sm:backdrop-blur-2xl sm:backdrop-saturate-[180%] sm:shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_32px_96px_rgba(0,0,0,0.7)]"
           >
             {/* Mobile drag-to-dismiss handle */}
             <div className="flex justify-center pt-2.5 pb-0.5 sm:hidden" aria-hidden="true">
