@@ -8,6 +8,7 @@ import { createProceduralProjectTexture, loadRealProjectTexture } from "./projec
 
 const PLANE_SPACING = 4.4;
 const OBSIDIAN_HEX = "#050507";
+const noopRaycast: THREE.Mesh["raycast"] = () => {};
 
 const ARTWORK_VERTEX_SHADER = /* glsl */ `
   uniform float uVelocity;
@@ -62,14 +63,19 @@ const ARTWORK_FRAGMENT_SHADER = /* glsl */ `
     float shapeMask = 1.0 - smoothstep(-0.004, 0.004, d);
     if (shapeMask < 0.005) discard;
 
-    // Subtle chromatic dispersion proportional to velocity
+    // Subtle chromatic dispersion only during fast motion (1-tap texture read at rest for mobile GPU speed)
     float shift = clamp(abs(uVelocity) * 0.0045, 0.0, 0.011);
-    vec2 dir = vec2(shift, shift * 0.25);
-
-    float r = texture2D(uTexture, vUv + dir).r;
-    float g = texture2D(uTexture, vUv).g;
-    float b = texture2D(uTexture, vUv - dir).b;
-    vec3 color = vec3(r, g, b);
+    vec3 color;
+    if (shift > 0.0005) {
+      vec2 dir = vec2(shift, shift * 0.25);
+      color = vec3(
+        texture2D(uTexture, vUv + dir).r,
+        texture2D(uTexture, vUv).g,
+        texture2D(uTexture, vUv - dir).b
+      );
+    } else {
+      color = texture2D(uTexture, vUv).rgb;
+    }
 
     // Subtle studio lighting boost on focused/hovered plane
     float lift = 0.88 + uActive * 0.12 + uHover * 0.08;
@@ -141,9 +147,10 @@ function ArtworkPlane({
   const hoverSmoothRef = useRef(0);
   const timeRef = useRef(0);
 
+  const segs = isPortrait ? 12 : 24;
   const geometry = useMemo(
-    () => new THREE.PlaneGeometry(planeSize[0], planeSize[1], 24, 24),
-    [planeSize]
+    () => new THREE.PlaneGeometry(planeSize[0], planeSize[1], segs, segs),
+    [planeSize, segs]
   );
 
   const material = useMemo(() => {
@@ -253,10 +260,14 @@ function ArtworkPlane({
 
     // Fade out gracefully as a plane passes behind the camera (z > 0.8) or deep in the tunnel
     let opacity = 1;
+    const nearFadeRange = isPortrait ? 1.2 : 2.2;
+    const farCullStart = isPortrait ? spacing * 1.9 : spacing * 3.6;
+    const farFadeRange = isPortrait ? 2.6 : 6.0;
+
     if (z > 0.8) {
-      opacity = Math.max(0, 1 - (z - 0.8) / 2.2);
-    } else if (z < -spacing * 3.6) {
-      opacity = Math.max(0, 1 - (Math.abs(z) - spacing * 3.6) / 6.0);
+      opacity = Math.max(0, 1 - (z - 0.8) / nearFadeRange);
+    } else if (z < -farCullStart) {
+      opacity = Math.max(0, 1 - (Math.abs(z) - farCullStart) / farFadeRange);
     }
     if (focusedIndex !== null && !isThisFocused) {
       opacity *= 0.28;
@@ -265,6 +276,8 @@ function ArtworkPlane({
     const fogMix = z < 0 ? Math.min(0.88, Math.abs(z) / (spacing * 4.2)) : 0;
 
     mesh.visible = opacity > 0.01;
+    // Prevent passed/faded planes (z > 0.75 between camera and focused card) from hijacking raycast clicks
+    mesh.raycast = opacity > 0.3 && z <= 0.75 ? THREE.Mesh.prototype.raycast : noopRaycast;
     mesh.renderOrder = Math.round(1000 + z * 10);
 
     material.uniforms.uVelocity.value = velocityRef.current;
@@ -290,6 +303,7 @@ function ArtworkPlane({
         document.body.style.cursor = "";
       }}
       onClick={(e) => {
+        if (e.delta > 8) return;
         e.stopPropagation();
         onSelect(index);
       }}
@@ -421,7 +435,7 @@ function GalleryScene({
     <>
       <color attach="background" args={[OBSIDIAN_HEX]} />
       <fogExp2 attach="fog" args={[OBSIDIAN_HEX, 0.048]} />
-      <AmbientParticles count={isPortrait ? 80 : 180} />
+      <AmbientParticles count={isPortrait ? 45 : 180} />
       {projects.map((project, index) => (
         <ArtworkPlane
           key={project.slug}
@@ -531,10 +545,10 @@ export default function SpatialGalleryCanvas({
       <CanvasErrorBoundary onError={onWebGLUnavailable}>
         <Canvas
           frameloop={frameloop}
-          dpr={isMobile ? [1, 1.5] : [1, 2]}
+          dpr={isMobile ? [1, 1.25] : [1, 2]}
           camera={{ position: [0, 0, 4.55], fov: 46, near: 0.1, far: 60 }}
           gl={{
-            antialias: true,
+            antialias: !isMobile,
             alpha: false,
             powerPreference: "high-performance",
           }}

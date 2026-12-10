@@ -249,7 +249,7 @@ export default function InteractiveHubGallery() {
 
         <nav
           aria-label="Hub Navigation"
-          className="pointer-events-auto flex items-center gap-0.5 sm:gap-1 rounded-full border border-white/[0.12] bg-[oklch(9%_0.008_260/0.84)] p-1 backdrop-blur-xl backdrop-saturate-[180%] shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_12px_32px_rgba(0,0,0,0.45)] font-[family-name:var(--font-geist-mono)] text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.16em]"
+          className="pointer-events-auto flex items-center gap-0.5 sm:gap-1 rounded-full border border-white/[0.12] bg-[oklch(9%_0.008_260/0.94)] sm:bg-[oklch(9%_0.008_260/0.84)] p-1 sm:backdrop-blur-xl sm:backdrop-saturate-[180%] shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_12px_32px_rgba(0,0,0,0.45)] font-[family-name:var(--font-geist-mono)] text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.16em]"
         >
           {!is2DFallback && (
             <button
@@ -357,7 +357,7 @@ export default function InteractiveHubGallery() {
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -8 }}
-                      transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                      transition={{ duration: isMobile ? 0.14 : 0.22, ease: [0.16, 1, 0.3, 1] }}
                     >
                       <div className="flex items-center gap-2 font-[family-name:var(--font-geist-mono)] text-[10px] uppercase tracking-[0.2em]">
                         <span className="tabular-nums text-[oklch(74%_0.01_260)]">
@@ -396,7 +396,7 @@ export default function InteractiveHubGallery() {
                     </span>
                   )}
 
-                  <div className="flex shrink-0 items-center overflow-hidden rounded-full border border-white/[0.12] bg-[oklch(9%_0.008_260/0.84)] backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.10)]">
+                  <div className="flex shrink-0 items-center overflow-hidden rounded-full border border-white/[0.12] bg-[oklch(9%_0.008_260/0.94)] sm:bg-[oklch(9%_0.008_260/0.84)] sm:backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.10)]">
                     <button
                       type="button"
                       onClick={() => {
@@ -426,7 +426,7 @@ export default function InteractiveHubGallery() {
                   <button
                     type="button"
                     onClick={() => handleSelect3D(safeIndex)}
-                    className="inline-flex h-11 shrink-0 items-center justify-center rounded-full border border-white/[0.16] bg-[oklch(9%_0.008_260/0.84)] px-3.5 sm:px-4 font-[family-name:var(--font-geist-mono)] text-[10px] font-semibold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[oklch(88%_0.008_260)] backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.10)] transition active:scale-[0.96] hover:border-white/40 hover:text-white"
+                    className="inline-flex h-11 shrink-0 items-center justify-center rounded-full border border-white/[0.16] bg-[oklch(9%_0.008_260/0.94)] sm:bg-[oklch(9%_0.008_260/0.84)] px-3.5 sm:px-4 font-[family-name:var(--font-geist-mono)] text-[10px] font-semibold uppercase tracking-[0.14em] sm:tracking-[0.16em] text-[oklch(88%_0.008_260)] sm:backdrop-blur-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.10)] transition active:scale-[0.96] hover:border-white/40 hover:text-white"
                   >
                     <span className="sm:hidden">Case</span>
                     <span className="hidden sm:inline">{t.observatory.casePanel.selectedCase}</span>
