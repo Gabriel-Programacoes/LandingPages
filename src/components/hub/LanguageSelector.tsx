@@ -1,7 +1,6 @@
 "use client";
 
-import { useId } from "react";
-import { motion } from "framer-motion";
+import { useLayoutEffect, useRef, useState } from "react";
 import { GlobeHemisphereWestIcon } from "@phosphor-icons/react";
 import { useLanguage } from "@/lib/i18n/LanguageContext";
 import { Locale } from "@/lib/i18n/types";
@@ -24,36 +23,66 @@ export default function LanguageSelector({
   showIcon = true,
 }: LanguageSelectorProps) {
   const { locale, setLocale, t } = useLanguage();
-  const instanceId = useId();
+  const trackRef = useRef<HTMLDivElement>(null);
+  const btnRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const [indicator, setIndicator] = useState<{ left: number; width: number; ready: boolean }>({
+    left: 0,
+    width: 0,
+    ready: false,
+  });
+
+  const activeIdx = Math.max(
+    0,
+    OPTIONS.findIndex((o) => o.locale === locale)
+  );
+
+  // Local DOM-relative measurement so the sliding pill NEVER flies across the viewport
+  useLayoutEffect(() => {
+    const update = () => {
+      const btn = btnRefs.current[activeIdx];
+      if (!btn || btn.offsetWidth === 0) return;
+      setIndicator({ left: btn.offsetLeft, width: btn.offsetWidth, ready: true });
+    };
+    update();
+    window.addEventListener("resize", update, { passive: true });
+    return () => window.removeEventListener("resize", update);
+  }, [activeIdx, variant]);
 
   if (variant === "compact") {
     return (
       <div
-        className={`flex items-center gap-1 rounded-xl border border-white/[0.08] bg-white/[0.03] p-1 ${className}`}
+        ref={trackRef}
+        className={`relative flex items-center gap-1 rounded-xl border border-white/[0.08] bg-white/[0.03] p-1 ${className}`}
         role="group"
         aria-label={t.common.language}
       >
-        {OPTIONS.map((opt) => {
+        {indicator.ready && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1 bottom-1 left-0 rounded-lg border border-white/14 bg-white/12 shadow-[0_0_12px_rgba(255,255,255,0.06)] transition-[transform,width] duration-200 ease-out will-change-transform"
+            style={{
+              width: indicator.width,
+              transform: `translate3d(${indicator.left}px, 0, 0)`,
+            }}
+          />
+        )}
+        {OPTIONS.map((opt, idx) => {
           const isActive = locale === opt.locale;
           return (
             <button
               key={opt.locale}
+              ref={(el) => {
+                btnRefs.current[idx] = el;
+              }}
               type="button"
               onClick={() => setLocale(opt.locale)}
               aria-pressed={isActive}
               title={opt.fullLabel}
-              className={`relative flex-1 py-1 px-2 text-center font-[family-name:var(--font-geist-mono)] text-[9px] font-bold uppercase tracking-[0.14em] transition-colors ${
-                isActive ? "text-white" : "text-white/36 hover:text-white/70"
+              className={`relative z-10 flex-1 py-1.5 px-2 text-center font-[family-name:var(--font-geist-mono)] text-[10px] font-bold uppercase tracking-[0.14em] transition-colors ${
+                isActive ? "text-white" : "text-white/40 hover:text-white/75"
               }`}
             >
-              {isActive && (
-                <motion.span
-                  layoutId={`${instanceId}-compact`}
-                  className="absolute inset-0 rounded-lg bg-white/12 border border-white/14 shadow-[0_0_12px_rgba(255,255,255,0.06)]"
-                  transition={{ type: "spring", stiffness: 450, damping: 32 }}
-                />
-              )}
-              <span className="relative z-10">{opt.label}</span>
+              {opt.label}
             </button>
           );
         })}
@@ -72,28 +101,34 @@ export default function LanguageSelector({
           <GlobeHemisphereWestIcon className="size-3.5" weight="duotone" />
         </span>
       )}
-      <div className="flex items-center gap-0.5">
-        {OPTIONS.map((opt) => {
+      <div ref={trackRef} className="relative flex items-center gap-0.5">
+        {indicator.ready && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 rounded-md border border-white/20 bg-white/[0.14] shadow-[0_0_14px_rgba(255,255,255,0.08)] transition-[transform,width] duration-200 ease-out will-change-transform"
+            style={{
+              width: indicator.width,
+              transform: `translate3d(${indicator.left}px, 0, 0)`,
+            }}
+          />
+        )}
+        {OPTIONS.map((opt, idx) => {
           const isActive = locale === opt.locale;
           return (
             <button
               key={opt.locale}
+              ref={(el) => {
+                btnRefs.current[idx] = el;
+              }}
               type="button"
               onClick={() => setLocale(opt.locale)}
               aria-pressed={isActive}
               title={opt.fullLabel}
-              className={`relative rounded-md px-2.5 py-1 font-[family-name:var(--font-geist-mono)] text-[10px] font-bold uppercase tracking-[0.15em] transition-colors ${
+              className={`relative z-10 rounded-md px-2.5 py-1 font-[family-name:var(--font-geist-mono)] text-[10px] font-bold uppercase tracking-[0.15em] transition-colors ${
                 isActive ? "text-white" : "text-white/40 hover:text-white/75"
               }`}
             >
-              {isActive && (
-                <motion.span
-                  layoutId={`${instanceId}-pill`}
-                  className="absolute inset-0 rounded-md bg-white/[0.14] border border-white/20 shadow-[0_0_14px_rgba(255,255,255,0.08)]"
-                  transition={{ type: "spring", stiffness: 500, damping: 35 }}
-                />
-              )}
-              <span className="relative z-10">{opt.label}</span>
+              {opt.label}
             </button>
           );
         })}

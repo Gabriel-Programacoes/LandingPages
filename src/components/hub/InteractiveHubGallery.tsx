@@ -241,9 +241,9 @@ export default function InteractiveHubGallery() {
         <button
           type="button"
           onClick={() => window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" })}
-          className="pointer-events-auto flex min-h-[44px] flex-col justify-center text-left active:scale-[0.97] transition-transform"
+          className="pointer-events-auto flex min-h-[44px] min-w-0 shrink flex-col justify-center text-left active:scale-[0.97] transition-transform"
         >
-          <span className="font-[family-name:var(--font-editorial)] text-sm font-semibold tracking-[0.04em] text-[oklch(96%_0.005_260)] sm:text-base">
+          <span className="truncate font-[family-name:var(--font-editorial)] text-sm font-semibold tracking-[0.04em] text-[oklch(96%_0.005_260)] sm:text-base">
             {profile.shortName}
           </span>
           <span className="hidden font-[family-name:var(--font-geist-mono)] text-[10px] uppercase tracking-[0.16em] text-[oklch(62%_0.01_260)] sm:block">
@@ -253,7 +253,7 @@ export default function InteractiveHubGallery() {
 
         <nav
           aria-label="Hub Navigation"
-          className="pointer-events-auto flex items-center gap-0.5 sm:gap-1 rounded-full border border-white/[0.12] bg-[oklch(9%_0.008_260/0.94)] sm:bg-[oklch(9%_0.008_260/0.84)] p-1 sm:backdrop-blur-xl sm:backdrop-saturate-[180%] shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_12px_32px_rgba(0,0,0,0.45)] font-[family-name:var(--font-geist-mono)] text-[10px] uppercase tracking-[0.14em] sm:tracking-[0.16em]"
+          className="pointer-events-auto flex shrink-0 items-center gap-0.5 sm:gap-1 rounded-full border border-white/[0.12] bg-[oklch(9%_0.008_260/0.94)] sm:bg-[oklch(9%_0.008_260/0.84)] p-1 sm:backdrop-blur-xl sm:backdrop-saturate-[180%] shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_12px_32px_rgba(0,0,0,0.45)] font-[family-name:var(--font-geist-mono)] text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.16em]"
         >
           {!is2DFallback && (
             <button
@@ -262,7 +262,7 @@ export default function InteractiveHubGallery() {
                 triggerHaptic();
                 setIndexOpen(true);
               }}
-              className="inline-flex min-h-[38px] sm:h-8 items-center gap-1.5 rounded-full px-2.5 sm:px-3 text-[oklch(84%_0.01_260)] transition active:scale-[0.96] hover:bg-white/[0.08] hover:text-white"
+              className="inline-flex min-h-[38px] sm:h-8 items-center gap-1.5 rounded-full px-2 sm:px-3 text-[oklch(84%_0.01_260)] transition active:scale-[0.96] hover:bg-white/[0.08] hover:text-white"
             >
               <SquaresFourIcon className="size-3.5" weight="duotone" />
               <span className="hidden sm:inline">Index</span>
@@ -274,18 +274,20 @@ export default function InteractiveHubGallery() {
           <button
             type="button"
             onClick={() => scrollToSection("about")}
-            className="inline-flex min-h-[38px] sm:h-8 items-center rounded-full px-2.5 sm:px-3 text-[oklch(84%_0.01_260)] transition active:scale-[0.96] hover:bg-white/[0.08] hover:text-white"
+            className="inline-flex min-h-[38px] sm:h-8 items-center rounded-full px-2 sm:px-3 text-[oklch(84%_0.01_260)] transition active:scale-[0.96] hover:bg-white/[0.08] hover:text-white"
           >
             {t.about.eyebrow}
           </button>
           <button
             type="button"
             onClick={() => scrollToSection("contact")}
-            className="inline-flex min-h-[38px] sm:h-8 items-center rounded-full px-2.5 sm:px-3 text-[oklch(84%_0.01_260)] transition active:scale-[0.96] hover:bg-white/[0.08] hover:text-white"
+            className="inline-flex min-h-[38px] sm:h-8 items-center rounded-full px-2 sm:px-3 text-[oklch(84%_0.01_260)] transition active:scale-[0.96] hover:bg-white/[0.08] hover:text-white"
           >
             {t.common.contact}
           </button>
-          <LanguageSelector showIcon={false} className="hidden rounded-full border-0 bg-white/[0.04] shadow-none md:inline-flex" />
+          <div className="hidden md:block">
+            <LanguageSelector showIcon={false} className="rounded-full border-0 bg-white/[0.04] shadow-none" />
+          </div>
         </nav>
       </header>
 

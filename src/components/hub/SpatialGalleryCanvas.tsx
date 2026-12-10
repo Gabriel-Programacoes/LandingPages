@@ -146,6 +146,7 @@ function ArtworkPlane({
   const hoveredRef = useRef(false);
   const hoverSmoothRef = useRef(0);
   const timeRef = useRef(0);
+  const initialProjectRef = useRef(project);
 
   const segs = isPortrait ? 12 : 24;
   const geometry = useMemo(
@@ -153,8 +154,10 @@ function ArtworkPlane({
     [planeSize, segs]
   );
 
+  // Keyed on project.slug so language switches never dispose/recreate GPU textures or flash WebGL
   const material = useMemo(() => {
-    const initialTex = createProceduralProjectTexture(project, index, total);
+    const baseProject = initialProjectRef.current;
+    const initialTex = createProceduralProjectTexture(baseProject, index, total);
     return new THREE.ShaderMaterial({
       vertexShader: ARTWORK_VERTEX_SHADER,
       fragmentShader: ARTWORK_FRAGMENT_SHADER,
@@ -166,24 +169,25 @@ function ArtworkPlane({
         uHover: { value: 0 },
         uActive: { value: 0 },
         uOpacity: { value: 1 },
-        uAccent: { value: new THREE.Color(project.accent) },
+        uAccent: { value: new THREE.Color(baseProject.accent) },
         uFogColor: { value: new THREE.Color(OBSIDIAN_HEX) },
         uFogMix: { value: 0 },
         uTime: { value: 0 },
       },
     });
-  }, [project, index, total]);
+  }, [project.slug, index, total]);
 
   // Redraw procedural poster once Fontshare Synonym finishes loading, and upgrade to real screenshot if available
   useEffect(() => {
     let cancelled = false;
     let hasRealTexture = false;
     let loadedTex: THREE.Texture | null = null;
+    const baseProject = initialProjectRef.current;
 
     if (typeof document !== "undefined" && document.fonts) {
       document.fonts.ready.then(() => {
         if (cancelled || hasRealTexture) return;
-        const refreshed = createProceduralProjectTexture(project, index, total);
+        const refreshed = createProceduralProjectTexture(baseProject, index, total);
         const oldTex = material.uniforms.uTexture.value as THREE.Texture | null;
         material.uniforms.uTexture.value = refreshed;
         if (oldTex && oldTex !== refreshed) oldTex.dispose();
@@ -207,7 +211,7 @@ function ArtworkPlane({
       cancelled = true;
       if (loadedTex) loadedTex.dispose();
     };
-  }, [project, index, total, material]);
+  }, [project.slug, index, total, material]);
 
   // Dispose GPU geometry, material, and texture on unmount
   useEffect(() => {
