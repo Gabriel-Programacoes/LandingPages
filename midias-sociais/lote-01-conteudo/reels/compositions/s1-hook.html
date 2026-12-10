@@ -1,0 +1,87 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; }
+    #h-bg { position: absolute; inset: 0; background: #d7ff3f; }
+    #h-shader { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; opacity: 0.14; }
+    #h-ghost {
+      position: absolute; right: -60px; top: 240px;
+      font-family: "Outfit", sans-serif; font-size: 460px; font-weight: 900; line-height: 0.78; letter-spacing: -0.06em;
+      color: transparent; -webkit-text-stroke: 2.5px rgba(5,5,7,0.12);
+      z-index: 2;
+    }
+    #h-wrap {
+      position: absolute; inset: 0; padding: 265px 92px 370px;
+      display: flex; flex-direction: column; justify-content: space-between; color: #050507; z-index: 5;
+    }
+    .h-kicker {
+      font-family: "JetBrains Mono", monospace; font-size: 21px; font-weight: 700; letter-spacing: 0.18em;
+      text-transform: uppercase; color: #050507;
+    }
+    .h-main { margin: auto 0; }
+    .h-mask { overflow: hidden; padding: 0 20px 14px 0; }
+    .h-grotesk { display: block; font-family: "Outfit", sans-serif; font-size: 132px; font-weight: 900; line-height: 0.88; letter-spacing: -0.045em; text-transform: uppercase; }
+    .h-italic { display: block; font-family: "Playfair Display", serif; font-style: italic; font-weight: 700; font-size: 124px; line-height: 0.96; }
+    #h-stamp {
+      display: inline-block; margin-top: 10px; padding: 6px 30px 12px; border-radius: 18px;
+      background: #050507; color: #d7ff3f;
+      font-family: "Outfit", sans-serif; font-size: 126px; font-weight: 900; line-height: 0.9; letter-spacing: -0.045em;
+    }
+    .h-foot { font-family: "JetBrains Mono", monospace; font-size: 19px; letter-spacing: 0.16em; opacity: 0.65; display: flex; justify-content: space-between; }
+  </style>
+  <div id="root" data-composition-id="s1-hook" data-width="1080" data-height="1920">
+    <div id="h-bg"></div>
+    <canvas id="h-shader" width="540" height="960"></canvas>
+    <div id="h-ghost" data-layout-allow-overflow="true">05</div>
+    <div id="h-wrap">
+      <div class="h-kicker">PRODUTIVIDADE · ZERO LOGIN</div>
+      <div class="h-main">
+        <div class="h-mask"><span class="h-grotesk" id="h-l1">PARE DE PAGAR</span></div>
+        <div class="h-mask"><span class="h-italic" id="h-l2">pra mexer em</span></div>
+        <div id="h-stamp">PDF E IMAGEM.</div>
+      </div>
+      <div class="h-foot"><span>@GABRIELALVES.FDEV</span><span>SALVA ESSE REEL</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const canvas = document.getElementById("h-shader");
+      const gl = canvas.getContext("webgl", { preserveDrawingBuffer: true, antialias: false });
+      let draw = () => {};
+      if (gl) {
+        const vs = "attribute vec2 a; varying vec2 u; void main(){ u=a*0.5+0.5; gl_Position=vec4(a,0.0,1.0); }";
+        const isDark = false;
+        const fs = `precision highp float; varying vec2 u; uniform float t;
+        void main(){
+          vec2 p = (u - 0.5) * vec2(1.0, 1.777);
+          float e = sin(p.x*2.6 + t*1.1)*cos(p.y*2.2 - t*0.8) + sin(length(p)*4.2 - t*1.3)*0.5;
+          float ln = 1.0 - smoothstep(0.0, 0.045, abs(fract(e*6.5 + 0.5) - 0.5));
+          float ml = 1.0 - smoothstep(0.0, 0.018, abs(fract(e*1.4 + 0.5) - 0.5));
+          vec3 bg = ${isDark ? "vec3(0.0196,0.0196,0.0275)" : "vec3(0.937,0.937,0.914)"};
+          vec3 wire = ${isDark ? "vec3(0.24,0.27,0.34)" : "vec3(0.05,0.05,0.07)"};
+          vec3 lime = vec3(0.843,1.0,0.247);
+          vec3 c = mix(bg, wire, ln * ${isDark ? "0.42" : "0.10"});
+          c = mix(c, lime, ml * ${isDark ? "0.52" : "0.18"});
+          gl_FragColor = vec4(c, 1.0);
+        }`;
+        const cS = (tp, s) => { const sh = gl.createShader(tp); gl.shaderSource(sh, s); gl.compileShader(sh); return sh; };
+        const pr = gl.createProgram();
+        gl.attachShader(pr, cS(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, cS(gl.FRAGMENT_SHADER, fs));
+        gl.linkProgram(pr); gl.useProgram(pr);
+        const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+        const l = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
+        const uT = gl.getUniformLocation(pr, "t");
+        draw = (val) => { gl.viewport(0,0,canvas.width,canvas.height); gl.uniform1f(uT, val); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); };
+      }
+      const px = { t: 0 };
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(px, { t: 0 }, { t: 2.4, duration: 2.4, ease: "none", onUpdate: () => draw(px.t) }, 0);
+      tl.fromTo("#h-l1", { yPercent: 118 }, { yPercent: 0, duration: 0.45, ease: "expo.out" }, 0.06);
+      tl.fromTo("#h-l2", { yPercent: 118 }, { yPercent: 0, duration: 0.45, ease: "expo.out" }, 0.2);
+      tl.fromTo("#h-stamp", { scale: 1.4, opacity: 0, rotation: -4 }, { scale: 1, opacity: 1, rotation: -1.5, duration: 0.4, ease: "expo.out" }, 0.45);
+      window.__timelines["s1-hook"] = tl;
+      draw(0);
+      tl.seek(0);
+    })();
+  </script>
+</template>

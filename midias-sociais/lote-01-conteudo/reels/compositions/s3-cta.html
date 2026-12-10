@@ -1,0 +1,45 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; }
+    #c-bg {
+      position: absolute; inset: 0; background: #050507;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 90px 90px;
+    }
+    #c-wrap {
+      position: absolute; inset: 0; padding: 270px 92px 370px;
+      display: flex; flex-direction: column; justify-content: space-between; color: #f4f5f8; z-index: 5;
+    }
+    .c-top { font-family: "JetBrains Mono", monospace; font-size: 20px; letter-spacing: 0.2em; color: #d7ff3f; font-weight: 700; }
+    .c-mid { margin: auto 0; display: flex; flex-direction: column; gap: 34px; }
+    #c-title { font-family: "Playfair Display", serif; font-style: italic; font-weight: 700; font-size: 118px; line-height: 0.95; color: #f4f5f8; }
+    #c-pill {
+      display: inline-flex; align-self: flex-start; align-items: center; gap: 18px;
+      padding: 28px 44px; border-radius: 18px; background: #d7ff3f; color: #050507;
+      font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 700;
+    }
+    .c-foot { display: flex; justify-content: space-between; border-top: 1.5px solid rgba(255,255,255,0.18); padding-top: 22px; font-family: "JetBrains Mono", monospace; font-size: 20px; letter-spacing: 0.16em; color: #949ba9; }
+  </style>
+  <div id="root" data-composition-id="s3-cta" data-width="1080" data-height="1920">
+    <div id="c-bg"></div>
+    <div id="c-wrap">
+      <div class="c-top">SALVAR · COMPARTILHAR · SEGUIR</div>
+      <div class="c-mid">
+        <div id="c-title">Manda pra alguém</div>
+        <div id="c-pill">landingpages-hub.vercel.app ↗</div>
+      </div>
+      <div class="c-foot"><span>@GABRIELALVES.FDEV</span><span>LINK NA BIO</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#c-title", { y: 40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "expo.out" }, 0.04);
+      tl.fromTo("#c-pill", { scale: 0.88, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(1.6)" }, 0.25);
+      window.__timelines["s3-cta"] = tl;
+      tl.seek(0);
+    })();
+  </script>
+</template>

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1350" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* STYLE 03: SWISS EDITORIAL SPLIT-LEDGER (Bone Paper + Matte Ink + Red/Lime Savings Receipt) */
+      :root { --paper: #efefe9; --ink: #07080b; --accent: #d7ff3f; --red: #e53935; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1350px; overflow: hidden; background: #efefe9; font-family: "Inter", sans-serif; -webkit-font-smoothing: antialiased; }
+      #root { position: relative; width: 1080px; height: 1350px; overflow: hidden; }
+      #bg-shader { position: absolute; inset: 0; width: 1080px; height: 1350px; display: block; z-index: 1; }
+      .slide { position: absolute; inset: 0; padding: 66px 74px 62px; display: flex; flex-direction: column; justify-content: space-between; opacity: 0; z-index: 4; }
+      .slide.is-paper { color: var(--ink); }
+      .slide.is-dark { color: #f4f5f8; }
+
+      .top-bar { display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; border-bottom: 2px solid #07080b; font-family: "JetBrains Mono", monospace; font-size: 19px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; }
+      .is-dark .top-bar { border-bottom-color: rgba(255,255,255,0.2); color: #949ba9; }
+      .pill { padding: 6px 16px; border-radius: 999px; background: #07080b; color: var(--accent); font-weight: 700; }
+      .is-dark .pill { background: var(--accent); color: #07080b; }
+      .bot-bar { display: flex; justify-content: space-between; align-items: center; padding-top: 20px; border-top: 2px solid #07080b; font-family: "JetBrains Mono", monospace; font-size: 18px; letter-spacing: 0.15em; text-transform: uppercase; }
+      .is-dark .bot-bar { border-top-color: rgba(255,255,255,0.2); color: #949ba9; }
+
+      .body { margin: auto 0; display: flex; flex-direction: column; gap: 30px; }
+      .kicker { font-family: "JetBrains Mono", monospace; font-size: 20px; font-weight: 700; letter-spacing: 0.18em; color: var(--accent); }
+      .is-paper .kicker { color: #07080b; background: var(--accent); align-self: flex-start; padding: 6px 18px; border-radius: 999px; }
+      .grotesk { font-family: "Outfit", sans-serif; font-size: 118px; font-weight: 900; line-height: 0.88; letter-spacing: -0.045em; text-transform: uppercase; }
+      .serif-it { font-family: "Playfair Display", serif; font-style: italic; font-weight: 700; font-size: 112px; line-height: 0.96; }
+      .stamp { display: inline-block; padding: 4px 26px 12px; background: var(--accent); color: #07080b; border: 3px solid #07080b; border-radius: 16px; margin-top: 8px; }
+      .sub { font-size: 30px; line-height: 1.42; max-width: 780px; border-left: 3px solid #07080b; padding-left: 22px; color: #2b2f38; }
+      .is-dark .sub { color: #b8bfcc; border-left-color: var(--accent); }
+
+      /* Split Comparison Receipt */
+      .ledger { display: grid; grid-template-columns: 1fr 1fr; border: 3px solid #07080b; border-radius: 22px; overflow: hidden; box-shadow: 12px 12px 0 #07080b; }
+      .led-left { background: #ffffff; padding: 28px 30px; border-right: 3px solid #07080b; }
+      .led-right { background: var(--accent); padding: 28px 30px; }
+      .led-k { font-family: "JetBrains Mono", monospace; font-size: 16px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; margin-bottom: 10px; }
+      .led-left .led-k { color: var(--red); }
+      .led-right .led-k { color: #07080b; }
+      .led-old { font-family: "Outfit", sans-serif; font-size: 46px; font-weight: 900; color: #666c78; text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 4px; }
+      .led-new { font-family: "Outfit", sans-serif; font-size: 48px; font-weight: 900; color: #07080b; }
+      .led-price { font-family: "JetBrains Mono", monospace; font-size: 20px; font-weight: 700; margin-top: 8px; }
+
+      .h2 { font-family: "Outfit", sans-serif; font-size: 92px; font-weight: 900; line-height: 0.92; letter-spacing: -0.045em; }
+      .desc { font-size: 31px; line-height: 1.42; color: #262a33; max-width: 840px; }
+      .url-btn { display: inline-flex; align-self: flex-start; align-items: center; gap: 16px; padding: 20px 32px; border-radius: 16px; background: #07080b; color: #f4f5f8; font-family: "JetBrains Mono", monospace; font-size: 27px; font-weight: 700; }
+      .is-dark .url-btn { background: var(--accent); color: #07080b; }
+      .arr { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; background: var(--accent); color: #07080b; font-size: 24px; font-weight: 900; }
+      .is-dark .arr { background: #07080b; color: var(--accent); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1080" data-height="1350">
+      <canvas id="bg-shader" width="540" height="675"></canvas>
+
+      <!-- SLIDE 1: COVER (Dark) -->
+      <section class="slide is-dark" id="sl-0">
+        <header class="top-bar"><span>OPEN-SOURCE // ECONOMIA</span><span class="pill">01 / 06</span></header>
+        <div class="body">
+          <div class="kicker">CORTE ASSINATURAS EM DÓLAR</div>
+          <div>
+            <div class="grotesk">4 FERRAMENTAS</div>
+            <div class="serif-it">grátis no lugar de</div>
+            <div class="grotesk"><span class="stamp">SAAS CAROS.</span></div>
+          </div>
+          <p class="sub">Alternativas open-source reais usadas em produção por times e empresas.</p>
+        </div>
+        <footer class="bot-bar"><span>@GABRIELALVES.FDEV</span><span>ARRASTA PRO LADO →</span></footer>
+      </section>
+
+      <!-- SLIDE 2: CAL.COM -->
+      <section class="slide is-paper" id="sl-1">
+        <header class="top-bar"><span>AGENDAMENTO PRO</span><span class="pill">02 / 06</span></header>
+        <div class="body">
+          <div class="ledger">
+            <div class="led-left"><div class="led-k">✕ PAGO</div><div class="led-old">Calendly</div><div class="led-price" style="color:#e53935">~$12/mês</div></div>
+            <div class="led-right"><div class="led-k">✓ OPEN-SOURCE</div><div class="led-new">Cal.com</div><div class="led-price">R$ 0 / mês</div></div>
+          </div>
+          <h2 class="h2">Cal.com</h2>
+          <p class="desc">Agenda profissional integrada ao Google Calendar e Meet, com visual limpo e infraestrutura open-source completa.</p>
+          <div class="url-btn"><span>cal.com</span><span class="arr">↗</span></div>
+        </div>
+        <footer class="bot-bar"><span>@GABRIELALVES.FDEV</span><span>SALVA PRA REVISAR</span></footer>
+      </section>
+
+      <!-- SLIDE 3: TALLY / FORMBRICKS -->
+      <section class="slide is-paper" id="sl-2">
+        <header class="top-bar"><span>FORMULÁRIOS LIMPOS</span><span class="pill">03 / 06</span></header>
+        <div class="body">
+          <div class="ledger">
+            <div class="led-left"><div class="led-k">✕ PAGO</div><div class="led-old">Typeform</div><div class="led-price" style="color:#e53935">~$29/mês</div></div>
+            <div class="led-right"><div class="led-k">✓ GRÁTIS</div><div class="led-new">Tally</div><div class="led-price">Ilimitado grátis</div></div>
+          </div>
+          <h2 class="h2">Tally & Formbricks</h2>
+          <p class="desc">Formulários elegantes estilo documento, com lógica condicional, webhooks e sem paywall bloqueando respostas.</p>
+          <div class="url-btn"><span>tally.so · formbricks.com</span><span class="arr">↗</span></div>
+        </div>
+        <footer class="bot-bar"><span>@GABRIELALVES.FDEV</span><span>SALVA PRA REVISAR</span></footer>
+      </section>
+
+      <!-- SLIDE 4: EXCALIDRAW -->
+      <section class="slide is-paper" id="sl-3">
+        <header class="top-bar"><span>QUADRO BRANCO & FLUXOS</span><span class="pill">04 / 06</span></header>
+        <div class="body">
+          <div class="ledger">
+            <div class="led-left"><div class="led-k">✕ PAGO</div><div class="led-old">Miro</div><div class="led-price" style="color:#e53935">~$16/mês</div></div>
+            <div class="led-right"><div class="led-k">✓ OPEN-SOURCE</div><div class="led-new">Excalidraw</div><div class="led-price">Zero login</div></div>
+          </div>
+          <h2 class="h2">Excalidraw</h2>
+          <p class="desc">Diagramas, wireframes e arquitetura em 1 clique com traço limpo e colaboração ao vivo criptografada.</p>
+          <div class="url-btn"><span>excalidraw.com</span><span class="arr">↗</span></div>
+        </div>
+        <footer class="bot-bar"><span>@GABRIELALVES.FDEV</span><span>SALVA PRA REVISAR</span></footer>
+      </section>
+
+      <!-- SLIDE 5: PENPOT -->
+      <section class="slide is-paper" id="sl-4">
+        <header class="top-bar"><span>DESIGN NATIVO EM CSS</span><span class="pill">05 / 06</span></header>
+        <div class="body">
+          <div class="ledger">
+            <div class="led-left"><div class="led-k">✕ PAGO</div><div class="led-old">Figma</div><div class="led-price" style="color:#e53935">~$15/mês</div></div>
+            <div class="led-right"><div class="led-k">✓ OPEN-SOURCE</div><div class="led-new">Penpot</div><div class="led-price">SVG + CSS Grid</div></div>
+          </div>
+          <h2 class="h2">Penpot</h2>
+          <p class="desc">Prototipagem colaborativa 100% open-source construída sobre padrões web reais (SVG, Flexbox e CSS Grid).</p>
+          <div class="url-btn"><span>penpot.app</span><span class="arr">↗</span></div>
+        </div>
+        <footer class="bot-bar"><span>@GABRIELALVES.FDEV</span><span>SALVA PRA REVISAR</span></footer>
+      </section>
+
+      <!-- SLIDE 6: CTA (Dark) -->
+      <section class="slide is-dark" id="sl-5">
+        <header class="top-bar"><span>GABRIEL HENRIQUE</span><span class="pill">06 / 06</span></header>
+        <div class="body">
+          <div class="kicker">ECONOMIA + ENGENHARIA REAL</div>
+          <div>
+            <div class="serif-it">Quanto você</div>
+            <div class="grotesk"><span class="stamp">ECONOMIZA?</span></div>
+          </div>
+          <p class="sub">Manda esse post pra quem vive pagando assinatura em dólar — e segue para mais dicas de produto.</p>
+          <div class="url-btn"><span>landingpages-hub.vercel.app</span><span class="arr">↗</span></div>
+        </div>
+        <footer class="bot-bar"><span>@GABRIELALVES.FDEV</span><span>LINK NA BIO</span></footer>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const canvas = document.getElementById("bg-shader");
+        const gl = canvas.getContext("webgl", { preserveDrawingBuffer: true, antialias: false });
+        let draw = () => {};
+        if (gl) {
+          const vs = "attribute vec2 a; varying vec2 u; void main(){ u=a*0.5+0.5; gl_Position=vec4(a,0.0,1.0); }";
+          // Diagonal Architectural Drafting Hatch Shader
+          const fs = `
+            precision highp float;
+            varying vec2 u;
+            uniform float uS;
+            void main(){
+              float s = floor(uS);
+              bool isDark = (s == 0.0 || s == 5.0);
+              float diag = 1.0 - smoothstep(0.0, 0.025, abs(fract(u.x * 14.0 - u.y * 17.5 + s * 0.25) - 0.5));
+              vec3 bg = isDark ? vec3(0.0196, 0.0196, 0.0275) : vec3(0.937, 0.937, 0.914);
+              vec3 ln = isDark ? vec3(0.843, 1.0, 0.247) : vec3(0.05, 0.05, 0.07);
+              vec3 col = mix(bg, ln, diag * (isDark ? 0.08 : 0.045));
+              gl_FragColor = vec4(col, 1.0);
+            }
+          `;
+          const cS = (tp, s) => { const sh = gl.createShader(tp); gl.shaderSource(sh, s); gl.compileShader(sh); return sh; };
+          const pr = gl.createProgram();
+          gl.attachShader(pr, cS(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, cS(gl.FRAGMENT_SHADER, fs));
+          gl.linkProgram(pr); gl.useProgram(pr);
+          const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+          const l = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
+          const uS = gl.getUniformLocation(pr, "uS");
+          draw = (s) => { gl.viewport(0,0,canvas.width,canvas.height); gl.uniform1f(uS, s); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); };
+        }
+        const slides = [0,1,2,3,4,5].map((i) => document.getElementById("sl-" + i));
+        const px = { t: 0 };
+        function render() {
+          const idx = Math.min(5, Math.max(0, Math.floor(px.t)));
+          draw(idx);
+          slides.forEach((el, i) => { el.style.opacity = i === idx ? "1" : "0"; });
+        }
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo(px, { t: 0 }, { t: 5.99, duration: 6, ease: "none", onUpdate: render }, 0);
+        window.__timelines["main"] = tl;
+        render(); tl.seek(0);
+      })();
+    </script>
+  </body>
+</html>

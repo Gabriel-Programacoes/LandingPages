@@ -1,0 +1,200 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; font-family: "Inter", sans-serif; }
+    #it-bg {
+      position: absolute; inset: 0; background: #050507;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+      background-size: 90px 90px;
+    }
+    #it-rig { position: absolute; inset: 0; perspective: 1400px; z-index: 4; }
+    .shot {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      padding: 250px 54px 390px;
+      opacity: 0;
+    }
+    .browser-card {
+      width: 970px;
+      border-radius: 30px;
+      overflow: hidden;
+      border: 2.5px solid #d7ff3f;
+      background: #0d0f15;
+      box-shadow: 0 42px 100px rgba(0,0,0,0.85);
+    }
+    .browser-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 28px;
+      background: #0d0f15;
+      border-bottom: 1.5px solid rgba(255,255,255,0.12);
+      font-family: "JetBrains Mono", monospace;
+    }
+    .b-url { font-size: 22px; font-weight: 700; color: #f4f5f8; }
+    .b-tag {
+      padding: 6px 16px; border-radius: 999px;
+      background: #d7ff3f; color: #050507;
+      font-size: 16px; font-weight: 700; letter-spacing: 0.12em;
+    }
+    .browser-view {
+      width: 100%; height: 690px; overflow: hidden; background: #101218;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .browser-view img {
+      width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block;
+    }
+    .mock-card {
+      width: 100%; height: 100%; padding: 60px; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center; gap: 28px;
+    }
+    .mock-card.is-paper { background: #efefe9; color: #050507; }
+    .mock-card.is-dark { background: #0a0c12; color: #f4f5f8; }
+    .mock-big { font-family: "Playfair Display", serif; font-style: italic; font-weight: 700; font-size: 210px; line-height: 0.85; }
+    .mock-pill { padding: 24px 44px; border-radius: 18px; background: #d7ff3f; color: #050507; font-family: "JetBrains Mono", monospace; font-size: 38px; font-weight: 700; }
+    .mock-sub { font-family: "JetBrains Mono", monospace; font-size: 22px; letter-spacing: 0.14em; opacity: 0.72; }
+
+    /* Minimal Punchy Visual HUD (Zero paragraphs!) */
+    #it-hud {
+      position: absolute; inset: 0; padding: 225px 76px 350px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      pointer-events: none; z-index: 12;
+    }
+    .hud-top { display: flex; justify-content: space-between; align-items: flex-start; }
+    #hud-num {
+      font-family: "Outfit", sans-serif; font-size: 158px; font-weight: 900; line-height: 0.78;
+      letter-spacing: -0.06em; color: #d7ff3f;
+      text-shadow: 0 12px 32px rgba(0,0,0,0.85);
+    }
+    #hud-old {
+      font-family: "JetBrains Mono", monospace; font-size: 20px; font-weight: 700;
+      padding: 10px 20px; border-radius: 999px; background: #050507; border: 1.5px solid #ff5555; color: #ff8080;
+      display: none;
+    }
+    .hud-bot {
+      background: #050507; border: 2px solid rgba(255,255,255,0.22); border-radius: 26px;
+      padding: 26px 34px; display: flex; justify-content: space-between; align-items: center; gap: 20px;
+    }
+    #hud-name { font-family: "Outfit", sans-serif; font-size: 58px; font-weight: 900; line-height: 0.96; letter-spacing: -0.03em; color: #f4f5f8; }
+    #hud-url {
+      padding: 14px 24px; border-radius: 14px; background: #d7ff3f; color: #050507;
+      font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 700; white-space: nowrap;
+    }
+  </style>
+
+  <div id="root" data-composition-id="s2-items" data-width="1080" data-height="1920">
+    <div id="it-bg"></div>
+    <div id="it-rig" data-layout-allow-overlap="true" data-layout-allow-overflow="true">
+      
+        <div class="shot" id="sh-0">
+          <div class="browser-card" id="br-0">
+            <div class="browser-bar">
+              <span class="b-url">tinywow.com</span>
+              <span class="b-tag">CANIVETE SUÍÇO</span>
+            </div>
+            <div class="browser-view"><img id="im-0" src="assets/images/tinywow.png" alt="TinyWow" /></div>
+          </div>
+        </div>
+      
+        <div class="shot" id="sh-1">
+          <div class="browser-card" id="br-1">
+            <div class="browser-bar">
+              <span class="b-url">ilovepdf.com</span>
+              <span class="b-tag">COMPRESSÃO & ASSINATURA</span>
+            </div>
+            <div class="browser-view"><img id="im-1" src="assets/images/ilovepdf.png" alt="iLovePDF" /></div>
+          </div>
+        </div>
+      
+        <div class="shot" id="sh-2">
+          <div class="browser-card" id="br-2">
+            <div class="browser-bar">
+              <span class="b-url">pixian.ai</span>
+              <span class="b-tag">RECORTE DE FUNDO IA</span>
+            </div>
+            <div class="browser-view"><img id="im-2" src="assets/images/pixian.png" alt="Pixian.ai" /></div>
+          </div>
+        </div>
+      
+        <div class="shot" id="sh-3">
+          <div class="browser-card" id="br-3">
+            <div class="browser-bar">
+              <span class="b-url">temp-mail.org</span>
+              <span class="b-tag">ANTI-SPAM 1 CLIQUE</span>
+            </div>
+            <div class="browser-view"><div class="mock-card is-dark"><div class="mock-pill">temp_94x@inbox.org</div><div class="mock-sub">CAIXA DESCARTÁVEL · ZERO SPAM · 1 CLIQUE</div></div></div>
+          </div>
+        </div>
+      
+    </div>
+    <div id="it-hud" data-layout-allow-overlap="true">
+      <div class="hud-top">
+        <div id="hud-num">01</div>
+        <div id="hud-old"></div>
+      </div>
+      <div class="hud-bot">
+        <div id="hud-name">Site</div>
+        <div id="hud-url">url ↗</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const ITEMS = [{"num":"01","name":"TinyWow","url":"tinywow.com","tag":"CANIVETE SUÍÇO","desc":"Junta, corta, converte PDF, vídeo e imagem sem pedir email. Os arquivos são apagados automaticamente.","img":"assets/images/tinywow.png"},{"num":"02","name":"iLovePDF","url":"ilovepdf.com","tag":"COMPRESSÃO & ASSINATURA","desc":"Comprime PDF gigante pra caber no WhatsApp/email e assina documentos em segundos no navegador.","img":"assets/images/ilovepdf.png"},{"num":"03","name":"Pixian.ai","url":"pixian.ai","tag":"RECORTE DE FUNDO IA","desc":"Remove fundo de fotos com recorte limpo em cabelo e contornos complexos em menos de 3 segundos.","img":"assets/images/pixian.png"},{"num":"04","name":"Temp Mail","url":"temp-mail.org","tag":"ANTI-SPAM 1 CLIQUE","desc":"Gera um email descartável na hora pra baixar material ou testar site sem lotar sua caixa pessoal.","img":null}];
+      const PER = 2.3000;
+      const shots = ITEMS.map((_, i) => document.getElementById("sh-" + i));
+      const browsers = ITEMS.map((_, i) => document.getElementById("br-" + i));
+      const imgs = ITEMS.map((_, i) => document.getElementById("im-" + i));
+      const rig = document.getElementById("it-rig");
+      const numEl = document.getElementById("hud-num");
+      const oldEl = document.getElementById("hud-old");
+      const nameEl = document.getElementById("hud-name");
+      const urlEl = document.getElementById("hud-url");
+
+      const px = { t: 0 };
+      function render() {
+        const idx = Math.min(ITEMS.length - 1, Math.floor(px.t / PER));
+        const local = px.t - idx * PER;
+        const p = Math.min(1, local / PER);
+        const item = ITEMS[idx];
+
+        for (let i = 0; i < shots.length; i++) {
+          if (i === idx) {
+            shots[i].style.opacity = "1";
+            // Sculptural 3D browser glide + smooth Ken Burns zoom on the live screenshot
+            const rotY = (i % 2 === 0 ? -1 : 1) * (10 - p * 14);
+            const rotX = 5 - p * 5;
+            const sc = 0.94 + Math.min(1, local / 0.35) * 0.06;
+            browsers[i].style.transform = `rotateY(${rotY.toFixed(2)}deg) rotateX(${rotX.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+            if (imgs[i]) {
+              const zoom = 1.0 + p * 0.12;
+              const panY = -p * 34;
+              imgs[i].style.transform = `scale(${zoom.toFixed(4)}) translateY(${panY.toFixed(1)}px)`;
+            }
+          } else {
+            shots[i].style.opacity = "0";
+          }
+        }
+
+        const shake = Math.exp(-local * 26) * 16;
+        rig.style.transform = `translate3d(${(Math.sin(local * 130 + idx) * shake).toFixed(1)}px, 0, 0)`;
+
+        numEl.textContent = item.num;
+        nameEl.textContent = item.name;
+        urlEl.textContent = item.url + " ↗";
+        if (item.oldPaid) {
+          oldEl.style.display = "block";
+          oldEl.textContent = "✕ " + item.oldPaid.toUpperCase();
+        } else {
+          oldEl.style.display = "none";
+        }
+      }
+
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(px, { t: 0 }, { t: 9.19, duration: 9.2, ease: "none", onUpdate: render }, 0);
+      window.__timelines["s2-items"] = tl;
+      render();
+      tl.seek(0);
+    })();
+  </script>
+</template>

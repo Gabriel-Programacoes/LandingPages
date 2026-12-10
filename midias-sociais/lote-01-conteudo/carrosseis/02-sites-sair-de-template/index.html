@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1350" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --bg: #050507;
+        --paper: #efefe9;
+        --ink-light: #f4f5f8;
+        --ink-dark: #07080b;
+        --muted-dark: #949ba9;
+        --muted-light: #555b66;
+        --accent: #d7ff3f;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px;
+        height: 1350px;
+        overflow: hidden;
+        background: #050507;
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1350px;
+        overflow: hidden;
+      }
+      #bg-shader {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1350px;
+        display: block;
+        z-index: 1;
+      }
+      .slide {
+        position: absolute;
+        inset: 0;
+        padding: 66px 74px 62px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        opacity: 0;
+        z-index: 4;
+      }
+      .slide.is-dark { color: var(--ink-light); }
+      .slide.is-paper { color: var(--ink-dark); }
+
+      .top-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 20px;
+        border-bottom: 1.5px solid rgba(255, 255, 255, 0.16);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 19px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--muted-dark);
+      }
+      .is-paper .top-bar {
+        border-bottom-color: rgba(7, 8, 11, 0.18);
+        color: var(--muted-light);
+      }
+      .pill-num {
+        padding: 6px 16px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: var(--ink-dark);
+        font-weight: 700;
+      }
+      .bot-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 20px;
+        border-top: 1.5px solid rgba(255, 255, 255, 0.16);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 18px;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--muted-dark);
+      }
+      .is-paper .bot-bar {
+        border-top-color: rgba(7, 8, 11, 0.18);
+        color: var(--muted-light);
+      }
+
+      /* Cover */
+      .ghost {
+        position: absolute;
+        right: -46px;
+        top: 130px;
+        font-family: "Outfit", sans-serif;
+        font-size: 420px;
+        font-weight: 900;
+        line-height: 0.78;
+        letter-spacing: -0.06em;
+        color: transparent;
+        -webkit-text-stroke: 2px rgba(255, 255, 255, 0.12);
+        pointer-events: none;
+      }
+      .is-paper .ghost { -webkit-text-stroke: 2px rgba(7, 8, 11, 0.1); }
+
+      .cover-body { margin: auto 0; position: relative; z-index: 2; }
+      .kicker {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 21px;
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        color: var(--accent);
+        margin-bottom: 24px;
+      }
+      .grotesk {
+        font-family: "Outfit", sans-serif;
+        font-size: 122px;
+        font-weight: 900;
+        line-height: 0.88;
+        letter-spacing: -0.045em;
+        text-transform: uppercase;
+      }
+      .serif-it {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-weight: 700;
+        font-size: 118px;
+        line-height: 0.96;
+      }
+      .stamp-lime {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 4px 28px 12px;
+        background: var(--accent);
+        color: var(--ink-dark);
+        border-radius: 18px;
+      }
+      .sub-line {
+        margin-top: 38px;
+        font-size: 30px;
+        line-height: 1.42;
+        color: #b8bfcc;
+        border-left: 3px solid var(--accent);
+        padding-left: 22px;
+        max-width: 760px;
+      }
+
+      /* Item layout with bespoke visual artifact box */
+      .item-body {
+        margin: auto 0;
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+        position: relative;
+        z-index: 2;
+      }
+      .artifact-card {
+        border-radius: 26px;
+        padding: 34px 36px;
+        border: 2px solid rgba(255, 255, 255, 0.16);
+        background: rgba(12, 14, 19, 0.82);
+      }
+      .is-paper .artifact-card {
+        border: 2.5px solid #07080b;
+        background: #ffffff;
+        box-shadow: 10px 10px 0 #07080b;
+      }
+      .item-title-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .item-h2 {
+        font-family: "Outfit", sans-serif;
+        font-size: 92px;
+        font-weight: 900;
+        line-height: 0.92;
+        letter-spacing: -0.045em;
+      }
+      .item-desc {
+        font-size: 30px;
+        line-height: 1.42;
+        color: #c2c8d4;
+        max-width: 840px;
+      }
+      .is-paper .item-desc { color: #262a33; }
+      .url-btn {
+        display: inline-flex;
+        align-self: flex-start;
+        align-items: center;
+        gap: 16px;
+        padding: 20px 32px;
+        border-radius: 18px;
+        background: #f4f5f8;
+        color: #07080b;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 27px;
+        font-weight: 700;
+      }
+      .is-paper .url-btn { background: #07080b; color: #f4f5f8; }
+      .url-arr {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        background: var(--accent);
+        color: #07080b;
+        font-size: 24px;
+        font-weight: 900;
+      }
+
+      /* Bespoke Artifact 01: Fontshare Specimen */
+      .font-spec-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        align-items: center;
+      }
+      .font-big {
+        font-family: "Playfair Display", serif;
+        font-style: italic;
+        font-size: 132px;
+        line-height: 0.85;
+        color: #07080b;
+      }
+      .font-meta {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 18px;
+        line-height: 1.75;
+        color: #555b66;
+      }
+      .font-meta b { color: #07080b; }
+
+      /* Bespoke Artifact 02: Phosphor 6 Weights */
+      .icon-weights {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 14px;
+        text-align: center;
+      }
+      .iw-cell {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding: 20px 8px;
+        border-radius: 16px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .iw-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 14px;
+        letter-spacing: 0.1em;
+        color: var(--accent);
+      }
+
+      /* Bespoke Artifact 03: Mobbin UX Flow Wireframe */
+      .ux-flow {
+        display: grid;
+        grid-template-columns: 1fr 40px 1fr 40px 1fr;
+        align-items: center;
+        gap: 8px;
+      }
+      .ux-screen {
+        border: 2px solid #07080b;
+        border-radius: 16px;
+        padding: 18px;
+        background: #f6f6f2;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .ux-bar { height: 10px; border-radius: 99px; background: #07080b; width: 55%; }
+      .ux-bar.is-lime { background: var(--accent); border: 1.5px solid #07080b; width: 100%; height: 26px; border-radius: 8px; }
+      .ux-bar.is-muted { background: #cbd0d8; width: 85%; }
+      .ux-cap { font-family: "JetBrains Mono", monospace; font-size: 14px; font-weight: 700; color: #07080b; margin-top: 6px; }
+      .ux-arrow { text-align: center; font-family: "JetBrains Mono", monospace; font-size: 26px; font-weight: 700; color: #07080b; }
+
+      /* Bespoke Artifact 04: 21st.dev React Component Code Token */
+      .code-card {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 22px;
+        line-height: 1.6;
+        color: #d4dbe8;
+      }
+      .code-card .kw { color: var(--accent); }
+      .code-card .str { color: #8be9fd; }
+      .code-card .dim { color: #677080; }
+
+      /* Bespoke Artifact 05: Type Scale Ladder */
+      .scale-ladder { display: flex; flex-direction: column; gap: 10px; }
+      .sc-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        border-bottom: 1.5px solid rgba(7, 8, 11, 0.12);
+        padding-bottom: 8px;
+      }
+      .sc-meta { font-family: "JetBrains Mono", monospace; font-size: 17px; color: #555b66; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="7" data-width="1080" data-height="1350">
+      <canvas id="bg-shader" width="540" height="675"></canvas>
+
+      <!-- SLIDE 01: COVER -->
+      <section class="slide is-dark" id="sl-0">
+        <div class="ghost">02</div>
+        <header class="top-bar"><span>GABRIEL HENRIQUE</span><span class="pill-num">01 / 07</span></header>
+        <div class="cover-body">
+          <div class="kicker">UI DESIGN · FRONT-END · HYPERFRAMES</div>
+          <div class="grotesk">5 SITES PARA</div>
+          <div class="serif-it">matar a cara de</div>
+          <div class="grotesk"><span class="stamp-lime">TEMPLATE.</span></div>
+          <p class="sub-line">Fontes, ícones, fluxos reais e componentes que estúdios usam nos bastidores.</p>
+        </div>
+        <footer class="bot-bar"><span>@GABRIELALVES.FDEV</span><span>ARRASTA PRO LADO →</span></footer>
+      </section>
+
+      <!-- SLIDE 02: FONTSHARE -->
+      <section class="slide is-paper" id="sl-1">
+        <div class="ghost">01</div>
+        <header class="top-bar"><span>TIPOGRAFIA COMERCIAL</span><span class="pill-num">02 / 07</span></header>
+        <div class="item-body">
+          <div class="artifact-card">
+            <div class="font-spec-grid">
+              <div class="font-big">Aa</div>
+              <div class="font-meta">
+                <b>SYNONYM · CLASH · SATOSHI</b><br />
+                LICENÇA: 100% COMERCIAL<br />
+                PESOS: 200 → 900 VARIABLE<br />
+                CUSTO: R$ 0,00
+              </div>
+            </div>
+          </div>
+          <h2 class="item-h2">Fontshare</h2>
+          <p class="item-desc">Fontes editoriais e geométricas de nível estúdio, grátis para uso comercial. Trocar a fonte padrão muda 60% da percepção de valor.</p>
+          <div class="url-btn"><span>fontshare.com</span><span class="url-arr">↗</span></div>
+        </div>
+        <footer class="bot-bar"><span>@GABRIELALVES.FDEV</span><span>SALVA PRA NÃO PERDER</span></footer>
+      </section>
+
+      <!-- SLIDE 03: PHOSPHOR ICONS -->
+      <section class="slide is-dark" id="sl-2">
+        <div class="ghost">02</div>
+        <header class="top-bar"><span>SISTEMA DE ÍCONES</span><span class="pill-num">03 / 07</span></header>
+        <div class="item-body">
+          <div class="artifact-card">
+            <div class="icon-weights">
+              <div class="iw-cell"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#f4f5f8" stroke-width="1"><polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9"/></svg><span class="iw-label">THIN</span></div>
+              <div class="iw-cell"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#f4f5f8" stroke-width="1.5"><polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9"/></svg><span class="iw-label">LIGHT</span></div>
+              <div class="iw-cell"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#f4f5f8" stroke-width="2"><polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9"/></svg><span class="iw-label">REG</span></div>
+              <div class="iw-cell"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#d7ff3f" stroke-width="2.8"><polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9"/></svg><span class="iw-label">BOLD</span></div>
+              <div class="iw-cell"><svg width="46" height="46" viewBox="0 0 24 24" fill="#d7ff3f"><polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9"/></svg><span class="iw-label">FILL</span></div>
+              <div class="iw-cell"><svg width="46" height="46" viewBox="0 0 24 24" fill="rgba(215,255,63,0.28)" stroke="#d7ff3f" stroke-width="2"><polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9"/></svg><span class="iw-label">DUO</span></div>
+            </div>
+          </div>
+          <h2 class="item-h2">Phosphor Icons</h2>
+          <p class="item-desc">Mais de 1.000 ícones em 6 pesos consistentes, com pacote React e SVG limpo. Zero desalinhamento óptico.</p>
+          <div class="url-btn"><span>phosphoricons.com</span><span class="url-arr">↗</span></div>
+        </div>
+        <footer class="bot-bar"><span>@GABRIELALVES.FDEV</span><span>SALVA PRA NÃO PERDER</span></footer>
+      </section>
+
+      <!-- SLIDE 04: MOBBIN -->
+      <section class="slide is-paper" id="sl-3">
+        <div class="ghost">03</div>
+        <header class="top-bar"><span>REFERÊNCIA REAL DE UX</span><span class="pill-num">04 / 07</span></header>
+        <div class="item-body">
+          <div class="artifact-card">
+            <div class="ux-flow">
+              <div class="ux-screen"><div class="ux-bar"></div><div class="ux-bar is-muted"></div><div class="ux-bar is-lime"></div><div class="ux-cap">01 · HERO</div></div>
+              <div class="ux-arrow">→</div>
+              <div class="ux-screen"><div class="ux-bar"></div><div class="ux-bar is-muted"></div><div class="ux-bar is-muted"></div><div class="ux-cap">02 · FLOW</div></div>
+              <div class="ux-arrow">→</div>
+              <div class="ux-screen"><div class="ux-bar is-lime"></div><div class="ux-bar is-muted"></div><div class="ux-bar"></div><div class="ux-cap">03 · PAY</div></div>
+            </div>
+          </div>
+          <h2 class="item-h2">Mobbin</h2>
+          <p class="item-desc">Telas reais de apps como Stripe, Linear, Airbnb e Apple. Estude como produtos bilionários resolvem fluxos complexos.</p>
+          <div class="url-btn"><span>mobbin.com</span><span class="url-arr">↗</span></div>
+        </div>
+        <footer class="bot-bar"><span>@GABRIELALVES.FDEV</span><span>SALVA PRA NÃO PERDER</span></footer>
+      </section>
+
+      <!-- SLIDE 05: 21ST.DEV -->
+      <section class="slide is-dark" id="sl-4">
+        <div class="ghost">04</div>
+        <header class="top-bar"><span>COMPONENTES MODERNOS</span><span class="pill-num">05 / 07</span></header>
+        <div class="item-body">
+          <div class="artifact-card">
+            <div class="code-card">
+              <span class="dim">// React + Tailwind + Motion</span><br />
+              <span class="kw">&lt;SpatialGallery</span><br />
+              &nbsp;&nbsp;shader=<span class="str">"rounded-sdf"</span><br />
+              &nbsp;&nbsp;physics=<span class="str">"damped-spring"</span><br />
+              <span class="kw">/&gt;</span>
+            </div>
+          </div>
+          <h2 class="item-h2">21st.dev</h2>
+          <p class="item-desc">Curadoria de blocos interativos, shaders e micro-interações em React e Tailwind prontos para adaptar à sua marca.</p>
+          <div class="url-btn"><span>21st.dev</span><span class="url-arr">↗</span></div>
+        </div>
+        <footer class="bot-bar"><span>@GABRIELALVES.FDEV</span><span>SALVA PRA NÃO PERDER</span></footer>
+      </section>
+
+      <!-- SLIDE 06: TYPE SCALE -->
+      <section class="slide is-paper" id="sl-5">
+        <div class="ghost">05</div>
+        <header class="top-bar"><span>HARMONIA MATEMÁTICA</span><span class="pill-num">06 / 07</span></header>
+        <div class="item-body">
+          <div class="artifact-card">
+            <div class="scale-ladder">
+              <div class="sc-row"><span style="font-family:'Outfit';font-weight:900;font-size:66px;line-height:0.95">Display H1</span><span class="sc-meta">64px · 1.25³</span></div>
+              <div class="sc-row"><span style="font-family:'Outfit';font-weight:800;font-size:44px;line-height:1">Section H2</span><span class="sc-meta">42px · 1.25²</span></div>
+              <div class="sc-row" style="border:0"><span style="font-family:'Inter';font-weight:500;font-size:24px">Body copy limpo e legível</span><span class="sc-meta">18px · BASE</span></div>
+            </div>
+          </div>
+          <h2 class="item-h2">Type Scale</h2>
+          <p class="item-desc">Chega de chutar tamanho de fonte no olho. Calcula proporções matemáticas perfeitas e exporta CSS/Tailwind pronto.</p>
+          <div class="url-btn"><span>typescale.com</span><span class="url-arr">↗</span></div>
+        </div>
+        <footer class="bot-bar"><span>@GABRIELALVES.FDEV</span><span>SALVA PRA NÃO PERDER</span></footer>
+      </section>
+
+      <!-- SLIDE 07: CTA -->
+      <section class="slide is-dark" id="sl-6">
+        <div class="ghost">↗</div>
+        <header class="top-bar"><span>GABRIEL HENRIQUE</span><span class="pill-num">07 / 07</span></header>
+        <div class="cover-body">
+          <div class="kicker">SALVAR · COMPARTILHAR · SEGUIR</div>
+          <div class="serif-it">Quer um site</div>
+          <div class="grotesk"><span class="stamp-lime">AUTORAL?</span></div>
+          <p class="sub-line">Explore os 10 projetos ao vivo na minha galeria 3D ou chama na DM com "PROJETO".</p>
+          <div style="margin-top:36px" class="url-btn"><span>landingpages-hub.vercel.app</span><span class="url-arr">↗</span></div>
+        </div>
+        <footer class="bot-bar"><span>@GABRIELALVES.FDEV</span><span>LINK NA BIO</span></footer>
+      </section>
+    </div>
+
+    <script>
+      (function () {
+        const canvas = document.getElementById("bg-shader");
+        const gl = canvas.getContext("webgl", { preserveDrawingBuffer: true, antialias: false });
+        let drawBg = () => {};
+
+        if (gl) {
+          const vs = "attribute vec2 a; varying vec2 u; void main(){ u=a*0.5+0.5; gl_Position=vec4(a,0.0,1.0); }";
+          const fs = `
+            precision highp float;
+            varying vec2 u;
+            uniform float uSlide;
+
+            float bayer4(vec2 p) {
+              vec2 m = mod(floor(p), 4.0);
+              int idx = int(m.x) + int(m.y) * 4;
+              if (idx == 0) return 0.0/16.0;
+              if (idx == 1) return 8.0/16.0;
+              if (idx == 2) return 2.0/16.0;
+              if (idx == 3) return 10.0/16.0;
+              if (idx == 4) return 12.0/16.0;
+              if (idx == 5) return 4.0/16.0;
+              if (idx == 6) return 14.0/16.0;
+              if (idx == 7) return 6.0/16.0;
+              if (idx == 8) return 3.0/16.0;
+              if (idx == 9) return 11.0/16.0;
+              if (idx == 10) return 1.0/16.0;
+              if (idx == 11) return 9.0/16.0;
+              if (idx == 12) return 15.0/16.0;
+              if (idx == 13) return 7.0/16.0;
+              if (idx == 14) return 13.0/16.0;
+              return 5.0/16.0;
+            }
+
+            void main() {
+              float s = floor(uSlide);
+              bool isPaper = (s == 1.0 || s == 3.0 || s == 5.0);
+              vec2 p = (u - 0.5) * vec2(1.0, 1.25);
+              float e = sin(p.x * 2.5 + s * 1.1) * cos(p.y * 2.3 - s * 0.7) + sin(length(p - vec2(0.25, 0.2)) * 4.4) * 0.5;
+              float ln = 1.0 - smoothstep(0.0, 0.045, abs(fract(e * 6.5 + 0.5) - 0.5));
+              float ml = 1.0 - smoothstep(0.0, 0.018, abs(fract(e * 1.5 + 0.5) - 0.5));
+
+              vec3 bg = isPaper ? vec3(0.937, 0.937, 0.914) : vec3(0.0196, 0.0196, 0.0275);
+              vec3 wire = isPaper ? vec3(0.05, 0.05, 0.07) : vec3(0.24, 0.27, 0.34);
+              vec3 lime = vec3(0.843, 1.0, 0.247);
+
+              vec3 col = mix(bg, wire, ln * (isPaper ? 0.08 : 0.38));
+              col = mix(col, lime, ml * (isPaper ? 0.14 : 0.48));
+              col += (bayer4(gl_FragCoord.xy * 0.5) - 0.5) * 0.024;
+              gl_FragColor = vec4(col, 1.0);
+            }
+          `;
+          const cS = (tp, src) => { const sh = gl.createShader(tp); gl.shaderSource(sh, src); gl.compileShader(sh); return sh; };
+          const pr = gl.createProgram();
+          gl.attachShader(pr, cS(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, cS(gl.FRAGMENT_SHADER, fs));
+          gl.linkProgram(pr); gl.useProgram(pr);
+          const b = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, b);
+          gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1,1,-1,-1,1,1,1]), gl.STATIC_DRAW);
+          const l = gl.getAttribLocation(pr, "a"); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
+          const uS = gl.getUniformLocation(pr, "uSlide");
+          drawBg = (s) => { gl.viewport(0,0,canvas.width,canvas.height); gl.uniform1f(uS, s); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); };
+        }
+
+        const slides = [0,1,2,3,4,5,6].map((i) => document.getElementById("sl-" + i));
+        const px = { t: 0 };
+        function render() {
+          const idx = Math.min(6, Math.max(0, Math.floor(px.t)));
+          drawBg(idx);
+          slides.forEach((el, i) => { el.style.opacity = i === idx ? "1" : "0"; });
+        }
+
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo(px, { t: 0 }, { t: 6.99, duration: 7, ease: "none", onUpdate: render }, 0);
+        window.__timelines["main"] = tl;
+        render();
+        tl.seek(0);
+      })();
+    </script>
+  </body>
+</html>

@@ -24,7 +24,12 @@ Identidade visual unificada com o **Landing Page Hub** (`landingpages-hub.vercel
 - **Zero poluição:** sem bullets decorativos excessivos, sem molduras macOS, sem textos longos empilhados. Cada slide comunica **1 ideia clara**.
 - **Assinatura fixa:** topo com `GABRIEL HENRIQUE` + contador `01 / 05`; rodapé com `landingpages-hub.vercel.app` e `@gabrielalves.fdev`.
 
-## 4. Suite Criativa Local (ArtCraft CLIs)
+## 4. Pipeline Criativo Oficial
+
+- **Padrão oficial para Carrosséis (`1080×1350`) e Reels (`1080×1920`):** **HyperFrames** (HTML + GSAP + Shaders WebGL + artefatos visuais autorais por slide, editável no HyperFrames desktop app).
+- **Variedade controlada:** cada peça pode explorar um sub-estilo editorial próprio (Radar Técnico, Topográfico Editorial, Pôster Suíço/Risografia, Monografia Lado a Lado, Split-Ledger), sempre ancorado na tríade `#050507`, `#efefe9` e `#d7ff3f`.
+
+### Suite Auxiliar Local (ArtCraft CLIs)
 
 | Ferramenta | Caminho | Uso Principal |
 |---|---|---|
