@@ -9,6 +9,7 @@ import LanguageSelector from "@/components/hub/LanguageSelector";
 const LINKS = [
   { href: "/", label: "Hub" },
   { href: "/PrismCrush", label: "PrismCrush" },
+  { href: "/Densify", label: "Densify" },
   { href: "/AvantGarde", label: "Avant-Garde" },
   { href: "/Valmont", label: "Valmont Barber" },
   { href: "/LexDossier", label: "LexDossier" },
@@ -65,7 +66,7 @@ export default function MiniHubMenu({ className }: { className?: string }) {
         <div className="p-3">
           <div className="mb-2 flex items-center justify-between border-b border-white/[0.08] pb-2">
             <span className="pl-1.5 text-[9px] font-semibold uppercase tracking-[0.2em] text-[oklch(72%_0.01_260)]">
-              HUB // 08
+              HUB // 09
             </span>
             <button
               type="button"

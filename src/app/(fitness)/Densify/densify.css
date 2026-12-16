@@ -1,0 +1,146 @@
+/* Densify V2 — Avant-Garde --wild Industrial Athletic Instrument
+ * Constraints:
+ *   1. [type] Text is set vertically or rotated in at least one key section.
+ *   2. [interaction] Motion is mechanical: steps, snaps and stops instead of smooth easing.
+ */
+
+.df-root {
+  --df-surface: oklch(93.7% 0.008 91.5);
+  --df-surface-2: oklch(89.5% 0.009 91.5);
+  --df-ink: oklch(16.8% 0.004 264.4);
+  --df-ink-muted: oklch(38% 0.006 264.4);
+  --df-signal: oklch(66.8% 0.224 37.0);
+  --df-ease-detent: steps(4, end);
+  --df-ease-snap: cubic-bezier(0.2, 0, 0, 1);
+
+  background-color: var(--df-surface);
+  color: var(--df-ink);
+  font-family: var(--font-df-body), sans-serif;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+.df-display {
+  font-family: var(--font-df-display), sans-serif;
+}
+
+.df-mono {
+  font-family: var(--font-df-mono), monospace;
+}
+
+/* [type] Vertical rotated calibration typography */
+.df-vertical-type {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* [interaction] Mechanical snap button / detent transitions (zero soft ease-in-out) */
+.df-detent {
+  transition-property: background-color, color, transform, border-color;
+  transition-duration: 95ms;
+  transition-timing-function: steps(3, end);
+}
+
+.df-detent:active {
+  transform: translateY(2px);
+}
+
+/* Mechanical bar growth in discrete steps */
+.df-bar-step {
+  transition: width 220ms steps(6, end), background-color 90ms steps(2, end);
+}
+
+/* Mechanical odometer snap pulse when recalculated */
+@keyframes df-odometer-click {
+  0% {
+    transform: translateY(-4px);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(2px);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.df-odometer-snap {
+  animation: df-odometer-click 130ms steps(3, end) both;
+}
+
+/* Calibrated ruler tick pattern */
+.df-ruler-x {
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--df-ink) 0px,
+    var(--df-ink) 1px,
+    transparent 1px,
+    transparent 12px
+  );
+}
+
+.df-ruler-y {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--df-ink) 0px,
+    var(--df-ink) 1px,
+    transparent 1px,
+    transparent 14px
+  );
+}
+
+/* Mechanical stepped range slider */
+.df-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 22px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.df-range::-webkit-slider-runnable-track {
+  height: 4px;
+  background: var(--df-ink);
+}
+
+.df-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 22px;
+  background: var(--df-signal);
+  border: 2px solid var(--df-ink);
+  margin-top: -9px;
+  border-radius: 0;
+}
+
+.df-range::-moz-range-track {
+  height: 4px;
+  background: var(--df-ink);
+}
+
+.df-range::-moz-range-thumb {
+  width: 14px;
+  height: 22px;
+  background: var(--df-signal);
+  border: 2px solid var(--df-ink);
+  border-radius: 0;
+}
+
+/* Crisp keyboard focus */
+.df-root :is(a, button, input):focus-visible {
+  outline: 2px solid var(--df-signal);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .df-detent,
+  .df-bar-step,
+  .df-odometer-snap {
+    animation: none !important;
+    transition: none !important;
+  }
+}

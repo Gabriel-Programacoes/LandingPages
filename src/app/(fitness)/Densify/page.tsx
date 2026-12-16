@@ -1,26 +1,44 @@
-import dynamic from "next/dynamic";
-import Navbar from "@/components/densify/Navbar";
-import HeroSection from "@/components/densify/HeroSection";
-import MiniHubMenu from "@/components/MiniHubMenu";
+import type { Metadata } from "next";
+import { Barlow_Condensed, DM_Sans, Roboto_Mono } from "next/font/google";
+import DensifyLanding from "@/components/densify/DensifyLanding";
+import "./densify.css";
 
-// Below-the-fold components — code-split to reduce initial JS bundle (bundle-dynamic-imports)
-const BenefitsCarousel    = dynamic(() => import("@/components/densify/BenefitsCarousel"));
-const CalculatorSection   = dynamic(() => import("@/components/densify/CalculatorSection"));
-const TestimonialsSection = dynamic(() => import("@/components/densify/TestimonialsSection"));
-const CTASection          = dynamic(() => import("@/components/densify/CTASection"));
-const Footer              = dynamic(() => import("@/components/densify/Footer"));
+const barlowCondensed = Barlow_Condensed({
+  subsets: ["latin"],
+  weight: ["700", "800", "900"],
+  variable: "--font-df-display",
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-df-body",
+  display: "swap",
+});
+
+const robotoMono = Roboto_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  variable: "--font-df-mono",
+  display: "swap",
+});
+
+export const metadata: Metadata = {
+  title: "Densify — Protocolo de Hipertrofia em 40 Minutos",
+  description:
+    "Sistema de treino de alta densidade e bancada biomecânica Mifflin-St Jeor + ISSN para hipertrofia real em blocos de 20, 40 ou 60 minutos.",
+  alternates: {
+    canonical: "/Densify",
+  },
+};
 
 export default function DensifyPage() {
   return (
-    <main className="font-archivo overflow-x-hidden">
-      <MiniHubMenu />
-      <Navbar />
-      <HeroSection />
-      <BenefitsCarousel />
-      <CalculatorSection />
-      <TestimonialsSection />
-      <CTASection />
-      <Footer />
-    </main>
+    <div
+      className={`${barlowCondensed.variable} ${dmSans.variable} ${robotoMono.variable} df-root`}
+    >
+      <DensifyLanding />
+    </div>
   );
 }
