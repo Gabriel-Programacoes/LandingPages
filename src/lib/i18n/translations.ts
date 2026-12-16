@@ -1015,6 +1015,43 @@ export const LOCALIZED_PROJECTS: Record<Locale, ProjectData[]> = {
       },
       complexity: { ui: 5, motion: 5, threeD: 0, backend: 0 },
     },
+    {
+      slug: "/AeroWave",
+      category: "Y2K / Frutiger Aero OS",
+      name: "AeroWave 2000",
+      description:
+        "An interactive 2002 Frutiger Aero desktop OS with draggable translucent Aqua windows, a live Web Audio API Chrome Media Player, 3 translucent Discman shell finishes, and CRT glitch mode.",
+      accent: "#0078ff",
+      accentDim: "rgba(0,120,255,0.10)",
+      accentBorder: "rgba(76,214,255,0.40)",
+      accentGlow: "rgba(76,214,255,0.32)",
+      tag: "Y2K AERO",
+      dot: "#4cd6ff",
+      extras: [],
+      technologies: ["Next.js", "Web Audio API", "Tailwind CSS", "Draggable OS UI", "Nano Banana Assets"],
+      capabilities: ["Motion", "Product UI", "Editorial", "Forms"],
+      preview: "glass",
+      objective:
+        "Break completely free from standard scrolling landing pages by turning a 2002 hardware launch into a living Frutiger Aero desktop.",
+      interaction:
+        "Draggable glossy Aqua windows, working 3-track Web Audio synthesizer with live LCD equalizer and spinning CD, shell switcher, and CRT glitch toggle.",
+      role: "Creative frontend engineering, procedural Web Audio synthesis, Y2K art direction",
+      proof: "Full interactive Y2K OS desktop with curved liquid-chrome hardware UI and bespoke 2002 studio photography.",
+      strength: "Out-of-the-box OS interaction & glossy Frutiger Aero craft",
+      outcome:
+        "Proves radical visual versatility across organic glossy curves, live browser audio synthesis, and playful desktop ergonomics.",
+      caseStudy: {
+        challenge:
+          "Build a completely non-traditional Y2K hardware showcase that stays intuitive on both desktop and mobile.",
+        design:
+          "Paired sunlit Frutiger Aero cyan skies with curved translucent Aqua glass windows, liquid-chrome player bevels, and Orbitron typography.",
+        technical:
+          "Implemented zero-asset Web Audio API synthesis, pointer-based window dragging with z-index stacking, and responsive handheld mobile tabs.",
+        proves:
+          "Ability to invent bespoke web interaction paradigms far beyond conventional marketing layouts.",
+      },
+      complexity: { ui: 5, motion: 5, threeD: 1, backend: 0 },
+    },
   ],
   "pt-BR": [
     {
@@ -1473,6 +1510,43 @@ export const LOCALIZED_PROJECTS: Record<Locale, ProjectData[]> = {
           "Capacidade de criar experiências de marca autorais com altíssimo carisma visual em desktop e mobile.",
       },
       complexity: { ui: 5, motion: 5, threeD: 0, backend: 0 },
+    },
+    {
+      slug: "/AeroWave",
+      category: "Y2K / Frutiger Aero OS",
+      name: "AeroWave 2000",
+      description:
+        "Desktop interativo AERO.OS 2002 com janelas translúcidas Aqua arrastáveis, Chrome Media Player com sintetizador Web Audio API ao vivo, 3 acabamentos translúcidos e modo glitch CRT.",
+      accent: "#0078ff",
+      accentDim: "rgba(0,120,255,0.10)",
+      accentBorder: "rgba(76,214,255,0.40)",
+      accentGlow: "rgba(76,214,255,0.32)",
+      tag: "Y2K AERO",
+      dot: "#4cd6ff",
+      extras: [],
+      technologies: ["Next.js", "Web Audio API", "Tailwind CSS", "OS Interativo", "Nano Banana Assets"],
+      capabilities: ["Motion", "Product UI", "Editorial", "Forms"],
+      preview: "glass",
+      objective:
+        "Sair totalmente do formato tradicional de landing page transformando o lançamento de um disc player 2002 em um desktop Frutiger Aero vivo.",
+      interaction:
+        "Janelas translúcidas Aqua arrastáveis, sintetizador Web Audio com 3 faixas Y2K, equalizador LCD, CD girando, troca de carcaças e botão de glitch.",
+      role: "Engenharia criativa frontend, síntese Web Audio procedural e direção de arte Y2K",
+      proof: "Desktop Y2K completo com curvas orgânicas glossy, cromo líquido e fotografia de produto 2002.",
+      strength: "Interação fora da caixinha e estética Frutiger Aero glossy",
+      outcome:
+        "Mostra versatilidade total fora do brutalismo, dominando curvas orgânicas, áudio procedural no navegador e janelas interativas.",
+      caseStudy: {
+        challenge:
+          "Criar uma vitrine de hardware Y2K radicalmente diferente de uma página comum sem perder usabilidade no celular.",
+        design:
+          "Céu ciano solar Frutiger Aero, janelas de vidro Aqua translúcido, player em cromo líquido e tipografia Orbitron + Share Tech Mono.",
+        technical:
+          "Sintetizador Web Audio API sem arquivos MP3, arraste de janelas com empilhamento de z-index e dock adaptativa para mobile.",
+        proves:
+          "Capacidade de inventar paradigmas próprios de interface na web com acabamento de produto.",
+      },
+      complexity: { ui: 5, motion: 5, threeD: 1, backend: 0 },
     },
   ],
   es: [
@@ -1941,6 +2015,43 @@ export const LOCALIZED_PROJECTS: Record<Locale, ProjectData[]> = {
       },
       complexity: { ui: 5, motion: 5, threeD: 0, backend: 0 },
     },
+    {
+      slug: "/AeroWave",
+      category: "Y2K / Frutiger Aero OS",
+      name: "AeroWave 2000",
+      description:
+        "Escritorio interactivo AERO.OS 2002 con ventanas translúcidas Aqua arrastrables, Chrome Media Player con sintetizador Web Audio API en vivo, 3 acabados y modo glitch CRT.",
+      accent: "#0078ff",
+      accentDim: "rgba(0,120,255,0.10)",
+      accentBorder: "rgba(76,214,255,0.40)",
+      accentGlow: "rgba(76,214,255,0.32)",
+      tag: "Y2K AERO",
+      dot: "#4cd6ff",
+      extras: [],
+      technologies: ["Next.js", "Web Audio API", "Tailwind CSS", "OS Interactivo", "Nano Banana Assets"],
+      capabilities: ["Motion", "Product UI", "Editorial", "Forms"],
+      preview: "glass",
+      objective:
+        "Romper el formato tradicional de landing page convirtiendo un lanzamiento de hardware 2002 en un escritorio Frutiger Aero vivo.",
+      interaction:
+        "Ventanas Aqua arrastrables, sintetizador Web Audio con 3 pistas Y2K, ecualizador LCD, CD giratorio y modo glitch CRT.",
+      role: "Ingeniería creativa frontend, síntesis Web Audio y dirección de arte Y2K",
+      proof: "Escritorio interactivo Y2K con curvas orgánicas glossy, cromo líquido y fotografía editorial 2002.",
+      strength: "Interacción original de sistema operativo y estética Frutiger Aero",
+      outcome:
+        "Demuestra versatilidad estética con curvas glossy, audio procedural en navegador y UX interactiva.",
+      caseStudy: {
+        challenge:
+          "Crear una experiencia de hardware Y2K completamente distinta a una web convencional manteniendo claridad en móvil.",
+        design:
+          "Cielo cian Frutiger Aero, ventanas Aqua translúcidas, reproductor en cromo líquido y tipografía Orbitron.",
+        technical:
+          "Síntesis Web Audio API sin archivos externos, arrastre de ventanas con z-index y dock móvil.",
+        proves:
+          "Capacidad para diseñar paradigmas interactivos propios con acabado sobresaliente.",
+      },
+      complexity: { ui: 5, motion: 5, threeD: 1, backend: 0 },
+    },
   ],
 };
 
@@ -1953,6 +2064,7 @@ export function getLocalizedProfile(locale: Locale): ProfileData {
 }
 
 const CURATED_PROJECT_ORDER = [
+  "/AeroWave",
   "/PrismCrush",
   "/OddBerry",
   "/Densify",

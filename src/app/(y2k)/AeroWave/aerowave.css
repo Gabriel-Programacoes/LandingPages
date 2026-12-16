@@ -1,0 +1,252 @@
+/* AeroWave 2000 — Avant-Garde --wild Frutiger Aero / Liquid Chrome OS
+ * Zero brutalism: organic curved Aqua glass, specular gel bevels, brushed chrome dials.
+ * Constraints:
+ *   1. [color] Dark text on saturated bright cyan-aqua surfaces everywhere.
+ *   2. [type] Vertical/rotated technical Y2K serial spine.
+ */
+
+.aw-root {
+  --aw-sky: oklch(81.8% 0.129 221.7);
+  --aw-glass: oklch(97.3% 0.017 225.2);
+  --aw-navy: oklch(19.0% 0.039 246.3);
+  --aw-cobalt: oklch(58.0% 0.215 256.0);
+  --aw-lime: oklch(84.5% 0.215 135.0);
+
+  background-color: var(--aw-sky);
+  color: var(--aw-navy);
+  font-family: var(--font-aw-body), sans-serif;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.aw-display {
+  font-family: var(--font-aw-display), sans-serif;
+}
+
+.aw-lcd {
+  font-family: var(--font-aw-lcd), monospace;
+}
+
+/* [type] Vertical Y2K Japanese hardware spine */
+.aw-vertical-spine {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* Translucent Frutiger Aero Glass Window (soft curves, luminous cyan shadow) */
+.aw-window {
+  border-radius: 26px;
+  background: linear-gradient(
+    180deg,
+    rgba(246, 253, 255, 0.92) 0%,
+    rgba(222, 246, 255, 0.84) 100%
+  );
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 24px 60px -12px rgba(4, 48, 92, 0.34),
+    0 4px 16px rgba(0, 120, 255, 0.16),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Glossy Aqua Title Bar with iconic Y2K double specular reflection */
+.aw-titlebar {
+  border-radius: 24px 24px 0 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(196, 238, 255, 0.85) 48%,
+    rgba(128, 214, 255, 0.85) 51%,
+    rgba(210, 245, 255, 0.92) 100%
+  );
+  border-bottom: 1px solid rgba(4, 21, 36, 0.12);
+}
+
+/* Liquid Chrome Organic Media Player Housing */
+.aw-chrome-shell {
+  border-radius: 34px;
+  background: linear-gradient(
+    145deg,
+    #ffffff 0%,
+    #d6ebff 28%,
+    #88c2f4 52%,
+    #e5f5ff 78%,
+    #b6d8f7 100%
+  );
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 28px 64px -14px rgba(4, 42, 86, 0.42),
+    inset 0 3px 6px rgba(255, 255, 255, 0.95),
+    inset 0 -4px 10px rgba(0, 74, 158, 0.25);
+}
+
+/* Glossy Aqua Gel Pill Button */
+.aw-gel-btn {
+  position: relative;
+  border-radius: 9999px;
+  background: linear-gradient(
+    180deg,
+    #7ae2ff 0%,
+    #1da6ff 49%,
+    #0070f3 51%,
+    #35c3ff 100%
+  );
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 8px 20px -4px rgba(0, 112, 243, 0.45),
+    inset 0 2px 3px rgba(255, 255, 255, 0.85);
+  transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1), filter 150ms ease;
+}
+
+.aw-gel-btn:hover {
+  transform: translateY(-1px) scale(1.02);
+  filter: brightness(1.06);
+}
+
+.aw-gel-btn:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+/* Brushed Metal Circular Control Button */
+.aw-metal-circle {
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #ffffff 0%,
+    #d2e6f7 45%,
+    #8eb5d8 85%,
+    #c5dff5 100%
+  );
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  box-shadow:
+    0 6px 14px rgba(4, 21, 36, 0.22),
+    inset 0 2px 4px rgba(255, 255, 255, 0.95);
+  transition: transform 120ms ease;
+}
+
+.aw-metal-circle:hover {
+  transform: scale(1.06);
+}
+
+.aw-metal-circle:active {
+  transform: scale(0.94);
+}
+
+/* Monochrome Cyan/Green Discman LCD Screen */
+.aw-lcd-screen {
+  border-radius: 18px;
+  background: linear-gradient(180deg, #062133 0%, #0a344c 100%);
+  color: #7ef9ff;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  box-shadow:
+    inset 0 4px 12px rgba(0, 0, 0, 0.55),
+    0 2px 6px rgba(255, 255, 255, 0.65);
+}
+
+/* Spinning Iridescent CD Disc */
+@keyframes aw-cd-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.aw-cd-spinning {
+  animation: aw-cd-spin 4.2s linear infinite;
+}
+
+/* Floating Frutiger Aero Bubbles */
+@keyframes aw-bubble-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(12px, -24px, 0) scale(1.06);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+}
+
+.aw-bubble {
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 30% 28%,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(195, 245, 255, 0.35) 36%,
+    rgba(76, 214, 255, 0.14) 68%,
+    rgba(255, 255, 255, 0.72) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow: inset 0 -6px 14px rgba(0, 140, 255, 0.22);
+  animation: aw-bubble-rise 7s ease-in-out infinite;
+}
+
+/* Optional Y2K Glitch / CRT Scanline Mode */
+@keyframes aw-glitch-jitter {
+  0%, 100% {
+    transform: translate(0, 0);
+    filter: hue-rotate(0deg) saturate(1.1);
+  }
+  25% {
+    transform: translate(-2px, 1px);
+    filter: hue-rotate(18deg) saturate(1.35) contrast(1.08);
+  }
+  50% {
+    transform: translate(2px, -1px);
+    filter: hue-rotate(-14deg) saturate(1.25);
+  }
+  75% {
+    transform: translate(-1px, -1px);
+    filter: hue-rotate(8deg) saturate(1.2);
+  }
+}
+
+.aw-glitch-active {
+  animation: aw-glitch-jitter 260ms steps(2, end) infinite;
+}
+
+.aw-scanlines {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(4, 21, 36, 0.1) 0px,
+    rgba(4, 21, 36, 0.1) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* Glossy Aqua Dock */
+.aw-dock {
+  border-radius: 9999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.88) 0%,
+    rgba(194, 238, 255, 0.78) 55%,
+    rgba(130, 214, 255, 0.84) 100%
+  );
+  border: 1.5px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 18px 42px -8px rgba(4, 42, 86, 0.34),
+    inset 0 2px 3px rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.aw-root :is(a, button, input):focus-visible {
+  outline: 2px solid var(--aw-cobalt);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aw-cd-spinning,
+  .aw-bubble,
+  .aw-glitch-active {
+    animation: none !important;
+  }
+}

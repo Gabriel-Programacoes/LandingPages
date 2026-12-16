@@ -8,6 +8,7 @@ import LanguageSelector from "@/components/hub/LanguageSelector";
 
 const LINKS = [
   { href: "/", label: "Hub" },
+  { href: "/AeroWave", label: "AeroWave 2000" },
   { href: "/PrismCrush", label: "PrismCrush" },
   { href: "/OddBerry", label: "OddBerry" },
   { href: "/Densify", label: "Densify" },
@@ -21,10 +22,125 @@ const LINKS = [
   { href: "/SculptedSilence", label: "Sculpted Silence" },
 ];
 
+interface MenuTheme {
+  trigger: string;
+  drawer: string;
+  headerBorder: string;
+  titleText: string;
+  closeBtn: string;
+  linkActive: string;
+  linkIdle: string;
+  footerBorder: string;
+  backdrop: string;
+}
+
+function getThemeForPath(pathname: string): MenuTheme {
+  if (pathname.startsWith("/AeroWave")) {
+    return {
+      trigger:
+        "rounded-full border border-white/95 bg-gradient-to-b from-white/90 via-[#cceeff]/85 to-[#7ad4ff]/90 text-[#041524] shadow-[0_10px_24px_-4px_rgba(0,112,243,0.35),inset_0_1.5px_2px_rgba(255,255,255,0.95)] backdrop-blur-xl hover:brightness-105",
+      drawer:
+        "rounded-[26px] border border-white/95 bg-gradient-to-b from-[#f4fcff]/95 to-[#d8f3ff]/92 text-[#041524] shadow-[0_24px_60px_-10px_rgba(4,48,92,0.38)] backdrop-blur-2xl",
+      headerBorder: "border-[#041524]/12",
+      titleText: "text-[#0070f3]",
+      closeBtn:
+        "rounded-full border border-[#041524]/15 bg-white/80 text-[#041524] hover:bg-[#0070f3] hover:text-white",
+      linkActive: "rounded-full bg-[#0070f3] text-white shadow-sm",
+      linkIdle: "rounded-full text-[#041524]/80 hover:bg-white/80 hover:text-[#041524]",
+      footerBorder: "border-[#041524]/12",
+      backdrop: "bg-[#0070f3]/10 backdrop-blur-[2px]",
+    };
+  }
+
+  if (pathname.startsWith("/OddBerry")) {
+    return {
+      trigger:
+        "rounded-full border border-[#1A1412]/15 bg-[#FAF3E0]/95 text-[#D12040] shadow-[0_10px_24px_-6px_rgba(92,54,34,0.28)] hover:bg-[#F2B705] hover:text-[#1A1412]",
+      drawer:
+        "rounded-[28px] border border-[#1A1412]/15 bg-[#FAF3E0] text-[#1A1412] shadow-[0_24px_54px_-12px_rgba(92,54,34,0.32)]",
+      headerBorder: "border-dashed border-[#1A1412]/20",
+      titleText: "text-[#D12040]",
+      closeBtn:
+        "rounded-full border border-[#1A1412]/20 bg-[#F2B705]/80 text-[#1A1412] hover:bg-[#D12040] hover:text-[#FAF3E0]",
+      linkActive: "rounded-full bg-[#D12040] text-[#FAF3E0]",
+      linkIdle: "rounded-full text-[#1A1412]/80 hover:bg-[#F2B705]/45 hover:text-[#1A1412]",
+      footerBorder: "border-dashed border-[#1A1412]/20",
+      backdrop: "bg-[#1A1412]/15 backdrop-blur-[2px]",
+    };
+  }
+
+  if (pathname.startsWith("/PrismCrush")) {
+    return {
+      trigger:
+        "rounded-none border-2 border-[#FF47AB] bg-[#07050A] text-[#FF47AB] hover:bg-[#FF47AB] hover:text-[#07050A]",
+      drawer:
+        "rounded-none border-2 border-[#FF47AB] bg-[#07050A] text-[#FF47AB] shadow-[6px_6px_0_#FF47AB]",
+      headerBorder: "border-[#FF47AB]/40",
+      titleText: "text-[#FF47AB]",
+      closeBtn:
+        "rounded-none border border-[#FF47AB] text-[#FF47AB] hover:bg-[#FF47AB] hover:text-[#07050A]",
+      linkActive: "rounded-none bg-[#FF47AB] text-[#07050A] font-bold",
+      linkIdle: "rounded-none text-[#FF47AB]/85 hover:bg-[#FF47AB]/15 hover:text-[#FF47AB]",
+      footerBorder: "border-[#FF47AB]/40",
+      backdrop: "bg-black/35 backdrop-blur-[2px]",
+    };
+  }
+
+  if (pathname.startsWith("/Densify")) {
+    return {
+      trigger:
+        "rounded-none border-2 border-[#0E0F11] bg-[#ECEAE4] text-[#0E0F11] hover:bg-[#FF4D00] hover:text-[#0E0F11]",
+      drawer:
+        "rounded-none border-2 border-[#0E0F11] bg-[#ECEAE4] text-[#0E0F11] shadow-[6px_6px_0_#0E0F11]",
+      headerBorder: "border-[#0E0F11]/25",
+      titleText: "text-[#0E0F11]",
+      closeBtn:
+        "rounded-none border border-[#0E0F11] text-[#0E0F11] hover:bg-[#0E0F11] hover:text-[#ECEAE4]",
+      linkActive: "rounded-none bg-[#FF4D00] text-[#0E0F11] font-bold",
+      linkIdle: "rounded-none text-[#0E0F11]/80 hover:bg-[#0E0F11] hover:text-[#ECEAE4]",
+      footerBorder: "border-[#0E0F11]/25",
+      backdrop: "bg-[#0E0F11]/20 backdrop-blur-[2px]",
+    };
+  }
+
+  if (pathname.startsWith("/Nexa")) {
+    return {
+      trigger:
+        "rounded-none border-2 border-[#0B0D08] bg-[#0B0D08] text-[#C7FF48] shadow-[3px_3px_0_#FFFFFF] hover:bg-[#FFFFFF] hover:text-[#0B0D08]",
+      drawer:
+        "rounded-none border-2 border-[#0B0D08] bg-[#FFFFFF] text-[#0B0D08] shadow-[6px_6px_0_#0B0D08]",
+      headerBorder: "border-[#0B0D08]/25",
+      titleText: "text-[#0B0D08]",
+      closeBtn:
+        "rounded-none border border-[#0B0D08] text-[#0B0D08] hover:bg-[#0B0D08] hover:text-[#C7FF48]",
+      linkActive: "rounded-none bg-[#0B0D08] text-[#C7FF48] font-bold",
+      linkIdle: "rounded-none text-[#0B0D08]/80 hover:bg-[#C7FF48] hover:text-[#0B0D08]",
+      footerBorder: "border-[#0B0D08]/25",
+      backdrop: "bg-[#0B0D08]/25 backdrop-blur-[2px]",
+    };
+  }
+
+  return {
+    trigger:
+      "rounded-full border border-white/[0.14] bg-[oklch(8%_0.008_260/0.88)] backdrop-blur-xl text-[oklch(82%_0.01_260)] hover:border-white/35 hover:text-white",
+    drawer:
+      "rounded-3xl border border-white/[0.12] bg-[oklch(8%_0.008_260/0.94)] backdrop-blur-2xl shadow-[0_24px_64px_rgba(0,0,0,0.75)]",
+    headerBorder: "border-white/[0.08]",
+    titleText: "text-[oklch(72%_0.01_260)]",
+    closeBtn:
+      "rounded-full border border-white/[0.12] text-[oklch(72%_0.01_260)] hover:border-white/35 hover:text-white",
+    linkActive: "rounded-xl bg-white/[0.12] text-white",
+    linkIdle: "rounded-xl text-[oklch(68%_0.01_260)] hover:bg-white/[0.06] hover:text-white",
+    footerBorder: "border-white/[0.08]",
+    backdrop: "bg-black/20 backdrop-blur-[2px]",
+  };
+}
+
 export default function MiniHubMenu({ className }: { className?: string }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const { t } = useLanguage();
+  const theme = getThemeForPath(pathname);
 
   useEffect(() => {
     if (!open) return;
@@ -44,7 +160,7 @@ export default function MiniHubMenu({ className }: { className?: string }) {
         <div
           aria-hidden="true"
           onClick={() => setOpen(false)}
-          className="fixed inset-0 z-[-1] bg-black/20 backdrop-blur-[2px]"
+          className={`fixed inset-0 z-[-1] ${theme.backdrop}`}
         />
       )}
 
@@ -53,27 +169,35 @@ export default function MiniHubMenu({ className }: { className?: string }) {
         onClick={() => setOpen((v) => !v)}
         aria-label="Menu Landing Page Hub"
         aria-expanded={open}
-        className={`h-24 w-8 rounded-full border border-white/[0.14] bg-[oklch(8%_0.008_260/0.88)] backdrop-blur-xl text-[oklch(82%_0.01_260)] hover:border-white/35 hover:text-white transition-colors font-[family-name:var(--font-geist-mono)] text-[10px] tracking-[0.22em] [writing-mode:vertical-rl] ${
-          open ? "opacity-0 pointer-events-none" : "opacity-100"
-        }`}
+        className={`h-24 w-8 cursor-pointer font-bold transition-all font-[family-name:var(--font-geist-mono)] text-[10px] tracking-[0.22em] [writing-mode:vertical-rl] ${
+          theme.trigger
+        } ${open ? "opacity-0 pointer-events-none" : "opacity-100"}`}
       >
         HUB
       </button>
 
       <div
-        className={`absolute left-0 top-1/2 -translate-y-1/2 w-[188px] max-h-[calc(100vh-2rem)] overflow-y-auto overscroll-contain rounded-3xl border border-white/[0.12] bg-[oklch(8%_0.008_260/0.94)] backdrop-blur-2xl shadow-[0_24px_64px_rgba(0,0,0,0.75)] transition-all duration-200 ${
-          open ? "opacity-100 translate-x-0 pointer-events-auto" : "opacity-0 -translate-x-3 pointer-events-none"
+        className={`absolute left-0 top-1/2 -translate-y-1/2 w-[196px] max-h-[calc(100vh-2rem)] overflow-y-auto overscroll-contain transition-all duration-200 ${
+          theme.drawer
+        } ${
+          open
+            ? "opacity-100 translate-x-0 pointer-events-auto"
+            : "opacity-0 -translate-x-3 pointer-events-none"
         }`}
       >
         <div className="p-3">
-          <div className="mb-2 flex items-center justify-between border-b border-white/[0.08] pb-2">
-            <span className="pl-1.5 text-[9px] font-semibold uppercase tracking-[0.2em] text-[oklch(72%_0.01_260)]">
-              HUB // 11
+          <div
+            className={`mb-2 flex items-center justify-between border-b pb-2 ${theme.headerBorder}`}
+          >
+            <span
+              className={`pl-1.5 text-[9px] font-bold uppercase tracking-[0.2em] ${theme.titleText}`}
+            >
+              HUB // 12
             </span>
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="min-h-[32px] rounded-full border border-white/[0.12] px-3 text-[9px] uppercase tracking-[0.16em] text-[oklch(72%_0.01_260)] transition active:scale-[0.95] hover:border-white/35 hover:text-white"
+              className={`min-h-[30px] cursor-pointer px-2.5 text-[9px] font-bold uppercase tracking-[0.16em] transition active:scale-[0.95] ${theme.closeBtn}`}
             >
               {t.common.close}
             </button>
@@ -89,10 +213,8 @@ export default function MiniHubMenu({ className }: { className?: string }) {
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className={`flex min-h-[38px] items-center justify-between rounded-xl px-3 py-2 text-[10px] font-[family-name:var(--font-geist-mono)] transition-colors whitespace-nowrap ${
-                    active
-                      ? "bg-white/[0.12] text-white"
-                      : "text-[oklch(68%_0.01_260)] hover:bg-white/[0.06] hover:text-white"
+                  className={`flex min-h-[36px] items-center justify-between px-3 py-1.5 text-[10px] font-[family-name:var(--font-geist-mono)] transition-colors whitespace-nowrap ${
+                    active ? theme.linkActive : theme.linkIdle
                   }`}
                 >
                   <span>{link.label}</span>
@@ -101,7 +223,7 @@ export default function MiniHubMenu({ className }: { className?: string }) {
             })}
           </nav>
 
-          <div className="mt-2.5 border-t border-white/[0.08] pt-2.5">
+          <div className={`mt-2.5 border-t pt-2.5 ${theme.footerBorder}`}>
             <LanguageSelector variant="compact" />
           </div>
         </div>
