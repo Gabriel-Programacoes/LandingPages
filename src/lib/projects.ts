@@ -385,6 +385,43 @@ export const PROJECTS = [
     },
     complexity: { ui: 5, motion: 4, threeD: 0, backend: 0 },
   },
+  {
+    slug: "/PrismCrush",
+    category: "Bedazzled / Maximalist Drop",
+    name: "PrismCrush",
+    description:
+      "A maximalist bedazzled jewelry and chrome eyewear drop with scroll-driven hero parallax, live crystal finish customizer, starburst lens flares, and numbered VIP pass flow.",
+    accent: "#ff2a9d",
+    accentDim: "rgba(255,42,157,0.10)",
+    accentBorder: "rgba(255,42,157,0.34)",
+    accentGlow: "rgba(255,42,157,0.28)",
+    tag: "BEDAZZLED",
+    dot: "#ff2a9d",
+    extras: [{ label: "Crystal Vault", href: "/PrismCrush#vault" }],
+    technologies: ["Next.js", "Framer Motion", "Tailwind CSS", "Phosphor Icons", "Nano Banana Assets"],
+    capabilities: ["Motion", "Editorial", "Product UI", "Forms"],
+    preview: "atelier",
+    objective:
+      "Showcase maximalist Gen-Z bedazzled art direction with real-time crystal theming, kinetic scroll choreography, and drop conversion UX.",
+    interaction:
+      "Scroll-driven 3D eyewear parallax, live 4-crystal finish customizer re-tinting the entire drop, interactive bag counter, and instant numbered VIP pass.",
+    role: "Art direction, bespoke AI visual direction, interactive frontend engineering",
+    proof: "Complete maximalist drop experience with bespoke studio jewelry assets, chrome typography, and mobile-first touch ergonomics.",
+    strength: "Maximalist bedazzled art direction & scroll choreography",
+    outcome:
+      "Proves range far beyond minimalist SaaS by commanding bold Gen-Z maximalism, chrome specular styling, and interactive product theming.",
+    caseStudy: {
+      challenge:
+        "Translate chaotic, hyper-specular bedazzled maximalism into a sharp, legible, 60fps commercial drop page without visual mud.",
+      design:
+        "Paired pitch-black void surfaces with bubblegum neon pink, liquid chrome typography, 4-point starburst flares, and custom studio jewelry photography.",
+      technical:
+        "Built with Next.js, Framer Motion scroll transforms, dynamic CSS custom-property theming, and zero-CLS responsive grids.",
+      proves:
+        "Versatile art direction and high-energy interactive commerce execution across desktop and mobile.",
+    },
+    complexity: { ui: 5, motion: 5, threeD: 2, backend: 0 },
+  },
 ] satisfies Project[];
 
 export const CAPABILITY_FILTERS: ProjectCapability[] = [

@@ -60,6 +60,10 @@ next-env.d.ts
 Thumbs.db
 .DS_Store
 
+# Local moodboards & temp archives
+/inspiration/
+/public/assets/**/*.zip
+
 # Local AI tooling
 .agents
 .claude

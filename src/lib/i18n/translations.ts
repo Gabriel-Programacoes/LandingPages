@@ -941,6 +941,43 @@ export const LOCALIZED_PROJECTS: Record<Locale, ProjectData[]> = {
       },
       complexity: { ui: 5, motion: 4, threeD: 0, backend: 0 },
     },
+    {
+      slug: "/PrismCrush",
+      category: "Bedazzled / Maximalist Drop",
+      name: "PrismCrush",
+      description:
+        "A maximalist bedazzled jewelry and chrome eyewear drop with scroll-driven hero parallax, live crystal finish customizer, starburst lens flares, and numbered VIP pass flow.",
+      accent: "#ff2a9d",
+      accentDim: "rgba(255,42,157,0.10)",
+      accentBorder: "rgba(255,42,157,0.34)",
+      accentGlow: "rgba(255,42,157,0.28)",
+      tag: "BEDAZZLED",
+      dot: "#ff2a9d",
+      extras: [{ label: "Crystal Vault", href: "/PrismCrush#vault" }],
+      technologies: ["Next.js", "Framer Motion", "Tailwind CSS", "Phosphor Icons", "Nano Banana Assets"],
+      capabilities: ["Motion", "Editorial", "Product UI", "Forms"],
+      preview: "atelier",
+      objective:
+        "Showcase maximalist Gen-Z bedazzled art direction with real-time crystal theming, kinetic scroll choreography, and drop conversion UX.",
+      interaction:
+        "Scroll-driven 3D eyewear parallax, live 4-crystal finish customizer re-tinting the entire drop, interactive bag counter, and instant numbered VIP pass.",
+      role: "Art direction, bespoke visual assets, interactive frontend engineering",
+      proof: "Complete maximalist drop experience with bespoke studio jewelry assets, chrome typography, and mobile-first ergonomics.",
+      strength: "Maximalist bedazzled art direction & scroll choreography",
+      outcome:
+        "Proves visual range beyond minimalist SaaS by commanding bold Gen-Z maximalism, chrome specular styling, and interactive product theming.",
+      caseStudy: {
+        challenge:
+          "Translate hyper-specular bedazzled maximalism into a sharp, legible, 60fps commercial drop page without visual clutter.",
+        design:
+          "Paired pitch-black void surfaces with bubblegum neon pink, liquid chrome typography, 4-point starburst flares, and bespoke jewelry photography.",
+        technical:
+          "Built with Next.js, Framer Motion scroll transforms, dynamic CSS custom-property theming, and responsive grids.",
+        proves:
+          "Versatile art direction and high-energy interactive commerce execution across desktop and mobile.",
+      },
+      complexity: { ui: 5, motion: 5, threeD: 2, backend: 0 },
+    },
   ],
   "pt-BR": [
     {
@@ -1325,6 +1362,43 @@ export const LOCALIZED_PROJECTS: Record<Locale, ProjectData[]> = {
           "Domínio completo de design systems especializados, psicologia de conversão B2B e performance mobile impecável.",
       },
       complexity: { ui: 5, motion: 4, threeD: 0, backend: 0 },
+    },
+    {
+      slug: "/PrismCrush",
+      category: "Bedazzled / Drop Maximalista",
+      name: "PrismCrush",
+      description:
+        "Drop maximalista de óculos em cromo líquido e joias cravejadas em cristais com paralaxe de scroll, customizador ao vivo de cor de cristal, reflexos estourados e passe VIP numerado.",
+      accent: "#ff2a9d",
+      accentDim: "rgba(255,42,157,0.10)",
+      accentBorder: "rgba(255,42,157,0.34)",
+      accentGlow: "rgba(255,42,157,0.28)",
+      tag: "BEDAZZLED",
+      dot: "#ff2a9d",
+      extras: [{ label: "Crystal Vault", href: "/PrismCrush#vault" }],
+      technologies: ["Next.js", "Framer Motion", "Tailwind CSS", "Phosphor Icons", "Nano Banana Assets"],
+      capabilities: ["Motion", "Editorial", "Product UI", "Forms"],
+      preview: "atelier",
+      objective:
+        "Explorar direção de arte maximalista Bedazzled com customização de cristal em tempo real, coreografia de scroll e conversão de drop limitado.",
+      interaction:
+        "Paralaxe de scroll nos óculos, seletor ao vivo de 4 acabamentos de cristal que re-estilizam toda a página, sacola interativa e geração de passe VIP numerado.",
+      role: "Direção de arte, geração de assets autorais e engenharia front-end interativa",
+      proof: "Experiência completa de lançamento com fotografia macro autoral, tipografia cromada e responsividade mobile.",
+      strength: "Direção de arte maximalista Bedazzled e scroll cinético",
+      outcome:
+        "Comprova amplitude estética muito além do minimalismo SaaS, dominando brilho especular, rosa neon, cromo líquido e UX de drop.",
+      caseStudy: {
+        challenge:
+          "Traduzir o maximalismo Bedazzled cheio de reflexos estourados em uma página rápida, legível e com cara de campanha de luxo.",
+        design:
+          "Fundo abissal puro combinado com rosa chiclete neon, tipografia cromada, starbursts de 4 pontas e peças autorais em macro.",
+        technical:
+          "Desenvolvido em Next.js com Framer Motion scroll transforms, variáveis CSS dinâmicas por cristal e grid responsivo.",
+        proves:
+          "Versatilidade extrema em direção de arte e engenharia de interfaces de alto impacto visual.",
+      },
+      complexity: { ui: 5, motion: 5, threeD: 2, backend: 0 },
     },
   ],
   es: [
@@ -1718,6 +1792,43 @@ export const LOCALIZED_PROJECTS: Record<Locale, ProjectData[]> = {
           "Capacidad integral para crear productos web comerciales memorables con foco en usabilidad para reclutadores y socios.",
       },
       complexity: { ui: 5, motion: 4, threeD: 0, backend: 0 },
+    },
+    {
+      slug: "/PrismCrush",
+      category: "Bedazzled / Drop Maximalista",
+      name: "PrismCrush",
+      description:
+        "Drop maximalista de gafas en cromo líquido y joyería con cristales facetados, paralaje de scroll, selector de cristal en vivo, destellos starburst y pase VIP numerado.",
+      accent: "#ff2a9d",
+      accentDim: "rgba(255,42,157,0.10)",
+      accentBorder: "rgba(255,42,157,0.34)",
+      accentGlow: "rgba(255,42,157,0.28)",
+      tag: "BEDAZZLED",
+      dot: "#ff2a9d",
+      extras: [{ label: "Crystal Vault", href: "/PrismCrush#vault" }],
+      technologies: ["Next.js", "Framer Motion", "Tailwind CSS", "Phosphor Icons", "Nano Banana Assets"],
+      capabilities: ["Motion", "Editorial", "Product UI", "Forms"],
+      preview: "atelier",
+      objective:
+        "Demostrar dirección de arte maximalista Bedazzled con tematización de cristales en tiempo real y UX de lanzamiento limitado.",
+      interaction:
+        "Paralaje de scroll en el producto hero, selector de 4 cristales en vivo, bolsa interactiva y confirmación instantánea de pase VIP.",
+      role: "Dirección de arte, creación de assets visuales e ingeniería frontend interactiva",
+      proof: "Experiencia completa de drop con fotografía macro autoral, tipografía cromada y ergonomía móvil.",
+      strength: "Dirección de arte maximalista Bedazzled y coreografía de scroll",
+      outcome:
+        "Demuestra versatilidad estética más allá del SaaS minimalista, dominando reflejos especulares, rosa neón y cromo líquido.",
+      caseStudy: {
+        challenge:
+          "Llevar el maximalismo Bedazzled lleno de destellos a una landing rápida, legible y con acabado de campaña comercial.",
+        design:
+          "Fondo negro profundo con rosa neón, tipografía cromada líquida, destellos de 4 puntas y fotografía macro autoral.",
+        technical:
+          "Construido con Next.js, transformaciones de scroll en Framer Motion y tematización dinámica por variables CSS.",
+        proves:
+          "Versatilidad creativa y ejecución técnica de alto impacto visual en escritorio y móvil.",
+      },
+      complexity: { ui: 5, motion: 5, threeD: 2, backend: 0 },
     },
   ],
 };

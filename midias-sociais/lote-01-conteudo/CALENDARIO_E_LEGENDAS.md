@@ -4,12 +4,13 @@
 
 ## Calendário sugerido (4 semanas — Ter / Qui / Sáb)
 
-| Semana | Terça (Alcance / Salvamento) | Quinta (Autoridade / Portfólio) | Sábado (Reel Rápido) |
-|---|---|---|---|
-| Semana 1 | Carrossel 01 — 5 sites "ilegais" | Showreel V3 (Fixado #1) | Reel 05 — PDF e imagem sem login |
-| Semana 2 | Carrossel 02 — 5 sites sair de template | Carrossel Nexo | Reel 01 — 5 sites "ilegais" |
-| Semana 3 | Carrossel 03 — 4 ferramentas open-source | Reel Tem Feira? V2 | Reel 04 — Por que sites caros parecem caros? |
-| Semana 4 | Carrossel 04 — Por que sites caros parecem caros? | Carrossel 05 — PDF e imagem sem login | Reel 02 e Reel 03 |
+| Semana   | Terça (Alcance / Salvamento)                      | Quinta (Autoridade / Portfólio)       | Sábado (Reel Rápido)                         |
+| -------- | ------------------------------------------------- | ------------------------------------- | -------------------------------------------- |
+| Semana 1 | Carrossel 01 — 5 sites "ilegais"                  | Showreel V3 (Fixado #1)               | Reel 05 — PDF e imagem sem login             |
+| Semana 2 | Carrossel 02 — 5 sites sair de template           | Carrossel Nexo                        | Reel 01 — 5 sites "ilegais"                  |
+| Semana 3 | Carrossel 03 — 4 ferramentas open-source          | Reel Tem Feira? V2                    | Reel 04 — Por que sites caros parecem caros? |
+| Semana 4 | Carrossel 04 — Por que sites caros parecem caros? | Carrossel 05 — PDF e imagem sem login | Reel 02 e Reel 03                            |
+|          |                                                   |                                       |                                              |
 
 Dica: agende o Carrossel e o Reel do mesmo tema com 10 a 14 dias de diferença para dobrar o alcance em públicos diferentes.
 
