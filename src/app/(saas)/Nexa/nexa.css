@@ -1,0 +1,221 @@
+/* Nexa V2 — Avant-Garde --wild Saturated Volt Operational OS
+ * Constraints:
+ *   1. [color] Invert expectations: dark text on a saturated, bright background everywhere.
+ *   2. [type] Text is set vertically or rotated in at least one key section.
+ */
+
+.nx-root {
+  --nx-volt: oklch(93.0% 0.210 125.4);
+  --nx-volt-deep: oklch(86.5% 0.205 125.4);
+  --nx-ink: oklch(15.5% 0.011 125.0);
+  --nx-paper: oklch(100% 0 0);
+  --nx-ease-snap: cubic-bezier(0.19, 1, 0.22, 1);
+
+  background-color: var(--nx-volt);
+  color: var(--nx-ink);
+  font-family: var(--font-nx-body), sans-serif;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+.nx-display {
+  font-family: var(--font-nx-display), sans-serif;
+}
+
+.nx-mono {
+  font-family: var(--font-nx-mono), monospace;
+}
+
+/* [type] Vertical & diagonal rotated typographic markers */
+.nx-vertical-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+.nx-stamp-tilt {
+  transform: rotate(-4deg);
+}
+
+/* Animated SVG pipeline signal flow */
+@keyframes nx-signal-flow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+.nx-pipe-active {
+  stroke-dasharray: 8 8;
+  animation: nx-signal-flow 1.1s linear infinite;
+}
+
+/* Central Core OS living heartbeat ring */
+@keyframes nx-core-pulse-kf {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+}
+
+.nx-core-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nx-core-pulse-kf 1.8s var(--nx-ease-snap) infinite;
+}
+
+/* Core shockwave on module toggle */
+@keyframes nx-core-ping-kf {
+  0% {
+    transform: scale(0.92);
+  }
+  55% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.nx-core-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: nx-core-ping-kf 320ms var(--nx-ease-snap) both;
+}
+
+/* Blueprint dot matrix on white schematic plates */
+.nx-schematic-grid {
+  background-color: var(--nx-paper);
+  background-image: radial-gradient(
+    rgba(11, 13, 8, 0.18) 1px,
+    transparent 1px
+  );
+  background-size: 16px 16px;
+}
+
+/* Tactile hard-shadow architectural lift */
+.nx-tactile {
+  transition:
+    transform 160ms var(--nx-ease-snap),
+    box-shadow 160ms var(--nx-ease-snap),
+    background-color 140ms ease,
+    color 140ms ease;
+}
+
+.nx-tactile:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 4px 4px 0 var(--nx-ink);
+}
+
+.nx-tactile:active {
+  transform: translate(0, 0);
+  box-shadow: 0 0 0 var(--nx-ink);
+}
+
+/* Hero & scroll-triggered choreographed reveals */
+@keyframes nx-wipe-up-kf {
+  0% {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: translate3d(0, 26px, 0);
+  }
+  100% {
+    opacity: 1;
+    clip-path: none;
+    transform: none;
+  }
+}
+
+.nx-hero-wipe {
+  animation: nx-wipe-up-kf 540ms var(--nx-ease-snap) var(--nx-delay, 0ms) both;
+}
+
+@keyframes nx-stamp-slap-kf {
+  0% {
+    opacity: 0;
+    transform: scale(1.45) rotate(-14deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.95) rotate(-3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-4deg);
+  }
+}
+
+.nx-stamp-slap {
+  animation: nx-stamp-slap-kf 420ms var(--nx-ease-snap) 260ms both;
+}
+
+/* Scroll reveal states */
+.nx-reveal {
+  opacity: 0;
+  transform: translate3d(0, 32px, 0);
+  transition:
+    opacity 460ms var(--nx-ease-snap) var(--nx-delay, 0ms),
+    transform 520ms var(--nx-ease-snap) var(--nx-delay, 0ms);
+}
+
+.nx-reveal[data-visible="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Snappy metric update pulse */
+@keyframes nx-metric-pop {
+  0% {
+    transform: translateY(-6px) scale(0.96);
+    opacity: 0.45;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.nx-metric-pop {
+  animation: nx-metric-pop 240ms var(--nx-ease-snap) both;
+}
+
+/* FAQ mechanical slide-open */
+@keyframes nx-faq-open-kf {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.nx-faq-open {
+  animation: nx-faq-open-kf 220ms var(--nx-ease-snap) both;
+}
+
+/* Crisp keyboard focus */
+.nx-root :is(a, button, input, textarea, select):focus-visible {
+  outline: 2px solid var(--nx-ink);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nx-pipe-active,
+  .nx-core-pulse,
+  .nx-core-ping,
+  .nx-hero-wipe,
+  .nx-stamp-slap,
+  .nx-metric-pop,
+  .nx-faq-open {
+    animation: none !important;
+  }
+  .nx-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

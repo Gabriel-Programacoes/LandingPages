@@ -1844,6 +1844,7 @@ export function getLocalizedProfile(locale: Locale): ProfileData {
 const CURATED_PROJECT_ORDER = [
   "/PrismCrush",
   "/Densify",
+  "/Nexa",
   "/AvantGarde",
   "/Valmont",
   "/LexDossier",

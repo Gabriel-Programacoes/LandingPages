@@ -1,22 +1,33 @@
-import { Manrope, Newsreader } from "next/font/google";
-import MiniHubMenu from "@/components/MiniHubMenu";
+import type { ReactNode } from "react";
+import { Bricolage_Grotesque, Manrope, Fira_Code } from "next/font/google";
+import "./nexa.css";
+
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  weight: ["700", "800"],
+  variable: "--font-nx-display",
+  display: "swap",
+});
 
 const manrope = Manrope({
   subsets: ["latin"],
-  variable: "--font-nexa-sans",
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-nx-body",
   display: "swap",
 });
 
-const newsreader = Newsreader({
+const firaCode = Fira_Code({
   subsets: ["latin"],
-  variable: "--font-nexa-display",
+  weight: ["400", "500", "700"],
+  variable: "--font-nx-mono",
   display: "swap",
 });
 
-export default function NexaLayout({ children }: { children: React.ReactNode }) {
+export default function NexaLayout({ children }: { children: ReactNode }) {
   return (
-    <div className={`nexa-soft ${manrope.variable} ${newsreader.variable}`}>
-      <MiniHubMenu />
+    <div
+      className={`${bricolage.variable} ${manrope.variable} ${firaCode.variable} nx-root`}
+    >
       {children}
     </div>
   );
