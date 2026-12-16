@@ -1,665 +1,393 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useState } from "react";
 import MiniHubMenu from "@/components/MiniHubMenu";
 import OddBerryMascot from "./OddBerryMascot";
 
 type FlavorId = "morango" | "yuzu" | "cereja";
+type StickerKind = "star" | "cherry" | "sun" | "heart";
 
-interface FlavorItem {
+interface PolaroidFlavor {
   id: FlavorId;
-  code: string;
   name: string;
-  tagline: string;
+  short: string;
   image: string;
-  accentBg: string;
-  accentFg: string;
-  mascotQuip: string;
-  notes: string;
-  ingredients: string;
-  fizz: string;
-  acidity: string;
-  price: number;
+  tilt: string;
+  accent: string;
+  accentText: string;
+  vibe: string;
+  story: string;
+  mascotLine: string;
 }
 
-const FLAVORS: FlavorItem[] = [
+interface PlacedSticker {
+  id: number;
+  kind: StickerKind;
+  x: number;
+  y: number;
+  rot: number;
+}
+
+const POLAROIDS: PolaroidFlavor[] = [
   {
     id: "morango",
-    code: "01",
-    name: "MORANGO DISCO",
-    tagline: "Morango silvestre, hortelã fresca e um toque de pimenta rosa.",
+    name: "Morango Disco",
+    short: "Morango + Hortelã + Pimenta Rosa",
     image: "/assets/oddberry/berry-disco.jpg",
-    accentBg: "var(--ob-berry)",
-    accentFg: "var(--ob-paper)",
-    mascotQuip: "MORANGO DISCO: MEU FAVORITO! GÁS ALTO E ZERO VERGONHA.",
-    notes: "Frutado brilhante com final fresquinho de hortelã.",
-    ingredients: "Água com gás, morango de verdade, hortelã, limão e pimenta rosa.",
-    fizz: "BEM FORTES",
-    acidity: "NA MEDIDA",
-    price: 16,
+    tilt: "-rotate-3",
+    accent: "var(--ob-berry)",
+    accentText: "var(--ob-paper)",
+    vibe: "BORBULHAS BEM FORTES",
+    story:
+      "Fruta colhida madura demais pra supermercado, macerada com folha de hortelã fresca e um estalo leve de pimenta rosa.",
+    mascotLine: "MORANGO DISCO! ESSE É MEU PRIMO FAMOSO.",
   },
   {
     id: "yuzu",
-    code: "02",
-    name: "YUZU PICANTE",
-    tagline: "Cítrico japonês elétrico, gengibre ralado e mel silvestre.",
+    name: "Yuzu Picante",
+    short: "Yuzu + Gengibre + Casca de Laranja",
     image: "/assets/oddberry/yuzu-spice.jpg",
-    accentBg: "var(--ob-mustard)",
-    accentFg: "var(--ob-ink)",
-    mascotQuip: "YUZU PICANTE: ACORDA ATÉ SEGUNDA-FEIRA!",
-    notes: "Explosão cítrica com calor gostoso de gengibre fresco.",
-    ingredients: "Água com gás, suco de yuzu, gengibre fresco e casca de laranja.",
-    fizz: "EXPLOSIVAS",
-    acidity: "ACORDA NA HORA",
-    price: 17,
+    tilt: "rotate-2",
+    accent: "var(--ob-mustard)",
+    accentText: "var(--ob-ink)",
+    vibe: "ACORDA NA HORA",
+    story:
+      "Cítrico perfumado que estala na língua, gengibre ralado no dia e zero xarope pesado. Bom gelado com gelo grande.",
+    mascotLine: "CUIDADO! O YUZU DÁ UM CHOCÃO GOSTOSO.",
   },
   {
     id: "cereja",
-    code: "03",
-    name: "CEREJA ELÉTRICA",
-    tagline: "Cereja azedinha de pomar, hibisco escuro e baunilha de fava.",
+    name: "Cereja Elétrica",
+    short: "Cereja de Pomar + Hibisco + Baunilha",
     image: "/assets/oddberry/cherry-electric.jpg",
-    accentBg: "var(--ob-cobalt)",
-    accentFg: "var(--ob-paper)",
-    mascotQuip: "CEREJA ELÉTRICA: TEM GOSTO DE TARDE DE VERÃO.",
-    notes: "Pouco doce, floral de hibisco e cheirinho nostálgico.",
-    ingredients: "Água com gás, cereja de pomar, chá de hibisco e baunilha natural.",
-    fizz: "FININHAS & CROCANTES",
-    acidity: "DOCE & AZEDINHO",
-    price: 18,
+    tilt: "-rotate-2",
+    accent: "var(--ob-cobalt)",
+    accentText: "var(--ob-paper)",
+    vibe: "DOCE & AZEDINHO",
+    story:
+      "Cor de rubi natural do chá de hibisco escuro, cereja azedinha de verdade e um fundo quentinho de fava de baunilha.",
+    mascotLine: "CEREJA GELADA TEM GOSTO DE TARDE DE SOL!",
   },
 ];
 
-const CRAFT_TRUTHS = [
-  {
-    num: "01",
-    title: "Fruta torta também entra na receita.",
-    text: "Compramos colheitas fora do padrão de supermercado direto de pequenos pomares — sabor mais concentrado, zero desperdício.",
-  },
-  {
-    num: "02",
-    title: "Sem xarope de laboratório, sem corante triste.",
-    text: "A cor vem da infusão real de hibisco, morango maduro e casca cítrica prensada a frio no mesmo dia do envase.",
-  },
-  {
-    num: "03",
-    title: "Gás calibrado para estalar no primeiro gole.",
-    text: "Carbonatação artesanal em tanque frio para manter bolhas finas do início ao fim da garrafa de vidro retornável.",
-  },
-];
-
-/* Hand-drawn Die-Cut Star Sticker SVG */
-function DieCutStar({ color = "#F2B705", size = 54 }: { color?: string; size?: number }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 64 64"
-      aria-hidden="true"
-      className="ob-sticker"
-    >
-      <path
-        d="M32 4L39 23L59 24L43 36L49 56L32 44L15 56L21 36L5 24L25 23L32 4Z"
-        fill={color}
-        stroke="#FFFFFF"
-        strokeWidth="6"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M32 4L39 23L59 24L43 36L49 56L32 44L15 56L21 36L5 24L25 23L32 4Z"
-        fill={color}
-        stroke="#1A1412"
-        strokeWidth="2.5"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
+function StickerSvg({ kind, size = 46 }: { kind: StickerKind; size?: number }) {
+  switch (kind) {
+    case "star":
+      return (
+        <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" className="ob-sticker">
+          <path
+            d="M32 5L39 23L58 24L43 36L48 55L32 44L16 55L21 36L6 24L25 23L32 5Z"
+            fill="#F2B705"
+            stroke="#FFFFFF"
+            strokeWidth="6"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M32 5L39 23L58 24L43 36L48 55L32 44L16 55L21 36L6 24L25 23L32 5Z"
+            fill="#F2B705"
+            stroke="#1A1412"
+            strokeWidth="2.2"
+            strokeLinejoin="round"
+          />
+        </svg>
+      );
+    case "cherry":
+      return (
+        <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" className="ob-sticker">
+          <path d="M24 34C26 20 34 12 42 10C38 18 39 26 42 34" stroke="#1E4FD6" strokeWidth="4" fill="none" strokeLinecap="round" />
+          <circle cx="22" cy="42" r="12" fill="#D12040" stroke="#FFFFFF" strokeWidth="4" />
+          <circle cx="42" cy="44" r="12" fill="#D12040" stroke="#FFFFFF" strokeWidth="4" />
+          <circle cx="19" cy="38" r="2.5" fill="#FFFFFF" />
+          <circle cx="39" cy="40" r="2.5" fill="#FFFFFF" />
+        </svg>
+      );
+    case "sun":
+      return (
+        <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" className="ob-sticker">
+          <circle cx="32" cy="32" r="18" fill="#F2B705" stroke="#FFFFFF" strokeWidth="5" />
+          <circle cx="26" cy="29" r="2.5" fill="#1A1412" />
+          <circle cx="38" cy="29" r="2.5" fill="#1A1412" />
+          <path d="M26 37Q32 42 38 37" stroke="#1A1412" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+        </svg>
+      );
+    case "heart":
+      return (
+        <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" className="ob-sticker">
+          <path
+            d="M32 54C32 54 10 40 10 23C10 15 16 10 23 10C27 10 30 12 32 16C34 12 37 10 41 10C48 10 54 15 54 23C54 40 32 54 32 54Z"
+            fill="#1E4FD6"
+            stroke="#FFFFFF"
+            strokeWidth="5"
+          />
+        </svg>
+      );
+  }
 }
 
+const INITIAL_STICKERS: PlacedSticker[] = [
+  { id: 1, kind: "star", x: 8, y: 16, rot: -12 },
+  { id: 2, kind: "cherry", x: 90, y: 19, rot: 14 },
+  { id: 3, kind: "sun", x: 91, y: 76, rot: -8 },
+];
+
 export default function OddBerryLanding() {
-  const [activeFlavorId, setActiveFlavorId] = useState<FlavorId>("morango");
-  const [boxCounts, setBoxCounts] = useState<Record<FlavorId, number>>({
-    morango: 2,
-    yuzu: 2,
-    cereja: 2,
-  });
-  const [email, setEmail] = useState("");
-  const [postalCode, setPostalCode] = useState<string | null>(null);
-  const [buddyLine, setBuddyLine] = useState<string>(FLAVORS[0].mascotQuip);
+  const [selectedId, setSelectedId] = useState<FlavorId>("morango");
+  const [buddyLine, setBuddyLine] = useState(POLAROIDS[0].mascotLine);
   const [reactionKey, setReactionKey] = useState(0);
-  const [showFloatingBuddy, setShowFloatingBuddy] = useState(false);
-  const [buddyDismissed, setBuddyDismissed] = useState(false);
+  const [postcardFlipped, setPostcardFlipped] = useState(false);
+  const [stickers, setStickers] = useState<PlacedSticker[]>(INITIAL_STICKERS);
+  const [nextStickerId, setNextStickerId] = useState(10);
 
-  const activeFlavor =
-    FLAVORS.find((f) => f.id === activeFlavorId) ?? FLAVORS[0];
+  const selected = POLAROIDS.find((p) => p.id === selectedId) ?? POLAROIDS[0];
 
-  const triggerBuddy = (line: string) => {
-    setBuddyLine(line);
+  const selectPolaroid = (p: PolaroidFlavor) => {
+    setSelectedId(p.id);
+    setBuddyLine(p.mascotLine);
     setReactionKey((k) => k + 1);
   };
 
-  // Show floating companion mascot once user scrolls past hero
-  useEffect(() => {
-    const onScroll = () => {
-      setShowFloatingBuddy(window.scrollY > 420);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const totalBottles = useMemo(
-    () => boxCounts.morango + boxCounts.yuzu + boxCounts.cereja,
-    [boxCounts]
-  );
-
-  const totalPrice = useMemo(
-    () =>
-      FLAVORS.reduce((acc, f) => acc + boxCounts[f.id] * f.price, 0),
-    [boxCounts]
-  );
-
-  const adjustFlavor = (id: FlavorId, delta: number) => {
-    setBoxCounts((prev) => {
-      const nextVal = prev[id] + delta;
-      if (nextVal < 0) return prev;
-      const nextSum = prev.morango + prev.yuzu + prev.cereja + delta;
-      if (delta > 0 && nextSum > 6) {
-        triggerBuddy("CAIXA CHEIA! TIRE UMA SE QUISER TROCAR.");
-        return prev;
-      }
-      if (nextSum === 6) {
-        triggerBuddy("CAIXA COMPLETA! AGORA É SÓ CARIMBAR.");
-      } else if (delta > 0) {
-        triggerBuddy("BOA ESCOLHA! MAIS UMA PRA GELADEIRA.");
-      }
-      return { ...prev, [id]: nextVal };
-    });
+  const stampSticker = (kind: StickerKind) => {
+    const id = nextStickerId;
+    setNextStickerId(id + 1);
+    const x = 12 + ((id * 29) % 76);
+    const y = 14 + ((id * 41) % 70);
+    const rot = ((id * 23) % 36) - 18;
+    setStickers((prev) => [...prev.slice(-14), { id, kind, x, y, rot }]);
+    setBuddyLine("EBAAA! ADESIVO NOVO NA MESA!");
+    setReactionKey((k) => k + 1);
   };
-
-  const addActiveToBox = () => {
-    setBoxCounts((prev) => {
-      const sum = prev.morango + prev.yuzu + prev.cereja;
-      if (sum >= 6) {
-        const other = FLAVORS.find((f) => f.id !== activeFlavorId && prev[f.id] > 0);
-        if (!other) return prev;
-        triggerBuddy(`TROQUEI UMA POR ${activeFlavor.name}!`);
-        return {
-          ...prev,
-          [other.id]: prev[other.id] - 1,
-          [activeFlavorId]: prev[activeFlavorId] + 1,
-        };
-      }
-      triggerBuddy(`EBAAA! +1 ${activeFlavor.name} NA CAIXA!`);
-      return { ...prev, [activeFlavorId]: prev[activeFlavorId] + 1 };
-    });
-  };
-
-  const handleOrderSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email.trim()) return;
-    const hash = Math.abs(
-      email
-        .trim()
-        .split("")
-        .reduce((acc, ch) => (acc * 31 + ch.charCodeAt(0)) | 0, 23)
-    );
-    setPostalCode(`ODD-${String((hash % 8999) + 1000)}`);
-    triggerBuddy("PEDIDO CARIMBADO! TÔ INDO PRA SUA CASA!");
-    setEmail("");
-  };
-
-  // Build visual 6-slot crate representation
-  const crateSlots: FlavorItem[] = [];
-  FLAVORS.forEach((f) => {
-    for (let i = 0; i < boxCounts[f.id]; i++) {
-      crateSlots.push(f);
-    }
-  });
 
   return (
-    <div className="ob-paper-grid relative w-full">
+    <div className="ob-paper-grid relative min-h-[100dvh] w-full overflow-x-hidden pb-20">
       <MiniHubMenu />
 
       {/* ====================================================================
-          TOP ARTISANAL HEADER (Silkscreen + Courier Prime, zero sans-serif)
+          ACT I — SUNLIT PICNIC SCRAPBOOK TABLE (Zero sticky navbar, zero split hero!)
+          All 3 Polaroids taped on the table + Googly-Eyed Mascot + Sticker Tray
          ==================================================================== */}
-      <header className="sticky top-0 z-40 border-b border-[var(--ob-ink)]/15 bg-[var(--ob-paper)]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-4 py-3.5 md:pl-14 md:pr-8">
-          <div className="flex items-center gap-4">
-            <span className="ob-pixel text-xl font-bold tracking-tight text-[var(--ob-berry)] uppercase md:text-2xl">
-              ODDBERRY
-            </span>
-            <span className="ob-mono hidden border-l border-[var(--ob-ink)]/20 pl-4 text-xs font-bold uppercase sm:inline">
-              REFRIGERANTES ESQUISITAMENTE BONS
-            </span>
-          </div>
-
-          <nav className="ob-pixel flex items-center gap-2 text-[10px] font-bold uppercase md:gap-4 md:text-xs">
-            <a
-              href="#sabores"
-              className="hidden rounded-full px-3 py-1.5 hover:bg-[var(--ob-mustard)]/70 md:inline-block"
+      <section className="relative mx-auto max-w-[1340px] px-4 pt-10 pb-16 md:pl-14 md:pr-8 md:pt-14">
+        {/* Placed Die-Cut Stop-Motion Stickers stuck ON TOP of the table & polaroids */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-30 overflow-hidden">
+          {stickers.map((s) => (
+            <div
+              key={s.id}
+              className="ob-wobble-b absolute drop-shadow-[0_4px_8px_rgba(26,20,18,0.18)]"
+              style={{
+                left: `${s.x}%`,
+                top: `${s.y}%`,
+                transform: `translate(-50%, -50%) rotate(${s.rot}deg)`,
+              }}
             >
-              SABORES
-            </a>
-            <a
-              href="#receita"
-              className="hidden rounded-full px-3 py-1.5 hover:bg-[var(--ob-mustard)]/70 sm:inline-block"
-            >
-              RECEITA
-            </a>
-            <a
-              href="#caixa"
-              className="ob-stamp-btn rounded-full bg-[var(--ob-berry)] px-4 py-2 text-[var(--ob-paper)]"
-            >
-              CAIXA ({totalBottles}/6)
-            </a>
-          </nav>
-        </div>
-      </header>
-
-      <main className="mx-auto max-w-[1440px]">
-        {/* ====================================================================
-            SECTION 01 — VINTAGE COLLAGE HERO + GOOGLY-EYED MASCOT
-           ==================================================================== */}
-        <section className="grid grid-cols-1 border-b border-dashed border-[var(--ob-ink)]/20 lg:grid-cols-12">
-          {/* Left Vintage 35mm Photo with Oversized Pixel Overlay */}
-          <div className="relative p-4 md:pl-14 md:pr-8 md:py-10 lg:col-span-7">
-            <div className="ob-craft-card relative rounded-[32px] border border-[var(--ob-ink)]/12 bg-[var(--ob-paper-2)] p-3">
-              {/* Masking tape strips */}
-              <div
-                aria-hidden="true"
-                className="ob-tape pointer-events-none absolute -top-2.5 left-10 z-20 h-6 w-24 -rotate-3"
-              />
-              <div
-                aria-hidden="true"
-                className="ob-tape pointer-events-none absolute -top-2.5 right-12 z-20 h-6 w-20 rotate-6"
-              />
-
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[24px]">
-                <img
-                  src="/assets/oddberry/berry-disco.jpg"
-                  alt="Garrafa artesanal de refrigerante de morango botânico em filme 35mm"
-                  className="h-full w-full object-cover"
-                />
-
-                {/* Oversized Pixel Display Stamped Directly Over Vintage Photo */}
-                <div className="ob-craft-card pointer-events-none absolute inset-x-3 bottom-3 z-20 rounded-[20px] bg-[var(--ob-paper)]/95 px-4 py-3 backdrop-blur-sm md:inset-x-5 md:bottom-5 md:px-5 md:py-3.5">
-                  <h1 className="ob-pixel text-[clamp(2rem,5.2vw,4.3rem)] leading-[0.9] font-bold tracking-tight text-[var(--ob-berry)] uppercase">
-                    ODDBERRY
-                  </h1>
-                  <p className="ob-serif mt-1 text-xl leading-none font-bold italic md:text-3xl">
-                    Estranhamente botânico. Ridiculamente bom.
-                  </p>
-                </div>
-              </div>
-
-              {/* Stop-Motion Wobbling Die-Cut Star Sticker */}
-              <div className="ob-wobble-b pointer-events-none absolute -right-4 -bottom-4 z-30">
-                <DieCutStar color="#F2B705" size={62} />
-              </div>
+              <StickerSvg kind={s.kind} size={50} />
             </div>
-          </div>
+          ))}
+        </div>
 
-          {/* Right Googly-Eyed Mascot & Craft Manifesto */}
-          <div className="flex flex-col items-center justify-between gap-8 px-4 py-10 text-center md:px-10 md:py-12 lg:col-span-5">
+        {/* Centered Scrapbook Title & Interactive Mascot */}
+        <div className="relative z-20 flex flex-col items-center text-center">
+          <h1 className="ob-pixel text-[clamp(2.8rem,8.5vw,6.8rem)] leading-[0.88] font-bold tracking-tight text-[var(--ob-berry)] uppercase">
+            ODDBERRY
+          </h1>
+          <p className="ob-serif mt-2 max-w-xl text-2xl leading-snug font-bold italic md:text-4xl">
+            Refrigerantes artesanais de frutas fora de contexto.
+          </p>
+
+          <div className="mt-7">
             <OddBerryMascot
               flavorReaction={buddyLine}
               reactionKey={reactionKey}
             />
-
-            <div className="max-w-md space-y-5">
-              <p className="ob-serif text-2xl leading-snug font-bold md:text-3xl">
-                Refrigerantes artesanais de frutas fora de contexto, feitos em
-                pequenos lotes com{" "}
-                <span className="italic text-[var(--ob-cobalt)]">
-                  gás alto e zero xarope industrial.
-                </span>
-              </p>
-
-              <div className="flex flex-wrap justify-center gap-3">
-                <a
-                  href="#sabores"
-                  className="ob-stamp-btn ob-pixel rounded-full bg-[var(--ob-cobalt)] px-6 py-3.5 text-xs font-bold text-[var(--ob-paper)] uppercase"
-                >
-                  PROVOCAR OS SABORES ↓
-                </a>
-                <a
-                  href="#caixa"
-                  className="ob-stamp-btn ob-pixel rounded-full bg-[var(--ob-mustard)] px-5 py-3.5 text-xs font-bold text-[var(--ob-ink)] uppercase"
-                >
-                  MONTAR CAIXA
-                </a>
-              </div>
-            </div>
           </div>
-        </section>
+        </div>
 
-        {/* ====================================================================
-            SECTION 02 — STOP-MOTION FLAVOR MIXER (Signature Interaction)
-           ==================================================================== */}
-        <section
-          id="sabores"
-          className="border-b border-dashed border-[var(--ob-ink)]/20 px-4 py-12 md:pl-14 md:pr-8 md:py-16"
-        >
-          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <h2 className="ob-pixel text-3xl leading-none font-bold uppercase md:text-5xl">
-                MIXADOR DE SABORES
-              </h2>
-              <p className="ob-serif mt-2 text-2xl font-bold italic">
-                Troque o sabor para virar a página do caderno de receitas.
-              </p>
-            </div>
-
-            {/* 3 Organic Soft Flavor Tabs */}
-            <div className="flex flex-wrap gap-2">
-              {FLAVORS.map((f) => {
-                const active = f.id === activeFlavorId;
-                return (
-                  <button
-                    key={f.id}
-                    type="button"
-                    onClick={() => {
-                      setActiveFlavorId(f.id);
-                      triggerBuddy(f.mascotQuip);
-                    }}
-                    className={`ob-stamp-btn ob-pixel cursor-pointer rounded-full border border-[var(--ob-ink)]/15 px-4 py-2.5 text-[10px] font-bold uppercase md:text-xs ${
-                      active
-                        ? "bg-[var(--ob-ink)] text-[var(--ob-mustard)]"
-                        : "bg-[var(--ob-paper)] text-[var(--ob-ink)]"
-                    }`}
-                  >
-                    {f.code} {f.name}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          <div
-            key={activeFlavor.id}
-            className="ob-flipbook ob-craft-card grid grid-cols-1 gap-8 rounded-[32px] border border-[var(--ob-ink)]/12 bg-[var(--ob-paper)] p-5 md:p-8 lg:grid-cols-12"
-          >
-            {/* Vintage 35mm Product Photo */}
-            <div className="relative lg:col-span-5">
-              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[24px]">
-                <img
-                  src={activeFlavor.image}
-                  alt={activeFlavor.name}
-                  className="h-full w-full object-cover"
-                />
+        {/* Interactive 3-Polaroid Picnic Spread (Click any Polaroid to lift & read!) */}
+        <div className="relative z-20 mt-12 grid grid-cols-1 gap-8 md:grid-cols-3 md:items-start">
+          {POLAROIDS.map((p) => {
+            const active = p.id === selectedId;
+            return (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => selectPolaroid(p)}
+                className={`ob-craft-card group relative cursor-pointer rounded-[28px] border bg-[var(--ob-paper)] p-3.5 text-left transition-transform duration-200 ${
+                  active
+                    ? "z-20 -translate-y-3 scale-[1.03] rotate-0 border-[var(--ob-ink)]/25"
+                    : `${p.tilt} border-[var(--ob-ink)]/10 opacity-92 hover:-translate-y-1 hover:rotate-0 hover:opacity-100`
+                }`}
+              >
+                {/* Masking Tape */}
                 <span
-                  className="ob-pixel ob-craft-card absolute top-3 left-3 rounded-full px-3 py-1 text-[10px] font-bold uppercase"
-                  style={{
-                    backgroundColor: activeFlavor.accentBg,
-                    color: activeFlavor.accentFg,
-                  }}
-                >
-                  № {activeFlavor.code} · 350ML
-                </span>
-              </div>
+                  aria-hidden="true"
+                  className="ob-tape pointer-events-none absolute -top-2.5 left-1/2 h-5 w-20 -translate-x-1/2 -rotate-2"
+                />
 
-              <div className="ob-wobble-a pointer-events-none absolute -bottom-4 -left-4 z-20">
-                <DieCutStar color="#1E4FD6" size={50} />
-              </div>
-            </div>
+                <div className="aspect-[3/4] w-full overflow-hidden rounded-[20px]">
+                  <img
+                    src={p.image}
+                    alt={p.name}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
 
-            {/* Botanical Recipe Ledger */}
-            <div className="flex flex-col justify-between gap-6 lg:col-span-7">
-              <div>
-                <h3 className="ob-pixel text-3xl leading-tight font-bold uppercase md:text-5xl">
-                  {activeFlavor.name}
-                </h3>
-                <p className="ob-serif mt-2 text-2xl leading-snug font-bold italic md:text-3xl">
-                  {activeFlavor.tagline}
+                <div className="mt-3.5 flex items-baseline justify-between gap-2 px-1">
+                  <span className="ob-pixel text-base font-bold uppercase md:text-lg">
+                    {p.name}
+                  </span>
+                  <span
+                    className="ob-pixel rounded-full px-2.5 py-0.5 text-[9px] font-bold uppercase"
+                    style={{ backgroundColor: p.accent, color: p.accentText }}
+                  >
+                    {p.vibe}
+                  </span>
+                </div>
+                <p className="ob-serif mt-1 px-1 text-lg font-bold italic opacity-80">
+                  {p.short}
                 </p>
+              </button>
+            );
+          })}
+        </div>
 
-                <dl className="ob-mono mt-6 divide-y divide-dashed divide-[var(--ob-ink)]/25 border-y border-dashed border-[var(--ob-ink)]/25 text-xs md:text-sm">
-                  <div className="flex flex-col justify-between gap-1 py-3 sm:flex-row">
-                    <dt className="font-bold uppercase">NOTAS DE PROVA</dt>
-                    <dd className="sm:text-right">{activeFlavor.notes}</dd>
-                  </div>
-                  <div className="flex flex-col justify-between gap-1 py-3 sm:flex-row">
-                    <dt className="font-bold uppercase">INGREDIENTES</dt>
-                    <dd className="max-w-md sm:text-right">
-                      {activeFlavor.ingredients}
-                    </dd>
-                  </div>
-                  <div className="flex justify-between gap-4 py-3">
-                    <dt className="font-bold uppercase">BORBULHAS</dt>
-                    <dd className="font-bold">{activeFlavor.fizz}</dd>
-                  </div>
-                  <div className="flex justify-between gap-4 py-3">
-                    <dt className="font-bold uppercase">TOQUE AZEDINHO</dt>
-                    <dd className="font-bold">{activeFlavor.acidity}</dd>
-                  </div>
-                  <div className="flex items-baseline justify-between gap-4 py-3">
-                    <dt className="font-bold uppercase">CADA GARRAFA</dt>
-                    <dd className="ob-pixel text-xl font-bold text-[var(--ob-berry)]">
-                      R$ {activeFlavor.price},00
-                    </dd>
-                  </div>
-                </dl>
-              </div>
+        {/* Active Polaroid Handwritten Tasting Note + Sticker Stamping Tray */}
+        <div
+          key={selected.id}
+          className="ob-flipbook ob-craft-card relative z-20 mx-auto mt-10 flex max-w-4xl flex-col items-center justify-between gap-6 rounded-[28px] border border-[var(--ob-ink)]/12 bg-[var(--ob-paper)] px-6 py-6 md:flex-row md:px-8"
+        >
+          <div className="max-w-lg text-center md:text-left">
+            <span
+              className="ob-pixel inline-block rounded-full px-3 py-1 text-[10px] font-bold uppercase"
+              style={{
+                backgroundColor: selected.accent,
+                color: selected.accentText,
+              }}
+            >
+              NO COPO AGORA · {selected.name}
+            </span>
+            <p className="ob-serif mt-2.5 text-xl leading-relaxed font-bold italic md:text-2xl">
+              “{selected.story}”
+            </p>
+          </div>
 
-              <div className="flex flex-wrap items-center gap-3">
+          {/* Interactive Die-Cut Sticker Tray */}
+          <div className="flex flex-col items-center gap-2">
+            <div className="flex items-center gap-2">
+              <span className="ob-pixel text-[9px] font-bold uppercase opacity-70">
+                COLAR ADESIVO NA MESA
+              </span>
+              {stickers.length > INITIAL_STICKERS.length && (
                 <button
                   type="button"
-                  onClick={addActiveToBox}
-                  className="ob-stamp-btn ob-pixel cursor-pointer rounded-full bg-[var(--ob-berry)] px-6 py-3.5 text-xs font-bold text-[var(--ob-paper)] uppercase"
+                  onClick={() => setStickers(INITIAL_STICKERS)}
+                  className="ob-pixel cursor-pointer rounded-full bg-[var(--ob-paper-2)] px-2 py-0.5 text-[8px] font-bold text-[var(--ob-berry)] uppercase hover:bg-[var(--ob-berry)] hover:text-[var(--ob-paper)]"
                 >
-                  + COLOCAR NA CAIXA ({boxCounts[activeFlavor.id]} NO PACK)
+                  LIMPAR
                 </button>
-                <a
-                  href="#caixa"
-                  className="ob-pixel rounded-full border border-[var(--ob-ink)]/25 px-5 py-3.5 text-xs font-bold uppercase hover:bg-[var(--ob-mustard)]"
-                >
-                  IR PARA CAIXA →
-                </a>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ====================================================================
-            SECTION 03 — PICNIC MANIFESTO (Wide 35mm Photo + Soft Craft Truths)
-           ==================================================================== */}
-        <section
-          id="receita"
-          className="border-b border-dashed border-[var(--ob-ink)]/20 px-4 py-12 md:pl-14 md:pr-8 md:py-16"
-        >
-          <div className="ob-craft-card relative overflow-hidden rounded-[32px]">
-            <div className="aspect-[16/9] w-full md:aspect-[21/9]">
-              <img
-                src="/assets/oddberry/editorial-picnic.jpg"
-                alt="Mesa de piquenique excêntrica ao sol com jarras cerâmicas e garrafas OddBerry"
-                className="h-full w-full object-cover"
-              />
-            </div>
-            <div className="bg-[var(--ob-cobalt)] px-6 py-4 text-[var(--ob-paper)] md:flex md:items-center md:justify-between">
-              <p className="ob-pixel text-sm font-bold uppercase md:text-lg">
-                FEITO EM COZINHA BOTÂNICA · NUNCA EM FÁBRICA CINZA
-              </p>
-              <span className="ob-serif text-xl font-bold italic">
-                sol da tarde · fruta de verdade · zero pressa
-              </span>
-            </div>
-          </div>
-
-          <div className="ob-craft-card mt-8 divide-y divide-dashed divide-[var(--ob-ink)]/20 rounded-[28px] border border-[var(--ob-ink)]/12 bg-[var(--ob-paper)] px-2">
-            {CRAFT_TRUTHS.map((item) => (
-              <div
-                key={item.num}
-                className="grid grid-cols-1 gap-3 px-4 py-6 md:grid-cols-[90px_1fr_1.1fr] md:items-baseline md:px-6"
-              >
-                <span className="ob-pixel text-2xl font-bold text-[var(--ob-berry)]">
-                  #{item.num}
-                </span>
-                <h3 className="ob-serif text-2xl leading-tight font-bold italic md:text-3xl">
-                  {item.title}
-                </h3>
-                <p className="ob-mono text-xs leading-relaxed md:text-sm">
-                  {item.text}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* ====================================================================
-            SECTION 04 — 6-PACK CRAFT BOX BUILDER & POSTAL STAMP RESERVATION
-           ==================================================================== */}
-        <section
-          id="caixa"
-          className="px-4 py-12 md:pl-14 md:pr-8 md:py-16"
-        >
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-            {/* Left Pack Builder */}
-            <div className="ob-craft-card rounded-[32px] border border-[var(--ob-ink)]/12 bg-[var(--ob-paper)] p-5 md:p-8 lg:col-span-7">
-              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-dashed border-[var(--ob-ink)]/25 pb-4">
-                <h2 className="ob-pixel text-2xl font-bold uppercase md:text-4xl">
-                  MONTE SUA CAIXA (6)
-                </h2>
-                <span className="ob-pixel text-lg font-bold text-[var(--ob-cobalt)]">
-                  R$ {totalPrice},00
-                </span>
-              </div>
-
-              {/* 6 Physical Rounded Crate Slots */}
-              <div className="mt-5 grid grid-cols-3 gap-2.5 sm:grid-cols-6">
-                {Array.from({ length: 6 }).map((_, idx) => {
-                  const slot = crateSlots[idx];
-                  return (
-                    <div
-                      key={idx}
-                      className="flex h-20 flex-col items-center justify-center rounded-2xl border border-[var(--ob-ink)]/15 p-1 text-center"
-                      style={{
-                        backgroundColor: slot
-                          ? slot.accentBg
-                          : "var(--ob-paper-2)",
-                        color: slot ? slot.accentFg : "var(--ob-ink)",
-                      }}
-                    >
-                      <span className="ob-pixel text-[9px] font-bold uppercase">
-                        {slot ? slot.name.split(" ")[0] : "VAZIO"}
-                      </span>
-                      <span className="ob-mono text-[10px] font-bold">
-                        {slot ? "350ML" : `0${idx + 1}`}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* Per-flavor Circular Stepper Controls */}
-              <div className="mt-6 divide-y divide-dashed divide-[var(--ob-ink)]/20 border-y border-dashed border-[var(--ob-ink)]/20">
-                {FLAVORS.map((f) => (
-                  <div
-                    key={f.id}
-                    className="flex items-center justify-between gap-4 py-3.5"
-                  >
-                    <div>
-                      <span className="ob-pixel block text-xs font-bold uppercase">
-                        {f.name}
-                      </span>
-                      <span className="ob-mono text-xs">R$ {f.price},00</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => adjustFlavor(f.id, -1)}
-                        aria-label={`Remover 1 ${f.name}`}
-                        className="ob-pixel h-9 w-9 cursor-pointer rounded-full border border-[var(--ob-ink)]/20 bg-[var(--ob-paper-2)] text-sm font-bold hover:bg-[var(--ob-mustard)]"
-                      >
-                        -
-                      </button>
-                      <span className="ob-pixel w-6 text-center text-sm font-bold tabular-nums">
-                        {boxCounts[f.id]}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => adjustFlavor(f.id, 1)}
-                        aria-label={`Adicionar 1 ${f.name}`}
-                        className="ob-pixel h-9 w-9 cursor-pointer rounded-full bg-[var(--ob-mustard)] text-sm font-bold hover:bg-[var(--ob-berry)] hover:text-[var(--ob-paper)]"
-                      >
-                        +
-                      </button>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Right Postal Stamp Checkout Card */}
-            <div className="ob-craft-card flex flex-col justify-between rounded-[32px] bg-[var(--ob-mustard)] p-6 md:p-8 lg:col-span-5">
-              <div>
-                <h3 className="ob-serif text-3xl leading-tight font-bold italic md:text-4xl">
-                  Envio gelado direto do lote da semana.
-                </h3>
-                <p className="ob-mono mt-3 text-xs leading-relaxed font-bold md:text-sm">
-                  Caixa atual: {boxCounts.morango} Morango Disco,{" "}
-                  {boxCounts.yuzu} Yuzu Picante e {boxCounts.cereja} Cereja
-                  Elétrica ({totalBottles}/6 garrafas).
-                </p>
-              </div>
-
-              {postalCode ? (
-                <div className="mt-6 rounded-[22px] bg-[var(--ob-paper)] p-5">
-                  <span className="ob-pixel block text-[10px] font-bold text-[var(--ob-cobalt)] uppercase">
-                    SELO POSTAL RESERVADO
-                  </span>
-                  <p className="ob-pixel mt-1 text-2xl font-bold">
-                    #{postalCode}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => setPostalCode(null)}
-                    className="ob-pixel mt-4 cursor-pointer rounded-full border border-[var(--ob-ink)]/20 px-4 py-2 text-[10px] font-bold uppercase hover:bg-[var(--ob-mustard)]"
-                  >
-                    MONTAR OUTRA CAIXA
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleOrderSubmit} className="mt-6 space-y-3">
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="SEU@EMAIL.COM"
-                    aria-label="Seu e-mail para reservar a caixa OddBerry"
-                    className="ob-mono w-full rounded-full border border-[var(--ob-ink)]/20 bg-[var(--ob-paper)] px-5 py-3.5 text-xs font-bold uppercase"
-                  />
-                  <button
-                    type="submit"
-                    className="ob-stamp-btn ob-pixel w-full cursor-pointer rounded-full bg-[var(--ob-ink)] py-4 text-xs font-bold text-[var(--ob-mustard)] uppercase hover:bg-[var(--ob-berry)] hover:text-[var(--ob-paper)]"
-                  >
-                    CARIMBAR PEDIDO (R$ {totalPrice},00) →
-                  </button>
-                </form>
               )}
             </div>
+            <div className="flex items-center gap-2">
+              {(["star", "cherry", "sun", "heart"] as StickerKind[]).map((k) => (
+                <button
+                  key={k}
+                  type="button"
+                  onClick={() => stampSticker(k)}
+                  aria-label={`Colar adesivo ${k}`}
+                  className="ob-stamp-btn flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-[var(--ob-paper-2)] p-1.5"
+                >
+                  <StickerSvg kind={k} size={28} />
+                </button>
+              ))}
+            </div>
           </div>
-
-          <footer className="ob-mono mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-dashed border-[var(--ob-ink)]/20 pt-5 text-xs font-bold uppercase">
-            <span>ODDBERRY · BEBIDAS BOTÂNICAS ESTRANHAMENTE BOAS</span>
-            <span>MORANGO DISCO · YUZU PICANTE · CEREJA ELÉTRICA</span>
-          </footer>
-        </section>
-      </main>
-
-      {/* Floating Companion Mascot — stays with the user across the whole journey */}
-      {showFloatingBuddy && !buddyDismissed && (
-        <div className="fixed right-4 bottom-4 z-50 md:right-6 md:bottom-6">
-          <OddBerryMascot
-            compact
-            flavorReaction={buddyLine}
-            reactionKey={reactionKey}
-            onDismiss={() => setBuddyDismissed(true)}
-          />
         </div>
-      )}
+      </section>
+
+      {/* ====================================================================
+          ACT II — FLIPPABLE VINTAGE PICNIC POSTCARD (Zero feature-list rows!)
+         ==================================================================== */}
+      <section className="mx-auto max-w-[1140px] px-4 py-10 md:pl-14 md:pr-8">
+        <div className="ob-craft-card overflow-hidden rounded-[34px] border border-[var(--ob-ink)]/12 bg-[var(--ob-paper)] p-3 md:p-4">
+          {!postcardFlipped ? (
+            <div className="relative overflow-hidden rounded-[26px]">
+              <div className="aspect-[16/9] w-full">
+                <img
+                  src="/assets/oddberry/editorial-picnic.jpg"
+                  alt="Mesa de piquenique ao sol com frutas frescas e garrafas OddBerry"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-4 bg-[var(--ob-cobalt)] px-6 py-4 text-[var(--ob-paper)]">
+                <p className="ob-serif text-xl font-bold italic md:text-2xl">
+                  Feito em cozinha botânica com fruta torta de pomar — nunca em
+                  fábrica cinza.
+                </p>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPostcardFlipped(true);
+                    setBuddyLine("OLHA O VERSO DO CARTÃO-POSTAL!");
+                    setReactionKey((k) => k + 1);
+                  }}
+                  className="ob-stamp-btn ob-pixel cursor-pointer rounded-full bg-[var(--ob-mustard)] px-5 py-2.5 text-[10px] font-bold text-[var(--ob-ink)] uppercase"
+                >
+                  VIRAR CARTÃO-POSTAL ↻
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="ob-flipbook grid min-h-[380px] grid-cols-1 gap-8 rounded-[26px] bg-[var(--ob-paper-2)] p-6 md:grid-cols-12 md:p-10">
+              <div className="flex flex-col justify-between gap-5 md:col-span-7 md:border-r md:border-dashed md:border-[var(--ob-ink)]/25 md:pr-8">
+                <div>
+                  <span className="ob-pixel text-xs font-bold text-[var(--ob-berry)] uppercase">
+                    QUERIDO BEBEDOR DE COISAS BOAS,
+                  </span>
+                  <p className="ob-serif mt-4 text-2xl leading-relaxed font-bold italic md:text-3xl">
+                    A gente começou a OddBerry porque toda geladeira de mercado
+                    parecia igual: corante neon, açúcar demais e zero graça.
+                    Aqui entra fruta torta de pequeno produtor, chá de verdade e
+                    bolha que estala até o último gole.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setPostcardFlipped(false)}
+                  className="ob-stamp-btn ob-pixel w-fit cursor-pointer rounded-full bg-[var(--ob-cobalt)] px-5 py-2.5 text-[10px] font-bold text-[var(--ob-paper)] uppercase"
+                >
+                  ← VER A FOTO DA FRENTE
+                </button>
+              </div>
+
+              <div className="flex flex-col justify-between gap-6 md:col-span-5">
+                <div className="ml-auto flex h-24 w-20 flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[var(--ob-berry)] bg-[var(--ob-paper)] text-center">
+                  <StickerSvg kind="cherry" size={38} />
+                  <span className="ob-pixel text-[8px] font-bold text-[var(--ob-berry)]">
+                    CORREIO
+                  </span>
+                </div>
+
+                <div className="ob-mono space-y-2 border-t border-dashed border-[var(--ob-ink)]/25 pt-4 text-xs font-bold">
+                  <p>ONDE ENCONTRAR A GENTE:</p>
+                  <p className="text-[var(--ob-cobalt)]">
+                    FEIRAS DE DOMINGO · MERCEARIAS DE BAIRRO
+                  </p>
+                  <p>GARRAFA DE VIDRO RETORNÁVEL · 350ML</p>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* ====================================================================
+          ACT III — WARM WHIMSICAL COLOPHON (Zero fake email form / ticket!)
+         ==================================================================== */}
+      <footer className="mx-auto mt-8 max-w-[1140px] px-4 text-center md:pl-14 md:pr-8">
+        <p className="ob-serif text-2xl font-bold italic text-[var(--ob-ink)] md:text-3xl">
+          Gelado, esquisito e feito pra dividir na sombra.
+        </p>
+        <p className="ob-pixel mt-3 text-xs font-bold tracking-wider text-[var(--ob-berry)] uppercase">
+          @ODDBERRY.SODA · MORANGO DISCO · YUZU PICANTE · CEREJA ELÉTRICA
+        </p>
+      </footer>
     </div>
   );
 }
