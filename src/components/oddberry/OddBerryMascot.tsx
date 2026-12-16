@@ -114,15 +114,15 @@ export default function OddBerryMascot({
         </div>
       </div>
 
-      {/* Free-Floating Die-Cut Disco-Strawberry Cowboy Mascot (zero square box!) */}
+      {/* Free-Floating Die-Cut Disco-Strawberry Cowboy Mascot (zero square corners) */}
       <button
         ref={containerRef}
         type="button"
         onClick={handlePoke}
         aria-label="Cutucar o mascote OddBerry"
-        className={`ob-wobble-a ob-sticker group relative cursor-pointer transition-transform active:scale-95 ${
+        className={`ob-wobble-a ob-sticker group relative cursor-pointer overflow-hidden rounded-full transition-transform active:scale-95 ${
           compact
-            ? "h-24 w-24 rounded-full bg-[var(--ob-paper)]/90 p-1.5 md:h-28 md:w-28"
+            ? "h-24 w-24 bg-[var(--ob-paper)]/95 p-1 shadow-[0_12px_28px_-8px_rgba(92,54,34,0.28)] md:h-28 md:w-28"
             : "h-48 w-48 md:h-56 md:w-56"
         }`}
       >
@@ -130,6 +130,12 @@ export default function OddBerryMascot({
           src="/assets/oddberry/mascot-berry.jpg"
           alt="Mascote morango disco com chapéu de caubói amarelo"
           className="h-full w-full object-contain mix-blend-multiply"
+          style={{
+            WebkitMaskImage:
+              "radial-gradient(circle at 50% 50%, #000 48%, transparent 70%)",
+            maskImage:
+              "radial-gradient(circle at 50% 50%, #000 48%, transparent 70%)",
+          }}
         />
 
         {/* Physical Googly Eyes SVG Overlay */}
