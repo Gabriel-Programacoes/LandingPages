@@ -1841,6 +1841,21 @@ export function getLocalizedProfile(locale: Locale): ProfileData {
   return LOCALIZED_PROFILES[locale] ?? LOCALIZED_PROFILES.en;
 }
 
+const CURATED_PROJECT_ORDER = [
+  "/PrismCrush",
+  "/AvantGarde",
+  "/Valmont",
+  "/LexDossier",
+  "/SpectralCore",
+  "/CinematicInkConcrete",
+  "/DraftedObsidian",
+  "/SculptedSilence",
+] as const;
+
 export function getLocalizedProjects(locale: Locale): ProjectData[] {
-  return LOCALIZED_PROJECTS[locale] ?? LOCALIZED_PROJECTS.en;
+  const list = LOCALIZED_PROJECTS[locale] ?? LOCALIZED_PROJECTS.en;
+  const bySlug = new Map(list.map((project) => [project.slug, project]));
+  return CURATED_PROJECT_ORDER.map((slug) => bySlug.get(slug)).filter(
+    (project): project is ProjectData => Boolean(project)
+  );
 }

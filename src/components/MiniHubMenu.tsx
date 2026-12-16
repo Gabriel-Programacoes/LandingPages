@@ -8,17 +8,14 @@ import LanguageSelector from "@/components/hub/LanguageSelector";
 
 const LINKS = [
   { href: "/", label: "Hub" },
-  { href: "/LexDossier", label: "LexDossier" },
+  { href: "/PrismCrush", label: "PrismCrush" },
+  { href: "/AvantGarde", label: "Avant-Garde" },
   { href: "/Valmont", label: "Valmont Barber" },
-  { href: "/Nexa", label: "Nexa" },
-  { href: "/Densify", label: "Densify" },
-  { href: "/LegisFlow", label: "LegisFlow" },
+  { href: "/LexDossier", label: "LexDossier" },
+  { href: "/SpectralCore", label: "Spectral Core" },
   { href: "/CinematicInkConcrete", label: "Cinematic Ink" },
   { href: "/DraftedObsidian", label: "Drafted Obsidian" },
   { href: "/SculptedSilence", label: "Sculpted Silence" },
-  { href: "/SpectralCore", label: "Spectral Core" },
-  { href: "/AvantGarde", label: "Avant-Garde" },
-  { href: "/PrismCrush", label: "PrismCrush" },
 ];
 
 export default function MiniHubMenu({ className }: { className?: string }) {
@@ -68,7 +65,7 @@ export default function MiniHubMenu({ className }: { className?: string }) {
         <div className="p-3">
           <div className="mb-2 flex items-center justify-between border-b border-white/[0.08] pb-2">
             <span className="pl-1.5 text-[9px] font-semibold uppercase tracking-[0.2em] text-[oklch(72%_0.01_260)]">
-              HUB // 11
+              HUB // 08
             </span>
             <button
               type="button"
