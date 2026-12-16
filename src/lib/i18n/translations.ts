@@ -978,6 +978,43 @@ export const LOCALIZED_PROJECTS: Record<Locale, ProjectData[]> = {
       },
       complexity: { ui: 5, motion: 5, threeD: 2, backend: 0 },
     },
+    {
+      slug: "/OddBerry",
+      category: "Whimsical / Craft Beverage",
+      name: "OddBerry",
+      description:
+        "Indie botanical craft sodas with pixel-over-35mm vintage collage, stop-motion 6fps stickers, interactive googly-eyed mascot, flavor mixer, and 6-pack box builder.",
+      accent: "#d12040",
+      accentDim: "rgba(209,32,64,0.10)",
+      accentBorder: "rgba(209,32,64,0.34)",
+      accentGlow: "rgba(242,183,5,0.28)",
+      tag: "WHIMSICAL",
+      dot: "#d12040",
+      extras: [],
+      technologies: ["Next.js", "Tailwind CSS", "Stop-Motion CSS", "SVG Physics", "Nano Banana Assets"],
+      capabilities: ["Editorial", "Motion", "Product UI", "Forms"],
+      preview: "atelier",
+      objective:
+        "Bring tactile handmade weird-good charm to an indie craft beverage storefront with zero generic sans-serif templates.",
+      interaction:
+        "Cursor-tracking googly-eyed strawberry mascot, flipbook stop-motion 3-flavor mixer, and interactive 6-bottle crate builder.",
+      role: "Art direction, bespoke 35mm visual generation, stop-motion frontend engineering",
+      proof: "Complete whimsical brand storefront pairing Silkscreen pixel type with Cormorant Garamond serif and zero sans-serif.",
+      strength: "Handmade whimsical art direction & stop-motion interaction",
+      outcome:
+        "Demonstrates playful editorial range far beyond corporate dark mode, combining nostalgic 35mm photography with tactile UI.",
+      caseStudy: {
+        challenge:
+          "Capture artisanal weird-good whimsy without sacrificing clarity, conversion flow, or mobile polish.",
+        design:
+          "Paired warm cream craft paper with raspberry crimson, gouache cobalt, mustard tape, Silkscreen pixel headlines, and Cormorant Garamond serif.",
+        technical:
+          "Engineered with Next.js, quantized pointer-tracking googly eyes, CSS steps() stop-motion animations, and live 6-pack box state.",
+        proves:
+          "Ability to craft memorable, personality-rich consumer brand experiences from scratch.",
+      },
+      complexity: { ui: 5, motion: 5, threeD: 0, backend: 0 },
+    },
   ],
   "pt-BR": [
     {
@@ -1399,6 +1436,43 @@ export const LOCALIZED_PROJECTS: Record<Locale, ProjectData[]> = {
           "Versatilidade extrema em direção de arte e engenharia de interfaces de alto impacto visual.",
       },
       complexity: { ui: 5, motion: 5, threeD: 2, backend: 0 },
+    },
+    {
+      slug: "/OddBerry",
+      category: "Whimsical / Bebidas Artesanais",
+      name: "OddBerry",
+      description:
+        "Refrigerantes botânicos artesanais com tipografia pixel sobre fotos 35mm vintage, adesivos em stop-motion, mascote morango-olhudo seguindo o cursor e montador de caixa.",
+      accent: "#d12040",
+      accentDim: "rgba(209,32,64,0.10)",
+      accentBorder: "rgba(209,32,64,0.34)",
+      accentGlow: "rgba(242,183,5,0.28)",
+      tag: "WHIMSICAL",
+      dot: "#d12040",
+      extras: [],
+      technologies: ["Next.js", "Tailwind CSS", "Stop-Motion CSS", "SVG Interativo", "Nano Banana Assets"],
+      capabilities: ["Editorial", "Motion", "Product UI", "Forms"],
+      preview: "atelier",
+      objective:
+        "Entregar uma marca indie com estranheza boa, acabamento artesanal e zero clichê de template corporativo.",
+      interaction:
+        "Mascote morango com olhos esbugalhados seguindo o mouse em passos secos, mixador de 3 sabores em flipbook e montador de caixa de 6 garrafas.",
+      role: "Direção de arte, direção visual 35mm e engenharia frontend stop-motion",
+      proof: "Landing completa misturando fonte pixel Silkscreen com serifa Cormorant Garamond e zero sans-serif.",
+      strength: "Direção de arte artesanal Whimsical e animação stop-motion",
+      outcome:
+        "Mostra domínio criativo de marcas de consumo com personalidade forte, humor tátil e fluxo comercial real.",
+      caseStudy: {
+        challenge:
+          "Traduzir o universo artesanal Whimsical com colagens e mascote em uma loja clara, rápida e memorável.",
+        design:
+          "Papel creme vintage combinado com vermelho framboesa, azul cobalto guache, fita mostarda e fotografias autorais em 35mm.",
+        technical:
+          "Construído em Next.js com rastreamento quantizado de olhos em SVG, animações CSS steps() e montador de caixa ao vivo.",
+        proves:
+          "Capacidade de criar experiências de marca autorais com altíssimo carisma visual em desktop e mobile.",
+      },
+      complexity: { ui: 5, motion: 5, threeD: 0, backend: 0 },
     },
   ],
   es: [
@@ -1830,6 +1904,43 @@ export const LOCALIZED_PROJECTS: Record<Locale, ProjectData[]> = {
       },
       complexity: { ui: 5, motion: 5, threeD: 2, backend: 0 },
     },
+    {
+      slug: "/OddBerry",
+      category: "Whimsical / Bebidas Artesanales",
+      name: "OddBerry",
+      description:
+        "Refrescos botánicos artesanales con tipografía pixel sobre fotografía 35mm vintage, pegatinas en stop-motion, mascota con ojos saltones siguiendo el cursor y caja de 6.",
+      accent: "#d12040",
+      accentDim: "rgba(209,32,64,0.10)",
+      accentBorder: "rgba(209,32,64,0.34)",
+      accentGlow: "rgba(242,183,5,0.28)",
+      tag: "WHIMSICAL",
+      dot: "#d12040",
+      extras: [],
+      technologies: ["Next.js", "Tailwind CSS", "Stop-Motion CSS", "SVG Interactivo", "Nano Banana Assets"],
+      capabilities: ["Editorial", "Motion", "Product UI", "Forms"],
+      preview: "atelier",
+      objective:
+        "Crear una tienda indie artesanal con personalidad excéntrica, humor táctil y cero plantillas genéricas.",
+      interaction:
+        "Mascota fresa con ojos móviles siguiendo el cursor en pasos secos, mezclador de 3 sabores y constructor de caja de 6 botellas.",
+      role: "Dirección de arte, fotografía 35mm autoral e ingeniería frontend stop-motion",
+      proof: "Experiencia completa mezclando tipografía pixel Silkscreen con serifa Cormorant Garamond sin sans-serif.",
+      strength: "Dirección de arte Whimsical y movimiento stop-motion",
+      outcome:
+        "Demuestra amplitud creativa para marcas de consumo con gran carisma visual y conversión real.",
+      caseStudy: {
+        challenge:
+          "Llevar el estilo artesanal Whimsical a una landing comercial clara, rápida y memorable.",
+        design:
+          "Papel crema vintage con rojo frambuesa, azul cobalto gouache, cinta mostaza y fotografía 35mm.",
+        technical:
+          "Desarrollado en Next.js con ojos SVG reactivos, animaciones CSS steps() y estado en vivo de caja de 6 unidades.",
+        proves:
+          "Versatilidad creativa y ejecución técnica sobresaliente en escritorio y móvil.",
+      },
+      complexity: { ui: 5, motion: 5, threeD: 0, backend: 0 },
+    },
   ],
 };
 
@@ -1843,6 +1954,7 @@ export function getLocalizedProfile(locale: Locale): ProfileData {
 
 const CURATED_PROJECT_ORDER = [
   "/PrismCrush",
+  "/OddBerry",
   "/Densify",
   "/Nexa",
   "/AvantGarde",
