@@ -90,13 +90,13 @@ export default function OddBerryMascot({
         compact ? "items-end" : "items-center"
       }`}
     >
-      {/* Playful Speech Bubble */}
+      {/* Playful Rounded Comic Speech Cloud */}
       <div
         key={`${activeText}-${pokeSeq}-${reactionKey}`}
-        className={`ob-flipbook ob-pixel mb-2.5 border-2 border-[var(--ob-ink)] bg-[var(--ob-mustard)] text-[var(--ob-ink)] uppercase shadow-[4px_4px_0_#1A1412] ${
+        className={`ob-flipbook ob-pixel ob-craft-card mb-2 rounded-[20px] border border-[var(--ob-ink)]/15 bg-[var(--ob-mustard)] text-[var(--ob-ink)] uppercase ${
           compact
-            ? "max-w-[215px] px-2.5 py-1.5 text-right text-[9px] leading-snug font-bold"
-            : "max-w-[270px] px-3 py-2 text-center text-[10px] leading-snug font-bold"
+            ? "max-w-[215px] px-3 py-2 text-right text-[9px] leading-snug font-bold"
+            : "max-w-[280px] px-4 py-2.5 text-center text-[10px] leading-snug font-bold"
         }`}
       >
         <div className="flex items-start justify-between gap-2">
@@ -106,7 +106,7 @@ export default function OddBerryMascot({
               type="button"
               onClick={onDismiss}
               aria-label="Esconder mascote flutuante"
-              className="shrink-0 cursor-pointer border border-[var(--ob-ink)] bg-[var(--ob-paper)] px-1 text-[9px] leading-none hover:bg-[var(--ob-berry)] hover:text-[var(--ob-paper)]"
+              className="shrink-0 cursor-pointer rounded-full bg-[var(--ob-paper)] px-1.5 py-0.5 text-[9px] leading-none hover:bg-[var(--ob-berry)] hover:text-[var(--ob-paper)]"
             >
               ×
             </button>
@@ -114,20 +114,22 @@ export default function OddBerryMascot({
         </div>
       </div>
 
-      {/* Interactive Disco-Strawberry Cowboy Mascot + Physical Googly Eyes */}
+      {/* Free-Floating Die-Cut Disco-Strawberry Cowboy Mascot (zero square box!) */}
       <button
         ref={containerRef}
         type="button"
         onClick={handlePoke}
         aria-label="Cutucar o mascote OddBerry"
-        className={`ob-wobble-a group relative cursor-pointer border-2 border-[var(--ob-ink)] bg-[var(--ob-paper)] p-1 shadow-[6px_6px_0_#1A1412] transition-transform active:scale-95 ${
-          compact ? "h-24 w-24 md:h-28 md:w-28" : "h-44 w-44 md:h-52 md:w-52"
+        className={`ob-wobble-a ob-sticker group relative cursor-pointer transition-transform active:scale-95 ${
+          compact
+            ? "h-24 w-24 rounded-full bg-[var(--ob-paper)]/90 p-1.5 md:h-28 md:w-28"
+            : "h-48 w-48 md:h-56 md:w-56"
         }`}
       >
         <img
           src="/assets/oddberry/mascot-berry.jpg"
           alt="Mascote morango disco com chapéu de caubói amarelo"
-          className="h-full w-full object-contain"
+          className="h-full w-full object-contain mix-blend-multiply"
         />
 
         {/* Physical Googly Eyes SVG Overlay */}
@@ -186,7 +188,7 @@ export default function OddBerryMascot({
         </svg>
 
         {!compact && (
-          <span className="ob-pixel absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap border-2 border-[var(--ob-ink)] bg-[var(--ob-paper)] px-2 py-0.5 text-[9px] font-bold uppercase">
+          <span className="ob-pixel ob-craft-card absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[var(--ob-ink)]/15 bg-[var(--ob-paper)] px-3 py-1 text-[9px] font-bold uppercase">
             OI! ME CUTUCA
           </span>
         )}
