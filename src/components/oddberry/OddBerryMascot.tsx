@@ -192,13 +192,13 @@ export default function OddBerryMascot({
             </>
           )}
         </svg>
-
-        {!compact && (
-          <span className="ob-pixel ob-craft-card absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[var(--ob-ink)]/15 bg-[var(--ob-paper)] px-3 py-1 text-[9px] font-bold uppercase">
-            OI! ME CUTUCA
-          </span>
-        )}
       </button>
+
+      {!compact && (
+        <span className="ob-pixel ob-craft-card mt-2 whitespace-nowrap rounded-full border border-[var(--ob-ink)]/15 bg-[var(--ob-paper)] px-3 py-1 text-[9px] font-bold uppercase">
+          OI! ME CUTUCA
+        </span>
+      )}
     </div>
   );
 }
