@@ -1052,6 +1052,43 @@ export const LOCALIZED_PROJECTS: Record<Locale, ProjectData[]> = {
       },
       complexity: { ui: 5, motion: 5, threeD: 1, backend: 0 },
     },
+    {
+      slug: "/NoctisAtelier",
+      category: "Dark Gothic / Haute Parfumerie",
+      name: "NoctisAtelier",
+      description:
+        "Gothic haute-parfumerie house framed in pointed cathedral lancet arches, UnifrakturMaguntia blackletter, a cursor chiaroscuro lantern revealing hidden silver filigree, and clip-path-only olfactory rituals.",
+      accent: "#a30f24",
+      accentDim: "rgba(163,15,36,0.12)",
+      accentBorder: "rgba(230,226,232,0.28)",
+      accentGlow: "rgba(163,15,36,0.34)",
+      tag: "DARK GOTHIC",
+      dot: "#a30f24",
+      extras: [],
+      technologies: ["Next.js", "Tailwind CSS", "CSS Clip-Path Masks", "Chiaroscuro Lantern", "Nano Banana Assets"],
+      capabilities: ["Editorial", "Motion", "Product UI", "Forms"],
+      preview: "atelier",
+      objective:
+        "Deliver an atmospheric gothic luxury brand world built on cathedral silhouettes, chrome thorns, crimson velvet, and zero brutalist boxes.",
+      interaction:
+        "Real-time chiaroscuro cursor lantern illuminating hidden silver filigree, pointed-arch clip-path elixir transitions, interactive olfactory pyramid, and crimson wax seal.",
+      role: "Art direction, chiaroscuro visual generation, atmospheric frontend engineering",
+      proof: "Complete dark gothic perfumery grimoire with UnifrakturMaguntia blackletter, EB Garamond poetry, and clip-path-only aperture transitions.",
+      strength: "Atmospheric dark gothic luxury & mask-driven choreography",
+      outcome:
+        "Completes a radical 4-style portfolio spectrum proving total command over gothic typography, chiaroscuro lighting, and custom CSS mask transitions.",
+      caseStudy: {
+        challenge:
+          "Build a deeply dramatic dark gothic aesthetic that stays razor-legible (WCAG AAA) without falling into generic dark SaaS cliches.",
+        design:
+          "Paired obsidian velvet with antique silver parchment, blood crimson accents, pointed cathedral arches, and bespoke chiaroscuro photography.",
+        technical:
+          "Engineered with Next.js, zero-rerender rAF lantern CSS variables, clip-path-only arch/iris transitions, and responsive gothic typography.",
+        proves:
+          "High-craft luxury storytelling and complete visual range across radically different aesthetic worlds.",
+      },
+      complexity: { ui: 5, motion: 5, threeD: 0, backend: 0 },
+    },
   ],
   "pt-BR": [
     {
@@ -1547,6 +1584,43 @@ export const LOCALIZED_PROJECTS: Record<Locale, ProjectData[]> = {
           "Capacidade de inventar paradigmas próprios de interface na web com acabamento de produto.",
       },
       complexity: { ui: 5, motion: 5, threeD: 1, backend: 0 },
+    },
+    {
+      slug: "/NoctisAtelier",
+      category: "Dark Gótico / Perfumaria de Nicho",
+      name: "NoctisAtelier",
+      description:
+        "Casa de perfumaria gótica emoldurada em arcos ogivais de catedral, tipografia blackletter Nosferatu, lanterna de chiaroscuro revelando filigranas na sombra e transições puras em clip-path.",
+      accent: "#a30f24",
+      accentDim: "rgba(163,15,36,0.12)",
+      accentBorder: "rgba(230,226,232,0.28)",
+      accentGlow: "rgba(163,15,36,0.34)",
+      tag: "DARK GÓTICO",
+      dot: "#a30f24",
+      extras: [],
+      technologies: ["Next.js", "Tailwind CSS", "Máscaras Clip-Path", "Lanterna Chiaroscuro", "Nano Banana Assets"],
+      capabilities: ["Editorial", "Motion", "Product UI", "Forms"],
+      preview: "atelier",
+      objective:
+        "Criar um universo de luxo gótico atmosférico com silhuetas de catedral, cromo espinhoso e vermelho sangue profundo — zero brutalismo quadrado.",
+      interaction:
+        "Lanterna de chiaroscuro no cursor iluminando filigranas ocultas, troca de elixires por máscara de arco ogival sem fade, pirâmide olfativa interativa e lacre de cera carmesim.",
+      role: "Direção de arte, fotografia chiaroscuro autoral e engenharia frontend atmosférica",
+      proof: "Grimório olfativo completo com UnifrakturMaguntia, EB Garamond, Cinzel Decorative e contraste WCAG AAA.",
+      strength: "Atmosfera dark gótica de luxo e transições por máscara",
+      outcome:
+        "Fecha o quarteto autoral provando domínio completo sobre tipografia gótica, luz dramática e design de luxo não-convencional.",
+      caseStudy: {
+        challenge:
+          "Construir uma estética dark gótica dramática com altíssima legibilidade (WCAG AAA) fugindo completamente de templates escuros de SaaS.",
+        design:
+          "Veludo obsidiana com prata antiga, carmesim profundo, arcos ogivais pontiagudos e fotografia chiaroscuro sob medida.",
+        technical:
+          "Next.js com variáveis CSS da lanterna em rAF sem re-render, transições exclusivas em clip-path/íris e responsividade fluida.",
+        proves:
+          "Narrativa visual de alto luxo e versatilidade estética extrema no portfólio.",
+      },
+      complexity: { ui: 5, motion: 5, threeD: 0, backend: 0 },
     },
   ],
   es: [
@@ -2052,6 +2126,43 @@ export const LOCALIZED_PROJECTS: Record<Locale, ProjectData[]> = {
       },
       complexity: { ui: 5, motion: 5, threeD: 1, backend: 0 },
     },
+    {
+      slug: "/NoctisAtelier",
+      category: "Dark Gótico / Alta Perfumería",
+      name: "NoctisAtelier",
+      description:
+        "Casa de alta perfumería gótica enmarcada en arcos ojivales de catedral, tipografía blackletter, linterna de claroscuro revelando filigranas ocultas y transiciones puras en clip-path.",
+      accent: "#a30f24",
+      accentDim: "rgba(163,15,36,0.12)",
+      accentBorder: "rgba(230,226,232,0.28)",
+      accentGlow: "rgba(163,15,36,0.34)",
+      tag: "DARK GÓTICO",
+      dot: "#a30f24",
+      extras: [],
+      technologies: ["Next.js", "Tailwind CSS", "Máscaras Clip-Path", "Linterna Claroscuro", "Nano Banana Assets"],
+      capabilities: ["Editorial", "Motion", "Product UI", "Forms"],
+      preview: "atelier",
+      objective:
+        "Entregar un universo de lujo gótico atmosférico con siluetas de catedral, cromo espinoso y carmesí profundo.",
+      interaction:
+        "Linterna de claroscuro en el cursor, portales en arco ojival sin fades, pirámide olfativa interactiva y sello de cera carmesí.",
+      role: "Dirección de arte, fotografía claroscuro e ingeniería frontend atmosférica",
+      proof: "Grimorio olfativo completo con UnifrakturMaguntia, EB Garamond y contraste WCAG AAA.",
+      strength: "Lujo dark gótico atmosférico y coreografía por máscaras",
+      outcome:
+        "Demuestra amplitud estética absoluta en tipografía gótica, iluminación dramática y narrativa de lujo.",
+      caseStudy: {
+        challenge:
+          "Crear una estética dark gótica dramática con legibilidad impecable sin caer en clichés oscuros de SaaS.",
+        design:
+          "Obsidiana con plata antigua, carmesí profundo, arcos ojivales y fotografía claroscuro autoral.",
+        technical:
+          "Next.js con linterna rAF sin re-renders y transiciones exclusivas en clip-path.",
+        proves:
+          "Dirección de arte de lujo y ejecución técnica sobresaliente.",
+      },
+      complexity: { ui: 5, motion: 5, threeD: 0, backend: 0 },
+    },
   ],
 };
 
@@ -2065,6 +2176,7 @@ export function getLocalizedProfile(locale: Locale): ProfileData {
 
 const CURATED_PROJECT_ORDER = [
   "/AeroWave",
+  "/NoctisAtelier",
   "/PrismCrush",
   "/OddBerry",
   "/Densify",

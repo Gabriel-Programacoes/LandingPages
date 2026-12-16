@@ -9,6 +9,7 @@ import LanguageSelector from "@/components/hub/LanguageSelector";
 const LINKS = [
   { href: "/", label: "Hub" },
   { href: "/AeroWave", label: "AeroWave 2000" },
+  { href: "/NoctisAtelier", label: "NoctisAtelier" },
   { href: "/PrismCrush", label: "PrismCrush" },
   { href: "/OddBerry", label: "OddBerry" },
   { href: "/Densify", label: "Densify" },
@@ -35,6 +36,23 @@ interface MenuTheme {
 }
 
 function getThemeForPath(pathname: string): MenuTheme {
+  if (pathname.startsWith("/NoctisAtelier")) {
+    return {
+      trigger:
+        "rounded-full border border-[#E6E2E8]/30 bg-[#0A060A]/90 text-[#E6E2E8] shadow-[0_12px_28px_-6px_rgba(139,10,26,0.55)] backdrop-blur-xl hover:border-[#C9182E] hover:bg-[#8B0A1A]",
+      drawer:
+        "rounded-[24px] border border-[#E6E2E8]/20 bg-[#090609]/95 text-[#E6E2E8] shadow-[0_24px_64px_rgba(0,0,0,0.85)] backdrop-blur-2xl",
+      headerBorder: "border-[#E6E2E8]/15",
+      titleText: "text-[#C9182E]",
+      closeBtn:
+        "rounded-full border border-[#E6E2E8]/25 text-[#E6E2E8]/80 hover:border-[#C9182E] hover:bg-[#8B0A1A] hover:text-[#E6E2E8]",
+      linkActive: "rounded-full bg-[#8B0A1A] text-[#E6E2E8]",
+      linkIdle: "rounded-full text-[#E6E2E8]/70 hover:bg-[#E6E2E8]/10 hover:text-[#E6E2E8]",
+      footerBorder: "border-[#E6E2E8]/15",
+      backdrop: "bg-black/45 backdrop-blur-[2px]",
+    };
+  }
+
   if (pathname.startsWith("/AeroWave")) {
     return {
       trigger:
@@ -192,7 +210,7 @@ export default function MiniHubMenu({ className }: { className?: string }) {
             <span
               className={`pl-1.5 text-[9px] font-bold uppercase tracking-[0.2em] ${theme.titleText}`}
             >
-              HUB // 12
+              HUB // 13
             </span>
             <button
               type="button"

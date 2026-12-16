@@ -1,0 +1,244 @@
+/* NoctisAtelier — Avant-Garde --wild Dark Gothic Haute Parfumerie
+ * Zero brutalism: pointed cathedral lancet arches, 1px silver filigree, chiaroscuro lantern.
+ * Constraints:
+ *   1. [type] Vertical/rotated Latin & Roman cathedral inscriptions.
+ *   2. [interaction] Every transition uses a mask or clip-path; NO opacity fades.
+ */
+
+.no-root {
+  --no-void: oklch(12.0% 0.008 326.0);
+  --no-velvet: oklch(15.5% 0.012 330.0);
+  --no-silver: oklch(91.8% 0.009 314.8);
+  --no-chrome: oklch(74.0% 0.012 260.0);
+  --no-crimson: oklch(39.0% 0.165 22.0);
+  --no-crimson-glow: oklch(48.0% 0.195 22.0);
+  --lx: 50%;
+  --ly: 35%;
+
+  background-color: var(--no-void);
+  color: var(--no-silver);
+  font-family: var(--font-no-serif), Georgia, serif;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+.no-gothic {
+  font-family: var(--font-no-gothic), serif;
+  font-weight: 400;
+}
+
+.no-serif {
+  font-family: var(--font-no-serif), Georgia, serif;
+}
+
+.no-roman {
+  font-family: var(--font-no-roman), serif;
+}
+
+/* [type] Vertical cathedral Latin inscription */
+.no-vertical-latin {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+/* Pointed Gothic Cathedral Lancet Arch frame (zero square brutalist boxes) */
+.no-lancet-arch {
+  border-radius: 50% 50% 4px 4px / 32% 32% 4px 4px;
+}
+
+.no-lancet-tall {
+  border-radius: 50% 50% 2px 2px / 24% 24% 2px 2px;
+}
+
+/* Chiaroscuro Lantern Layer — illuminates hidden silver filigree under cursor */
+.no-lantern-filigree {
+  background-image:
+    radial-gradient(
+      circle at var(--lx) var(--ly),
+      rgba(163, 15, 36, 0.22) 0%,
+      rgba(230, 226, 232, 0.08) 18%,
+      transparent 44%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(230, 226, 232, 0.045) 0px,
+      rgba(230, 226, 232, 0.045) 1px,
+      transparent 1px,
+      transparent 96px
+    );
+  -webkit-mask-image: radial-gradient(
+    circle 340px at var(--lx) var(--ly),
+    #000 0%,
+    rgba(0, 0, 0, 0.35) 55%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle 340px at var(--lx) var(--ly),
+    #000 0%,
+    rgba(0, 0, 0, 0.35) 55%,
+    transparent 100%
+  );
+}
+
+/* [interaction] Clip-path-only aperture transitions (ZERO opacity fades) */
+@keyframes no-arch-unveil {
+  0% {
+    clip-path: inset(100% 18% 0 18% round 50% 50% 0 0);
+  }
+  100% {
+    clip-path: inset(0 0 0 0 round 0);
+  }
+}
+
+.no-clip-arch {
+  animation: no-arch-unveil 640ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes no-eclipse-iris {
+  0% {
+    clip-path: circle(0% at 50% 50%);
+  }
+  100% {
+    clip-path: circle(100% at 50% 50%);
+  }
+}
+
+.no-clip-iris {
+  animation: no-eclipse-iris 560ms cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+@keyframes no-curtain-part {
+  0% {
+    clip-path: inset(0 50% 0 50%);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.no-clip-curtain {
+  animation: no-curtain-part 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Silver chrome metallic gradient text */
+.no-chrome-text {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #dcd8e0 44%,
+    #8f939e 68%,
+    #ece8f0 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Deep crimson velvet wax seal button */
+.no-crimson-btn {
+  background: radial-gradient(
+    circle at 30% 25%,
+    #b8142a 0%,
+    #8b0a1a 62%,
+    #52040e 100%
+  );
+  color: var(--no-silver);
+  border: 1px solid rgba(230, 226, 232, 0.38);
+  box-shadow:
+    0 14px 34px -8px rgba(139, 10, 26, 0.55),
+    inset 0 1px 1px rgba(255, 220, 225, 0.35);
+  transition: transform 180ms ease, border-color 180ms ease;
+}
+
+.no-crimson-btn:hover {
+  transform: translateY(-1px);
+  border-color: rgba(230, 226, 232, 0.75);
+}
+
+/* Interactive Chiaroscuro Veil — portrait hidden in shadow until cursor torch passes over */
+.no-veil-reveal {
+  -webkit-mask-image: radial-gradient(
+    circle 210px at var(--vx, 50%) var(--vy, 50%),
+    #000 0%,
+    rgba(0, 0, 0, 0.72) 48%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle 210px at var(--vx, 50%) var(--vy, 50%),
+    #000 0%,
+    rgba(0, 0, 0, 0.72) 48%,
+    transparent 100%
+  );
+}
+
+.no-veil-reveal[data-full="true"] {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* Soft edge dissolve so dark photos melt into obsidian void */
+.no-void-melt {
+  -webkit-mask-image: radial-gradient(
+    ellipse 86% 88% at 50% 48%,
+    #000 62%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 86% 88% at 50% 48%,
+    #000 62%,
+    transparent 100%
+  );
+}
+
+/* Scroll-driven mist-dissipation reveal (emerges from cathedral fog via clip-path + blur dissolve) */
+.no-mist-reveal {
+  clip-path: inset(16% 0 0 0);
+  filter: blur(12px);
+  transform: translate3d(0, 34px, 0) scale(0.97);
+  transition:
+    clip-path 880ms cubic-bezier(0.22, 1, 0.36, 1) var(--no-delay, 0ms),
+    filter 920ms cubic-bezier(0.22, 1, 0.36, 1) var(--no-delay, 0ms),
+    transform 880ms cubic-bezier(0.22, 1, 0.36, 1) var(--no-delay, 0ms);
+  will-change: clip-path, filter, transform;
+}
+
+.no-mist-reveal[data-visible="true"] {
+  clip-path: inset(0 0 0 0);
+  filter: blur(0px);
+  transform: none;
+}
+
+/* Subtle candlelight breathing on the central obsidian arch */
+@keyframes no-candle-breathe {
+  0%, 100% {
+    box-shadow: 0 36px 100px -14px rgba(139, 10, 26, 0.42);
+  }
+  50% {
+    box-shadow: 0 42px 128px -10px rgba(184, 20, 42, 0.62);
+  }
+}
+
+.no-candle-glow {
+  animation: no-candle-breathe 5.2s ease-in-out infinite;
+}
+
+.no-root :is(a, button, input):focus-visible {
+  outline: 1.5px solid var(--no-silver);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .no-clip-arch,
+  .no-clip-iris,
+  .no-clip-curtain,
+  .no-candle-glow {
+    animation: none !important;
+  }
+  .no-mist-reveal {
+    clip-path: none !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
