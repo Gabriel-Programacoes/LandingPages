@@ -1,0 +1,135 @@
+/* ==========================================================================
+   OFICINA FREIJÓ (--wild) — Smoked Walnut, Burnished Brass & Architectural Plaster
+   Monumental Antonio display + Playfair italic + IBM Plex Mono
+   ========================================================================== */
+
+.of-root {
+  --of-walnut: #14110F;       /* Deep smoked walnut drafting table */
+  --of-walnut-2: #1E1916;     /* Elevated timber surface */
+  --of-plaster: #EFE9DE;      /* Warm architectural plaster */
+  --of-plaster-2: #F7F3EC;    /* Crisp limewash card */
+  --of-brass: #C98A4B;        /* Burnished brass / cedar wood */
+  --of-brass-bright: #E2A96C; /* High-contrast brass on dark walnut */
+  --of-moss: #3B4F40;         /* Deep forest moss CTA */
+
+  background-color: var(--of-walnut);
+  color: var(--of-plaster);
+  font-family: var(--font-of-sans), system-ui, sans-serif;
+}
+
+.of-display {
+  font-family: var(--font-of-display), Impact, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.of-serif {
+  font-family: var(--font-of-serif), Georgia, serif;
+}
+
+.of-mono {
+  font-family: var(--font-of-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Caliper brass ruler ticks on dark walnut */
+.of-brass-ruler {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(226, 169, 108, 0.45) 0px,
+      rgba(226, 169, 108, 0.45) 1px,
+      transparent 1px,
+      transparent 10px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(226, 169, 108, 0.85) 0px,
+      rgba(226, 169, 108, 0.85) 1.5px,
+      transparent 1.5px,
+      transparent 50px
+    );
+  background-size: 100% 10px, 100% 18px;
+  background-repeat: no-repeat;
+  background-position: bottom left, bottom left;
+}
+
+/* Tactile brass caliper range slider */
+.of-caliper-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(239, 233, 222, 0.16);
+  outline: none;
+}
+
+.of-caliper-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--of-brass-bright);
+  border: 3px solid var(--of-walnut);
+  box-shadow: 0 0 0 1px rgba(226, 169, 108, 0.75), 0 10px 24px -4px rgba(0, 0, 0, 0.65);
+  cursor: pointer;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.of-caliper-range::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+.of-caliper-range::-moz-range-thumb {
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  background: var(--of-brass-bright);
+  border: 3px solid var(--of-walnut);
+  cursor: pointer;
+}
+
+/* Realistic directional wood-slab surface */
+.of-wood-slab {
+  position: relative;
+  overflow: hidden;
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 240ms ease;
+}
+
+.of-wood-slab::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      88deg,
+      rgba(255, 255, 255, 0.045) 0px,
+      rgba(255, 255, 255, 0.045) 2px,
+      transparent 2px,
+      transparent 9px
+    ),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.18) 0%, transparent 45%, rgba(0, 0, 0, 0.24) 100%);
+  pointer-events: none;
+}
+
+.of-wood-slab:hover {
+  transform: translateY(-3px);
+}
+
+.of-btn {
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1), background-color 200ms ease, border-color 200ms ease, filter 180ms ease;
+}
+
+.of-btn:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .of-wood-slab:hover,
+  .of-btn:active,
+  .of-caliper-range::-webkit-slider-thumb:hover {
+    transform: none;
+  }
+}

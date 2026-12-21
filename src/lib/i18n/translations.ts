@@ -1174,6 +1174,43 @@ export const LOCALIZED_PROJECTS: Record<Locale, ProjectData[]> = {
       complexity: { ui: 5, motion: 4, threeD: 0, backend: 0 },
     },
     {
+      slug: "/OficinaFreijo",
+      category: "Local Business · Custom Woodworking",
+      name: "Oficina Freijó",
+      description:
+        "Mobile-first custom woodworking & cabinetry quote workbench: live linear-meter caliper slider, 4 tactile MDF swatches, parametric elevation blueprint SVG, executed projects, and formatted WhatsApp quote handoff.",
+      accent: "#C69B6D",
+      accentDim: "rgba(198,155,109,0.14)",
+      accentBorder: "rgba(198,155,109,0.42)",
+      accentGlow: "rgba(140,88,53,0.32)",
+      tag: "LOCAL BUSINESS",
+      dot: "#C69B6D",
+      extras: [],
+      technologies: ["Next.js", "Tailwind CSS", "Quote Calculator", "Parametric SVG Blueprint", "WhatsApp Lead Flow"],
+      capabilities: ["Local Business", "Product UI", "Forms", "Editorial"],
+      preview: "blueprint",
+      objective:
+        "Qualify high-ticket local woodworking leads before the first WhatsApp message by letting clients simulate room, linear meters, MDF finish, and hardware tier in seconds.",
+      interaction:
+        "3-step architectural workbench, live parametric elevation SVG morphing with room/meters/MDF, 1-tap 'Simular parecido' on executed projects, 4-step process, and accessible FAQ.",
+      role: "Art direction, CRO architecture, interactive quote engine, frontend engineering",
+      proof: "Complete mobile-first local quote simulator delivering structured WhatsApp leads with room, dimensions, MDF finish, and budget range.",
+      strength: "High-ticket local quote simulator & parametric elevation craft",
+      outcome:
+        "Shows versatility beyond scheduling/delivery by turning complex custom-service quoting into a fast, trust-building self-service flow.",
+      caseStudy: {
+        challenge:
+          "Eliminate vague 'how much for a kitchen?' DMs by giving clients a transparent instant estimate range without demanding a login or form wall.",
+        design:
+          "Paired mineral linen (#F4EFE6), deep walnut (#241E1A), Freijó wood accents, and rotated vertical blueprint dimension rails with Instrument Serif + Space Mono.",
+        technical:
+          "Built live parametric SVG cabinetry elevation responding to room type, meter count, and MDF color, paired with real-time range estimation and WhatsApp handoff.",
+        proves:
+          "Practical CRO engineering for high-ticket local service providers.",
+      },
+      complexity: { ui: 5, motion: 4, threeD: 0, backend: 0 },
+    },
+    {
       slug: "/AeroWave",
       category: "Y2K / Frutiger Aero OS",
       name: "AeroWave 2000",
@@ -1853,6 +1890,43 @@ export const LOCALIZED_PROJECTS: Record<Locale, ProjectData[]> = {
           "Implementou galeria filtrável, cálculo ao vivo do cupom PRIMEIRAVEZ, gerador de indicação no WhatsApp e gaveta de agenda com trava de scroll.",
         proves:
           "Domínio de estética editorial feminina aliado a conversão prática para profissionais autônomas.",
+      },
+      complexity: { ui: 5, motion: 4, threeD: 0, backend: 0 },
+    },
+    {
+      slug: "/OficinaFreijo",
+      category: "Negócios Locais · Marcenaria Sob Medida",
+      name: "Oficina Freijó",
+      description:
+        "Prancheta mobile-first de orçamento para marcenaria sob medida: régua de metragem linear, 4 amostras táteis de MDF, elevação técnica paramétrica ao vivo, obras executadas e pré-orçamento formatado no WhatsApp.",
+      accent: "#C69B6D",
+      accentDim: "rgba(198,155,109,0.14)",
+      accentBorder: "rgba(198,155,109,0.42)",
+      accentGlow: "rgba(140,88,53,0.32)",
+      tag: "NEGÓCIO LOCAL",
+      dot: "#C69B6D",
+      extras: [],
+      technologies: ["Next.js", "Tailwind CSS", "Simulador de Orçamento", "Planta SVG Paramétrica", "Lead WhatsApp"],
+      capabilities: ["Local Business", "Product UI", "Forms", "Editorial"],
+      preview: "blueprint",
+      objective:
+        "Qualificar leads de ticket alto antes do primeiro contato no WhatsApp: o cliente simula ambiente, metragem, MDF e ferragens sozinho e já chega pronto para fechar.",
+      interaction:
+        "Prancheta em 3 passos, elevação técnica SVG que muda ao vivo com ambiente/metragem/cor de MDF, botão 'Simular parecido' nas obras, processo em 4 etapas e FAQ de objeções.",
+      role: "Direção de arte, arquitetura CRO, simulador interativo e engenharia frontend",
+      proof: "Fluxo completo mobile-first de pré-orçamento transparente que entrega ambiente, medidas, padrão de MDF e faixa estimada direto no WhatsApp.",
+      strength: "Simulador de orçamento de alto ticket & prancheta paramétrica",
+      outcome:
+        "Mostra versatilidade além de agenda e delivery, resolvendo captação qualificada para prestadores de serviço sob medida.",
+      caseStudy: {
+        challenge:
+          "Acabar com mensagens vagas ('quanto custa uma cozinha?') oferecendo estimativa transparente sem exigir cadastro nem formulário longo.",
+        design:
+          "Combinou linho mineral (#F4EFE6), nogueira escura (#241E1A), tons de madeira Freijó e cotas verticais rotacionadas com Instrument Serif + Space Mono.",
+        technical:
+          "Implementou elevação técnica SVG paramétrica sincronizada à metragem e cor do MDF, cálculo de faixa em tempo real e envio estruturado para WhatsApp.",
+        proves:
+          "Engenharia de conversão prática para negócios locais de alto ticket.",
       },
       complexity: { ui: 5, motion: 4, threeD: 0, backend: 0 },
     },
@@ -2548,6 +2622,43 @@ export const LOCALIZED_PROJECTS: Record<Locale, ProjectData[]> = {
       complexity: { ui: 5, motion: 4, threeD: 0, backend: 0 },
     },
     {
+      slug: "/OficinaFreijo",
+      category: "Negocios Locales · Carpintería a Medida",
+      name: "Oficina Freijó",
+      description:
+        "Mesa interactiva mobile-first para presupuestos de carpintería a medida: regla de metraje lineal, 4 muestras de MDF, alzado técnico SVG en vivo, obras ejecutadas y envío a WhatsApp.",
+      accent: "#C69B6D",
+      accentDim: "rgba(198,155,109,0.14)",
+      accentBorder: "rgba(198,155,109,0.42)",
+      accentGlow: "rgba(140,88,53,0.32)",
+      tag: "NEGOCIO LOCAL",
+      dot: "#C69B6D",
+      extras: [],
+      technologies: ["Next.js", "Tailwind CSS", "Simulador de Presupuesto", "Alzado SVG Paramétrico", "Lead WhatsApp"],
+      capabilities: ["Local Business", "Product UI", "Forms", "Editorial"],
+      preview: "blueprint",
+      objective:
+        "Calificar leads de alto ticket antes del primer mensaje en WhatsApp permitiendo simular ambiente, metraje y acabado de MDF en segundos.",
+      interaction:
+        "Simulador en 3 pasos, alzado técnico SVG paramétrico en vivo, portafolio con botón 'Simular similar' y FAQ de objeciones.",
+      role: "Dirección de arte, arquitectura CRO y desarrollo frontend",
+      proof: "Simulador móvil completo que envía un presupuesto estructurado directo a WhatsApp.",
+      strength: "Simulador de alto ticket y estética arquitectónica en madera",
+      outcome:
+        "Demuestra versatilidad comercial en negocios locales basados en presupuestos a medida.",
+      caseStudy: {
+        challenge:
+          "Evitar consultas vagas ofreciendo un rango transparente inmediato sin fricción de registro.",
+        design:
+          "Lino mineral (#F4EFE6), nogal oscuro (#241E1A), madera Freijó y cotas verticales rotadas con Instrument Serif + Space Mono.",
+        technical:
+          "Alzado SVG paramétrico en vivo, cálculo dinámico de rango y enlace formateado para WhatsApp.",
+        proves:
+          "Ingeniería de conversión práctica para servicios locales de alto valor.",
+      },
+      complexity: { ui: 5, motion: 4, threeD: 0, backend: 0 },
+    },
+    {
       slug: "/AeroWave",
       category: "Y2K / Frutiger Aero OS",
       name: "AeroWave 2000",
@@ -2635,6 +2746,7 @@ export function getLocalizedProfile(locale: Locale): ProfileData {
 const CURATED_PROJECT_ORDER = [
   "/TemFeira",
   "/Desempata",
+  "/OficinaFreijo",
   "/AtelierVeranda",
   "/Brasa62",
   "/AeroWave",
