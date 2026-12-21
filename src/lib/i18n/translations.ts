@@ -2,6 +2,7 @@ import { Dictionary, Locale, ProfileData, ProjectCapability, ProjectData } from 
 import { CONTACT_EMAIL, CONTACT_WHATSAPP } from "@/lib/profile";
 
 export const CAPABILITY_FILTERS: ProjectCapability[] = [
+  "Live Product",
   "3D",
   "WebGL",
   "Motion",
@@ -48,6 +49,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       },
       allFilter: "All",
       capabilityLabels: {
+        "Live Product": "Live Product",
         "3D": "3D",
         WebGL: "WebGL",
         Motion: "Motion",
@@ -137,6 +139,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       },
       allFilter: "Todos",
       capabilityLabels: {
+        "Live Product": "Em Produção",
         "3D": "3D",
         WebGL: "WebGL",
         Motion: "Motion",
@@ -226,6 +229,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       },
       allFilter: "Todos",
       capabilityLabels: {
+        "Live Product": "En Producción",
         "3D": "3D",
         WebGL: "WebGL",
         Motion: "Animación",
@@ -1016,6 +1020,82 @@ export const LOCALIZED_PROJECTS: Record<Locale, ProjectData[]> = {
       complexity: { ui: 5, motion: 5, threeD: 0, backend: 0 },
     },
     {
+      slug: "/TemFeira",
+      externalUrl: "https://temfeira.app.br",
+      category: "Live Civic PWA · WebGL Map",
+      name: "Tem Feira?",
+      description:
+        "Production mobile-first PWA indexing 108+ street markets in Goiânia & Aparecida with live open-now proximity filtering, MapLibre GL vector tiles, Cloudflare Workers + D1 feedback API, and local SEO.",
+      accent: "#22C55E",
+      accentDim: "rgba(34,197,94,0.12)",
+      accentBorder: "rgba(34,197,94,0.40)",
+      accentGlow: "rgba(34,197,94,0.32)",
+      tag: "LIVE PRODUCT",
+      dot: "#22C55E",
+      extras: [{ label: "Market Directory", href: "https://temfeira.app.br/feiras/" }],
+      technologies: ["React 19", "Vite 6", "MapLibre GL", "Cloudflare Workers", "Cloudflare D1", "Tailwind CSS v4", "PWA"],
+      capabilities: ["Live Product", "Product UI", "WebGL", "Motion", "Forms"],
+      preview: "glass",
+      objective:
+        "Answer 'which street market is open near me right now?' in seconds with zero login friction and offline-resilient PWA performance.",
+      interaction:
+        "Interactive WebGL vector map with real-time open status pins, fuzzy search, day/shift filters, gestural mobile bottom sheet, Google Maps/Waze routing, and community submission forms.",
+      role: "Product conception, full-stack engineering, MapLibre WebGL integration, branding & SEO",
+      proof: "Live public PWA on custom domain serving 108+ geocoded markets with automated sitemap/JSON-LD generation and Cloudflare D1 triage.",
+      strength: "Real-world shipped civic product with WebGL maps & edge backend",
+      outcome:
+        "Demonstrates end-to-end product ownership from geolocation data modeling and custom branding to edge deployment and local SEO.",
+      caseStudy: {
+        challenge:
+          "Make fragmented municipal street-market schedules immediately searchable by real-time open status and user proximity on mobile.",
+        design:
+          "Crafted a friendly striped market-awning identity with high-contrast open-now badges, crisp vector map styling, and thumb-friendly Vaul drawers.",
+        technical:
+          "Built with React 19 + MapLibre GL over OpenFreeMap vector tiles, uFuzzy search, Cloudflare Workers + D1 SQLite API, and build-time SEO generation.",
+        proves:
+          "Ability to ship fast, useful, real-world web apps with spatial UI, edge persistence, and strong product polish.",
+      },
+      complexity: { ui: 5, motion: 4, threeD: 2, backend: 5 },
+    },
+    {
+      slug: "/Desempata",
+      externalUrl: "https://desempata.vercel.app",
+      category: "Live Real-Time Web App · SSE",
+      name: "Desempata",
+      description:
+        "Production shareable group decision-maker without sign-up: direct voting, random draw, and round-by-round elimination ('Modo Desempata') synced live via Server-Sent Events and PostgreSQL.",
+      accent: "#14B8A6",
+      accentDim: "rgba(20,184,166,0.12)",
+      accentBorder: "rgba(20,184,166,0.40)",
+      accentGlow: "rgba(20,184,166,0.32)",
+      tag: "LIVE PRODUCT",
+      dot: "#14B8A6",
+      extras: [],
+      technologies: ["React", "TypeScript Monorepo", "Node.js", "Prisma", "Supabase PostgreSQL", "SSE Real-Time", "Vitest"],
+      capabilities: ["Live Product", "Product UI", "Forms", "Editorial"],
+      preview: "blueprint",
+      objective:
+        "Help small groups settle everyday choices in seconds via a shareable link—eliminating endless chat polls without requiring accounts.",
+      interaction:
+        "Zero-login poll creation with category templates, private host control vault, anonymous duplicate-safe voting, live SSE tally updates, and multi-round elimination.",
+      role: "Full-stack architecture, TypeScript monorepo design, real-time SSE backend, UI/UX",
+      proof: "Live production app deployed across Vercel, Render, and Supabase PostgreSQL with automated Vitest verification.",
+      strength: "Full-stack real-time product architecture & clean editorial UI",
+      outcome:
+        "Proves end-to-end engineering across shared validation packages, real-time state synchronization, and approachable consumer UX.",
+      caseStudy: {
+        challenge:
+          "Deliver real-time multi-round group voting with duplicate-vote protection and host recovery while keeping the flow completely account-free.",
+        design:
+          "Paired warm editorial serif headlines with crisp live voting cards, clear round-elimination feedback, and bilingual PT/EN support.",
+        technical:
+          "Structured as a TypeScript workspace monorepo (@desempata/web, api, shared, validation) backed by Prisma + PostgreSQL and SSE push updates.",
+        proves:
+          "Production full-stack rigor: monorepo discipline, real-time streams, database modeling, and thoughtful consumer product UX.",
+      },
+      complexity: { ui: 5, motion: 4, threeD: 0, backend: 5 },
+    },
+    {
       slug: "/AeroWave",
       category: "Y2K / Frutiger Aero OS",
       name: "AeroWave 2000",
@@ -1547,6 +1627,82 @@ export const LOCALIZED_PROJECTS: Record<Locale, ProjectData[]> = {
           "Capacidade de criar experiências de marca autorais com altíssimo carisma visual em desktop e mobile.",
       },
       complexity: { ui: 5, motion: 5, threeD: 0, backend: 0 },
+    },
+    {
+      slug: "/TemFeira",
+      externalUrl: "https://temfeira.app.br",
+      category: "Produto em Produção · PWA + Mapa WebGL",
+      name: "Tem Feira?",
+      description:
+        "PWA mobile-first em produção com mais de 108 feiras livres, noturnas e especiais em Goiânia e Aparecida, filtro em tempo real de abertas agora, mapa vetorial MapLibre GL e backend Cloudflare Workers + D1.",
+      accent: "#22C55E",
+      accentDim: "rgba(34,197,94,0.12)",
+      accentBorder: "rgba(34,197,94,0.40)",
+      accentGlow: "rgba(34,197,94,0.32)",
+      tag: "EM PRODUÇÃO",
+      dot: "#22C55E",
+      extras: [{ label: "Índice de Feiras", href: "https://temfeira.app.br/feiras/" }],
+      technologies: ["React 19", "Vite 6", "MapLibre GL", "Cloudflare Workers", "Cloudflare D1", "Tailwind CSS v4", "PWA"],
+      capabilities: ["Live Product", "Product UI", "WebGL", "Motion", "Forms"],
+      preview: "glass",
+      objective:
+        "Responder em segundos 'qual feira está acontecendo agora perto de mim?' sem login, com performance de PWA e dados confiáveis.",
+      interaction:
+        "Mapa vetorial WebGL com pins ao vivo de status, busca fuzzy, filtros por dia/turno, bottom sheet gestual no mobile, rotas no Maps/Waze e formulários de colaboração.",
+      role: "Concepção de produto, engenharia full-stack, mapa WebGL MapLibre, branding e SEO local",
+      proof: "PWA público no ar em domínio próprio servindo 108+ feiras geocodificadas com sitemap/JSON-LD automatizado e triagem em Cloudflare D1.",
+      strength: "Produto real no ar com mapa WebGL e backend na edge",
+      outcome:
+        "Prova capacidade de tirar um produto útil do zero até produção real: dados geográficos, identidade visual, PWA, SEO e banco na edge.",
+      caseStudy: {
+        challenge:
+          "Transformar listas fragmentadas de feiras municipais em um mapa instantâneo filtrado por horário real e proximidade no celular.",
+        design:
+          "Identidade própria inspirada em toldo de banca, badges de status em alto contraste, mapa vetorial limpo e gaveta gestual Vaul.",
+        technical:
+          "React 19 + MapLibre GL sobre tiles OpenFreeMap, busca uFuzzy, API em Cloudflare Workers + D1 e geração automática de SEO no build.",
+        proves:
+          "Entrega real de ponta a ponta: UI espacial, performance mobile, persistência na edge e acabamento de produto.",
+      },
+      complexity: { ui: 5, motion: 4, threeD: 2, backend: 5 },
+    },
+    {
+      slug: "/Desempata",
+      externalUrl: "https://desempata.vercel.app",
+      category: "Produto em Produção · Tempo Real SSE",
+      name: "Desempata",
+      description:
+        "Decisor compartilhável em produção para grupos resolverem escolhas sem cadastro: votação direta, sorteio e Modo Desempata por eliminação de rodadas com atualização em tempo real via SSE e PostgreSQL.",
+      accent: "#14B8A6",
+      accentDim: "rgba(20,184,166,0.12)",
+      accentBorder: "rgba(20,184,166,0.40)",
+      accentGlow: "rgba(20,184,166,0.32)",
+      tag: "EM PRODUÇÃO",
+      dot: "#14B8A6",
+      extras: [],
+      technologies: ["React", "Monorepo TypeScript", "Node.js", "Prisma", "Supabase PostgreSQL", "SSE Tempo Real", "Vitest"],
+      capabilities: ["Live Product", "Product UI", "Forms", "Editorial"],
+      preview: "blueprint",
+      objective:
+        "Resolver decisões de grupo em segundos com um link compartilhável — sem cadastro e sem transformar escolha simples em reunião.",
+      interaction:
+        "Criação sem login com templates prontos, cofre local de controle do anfitrião, voto anônimo anti-duplicidade, atualização via SSE e eliminação por rodadas.",
+      role: "Arquitetura full-stack, monorepo TypeScript, backend SSE em tempo real e UI/UX",
+      proof: "Aplicação pública no ar em Vercel + Render + Supabase PostgreSQL com suíte automatizada em Vitest.",
+      strength: "Arquitetura full-stack em tempo real e UX editorial limpa",
+      outcome:
+        "Prova domínio de produto real: monorepo tipado, validação compartilhada, streams em tempo real e interface bilíngue intuitiva.",
+      caseStudy: {
+        challenge:
+          "Oferecer votação em múltiplas rodadas em tempo real com bloqueio de voto duplicado e recuperação do controle sem exigir conta.",
+        design:
+          "Tipografia editorial serifada combinada com cards de votação ao vivo, feedback claro de eliminação e suporte PT/EN.",
+        technical:
+          "Monorepo TypeScript (@desempata/web, api, shared, validation) com Prisma + PostgreSQL, eventos SSE e testes Vitest.",
+        proves:
+          "Engenharia full-stack de produção: modelagem de banco, tempo real, organização de monorepo e sensibilidade de UX.",
+      },
+      complexity: { ui: 5, motion: 4, threeD: 0, backend: 5 },
     },
     {
       slug: "/AeroWave",
@@ -2090,6 +2246,82 @@ export const LOCALIZED_PROJECTS: Record<Locale, ProjectData[]> = {
       complexity: { ui: 5, motion: 5, threeD: 0, backend: 0 },
     },
     {
+      slug: "/TemFeira",
+      externalUrl: "https://temfeira.app.br",
+      category: "Producto en Producción · PWA + Mapa WebGL",
+      name: "Tem Feira?",
+      description:
+        "PWA mobile-first en producción con más de 108 mercados callejeros en Goiânia y Aparecida, filtro en tiempo real de abiertos ahora, mapa vectorial MapLibre GL y backend Cloudflare Workers + D1.",
+      accent: "#22C55E",
+      accentDim: "rgba(34,197,94,0.12)",
+      accentBorder: "rgba(34,197,94,0.40)",
+      accentGlow: "rgba(34,197,94,0.32)",
+      tag: "EN PRODUCCIÓN",
+      dot: "#22C55E",
+      extras: [{ label: "Directorio de Ferias", href: "https://temfeira.app.br/feiras/" }],
+      technologies: ["React 19", "Vite 6", "MapLibre GL", "Cloudflare Workers", "Cloudflare D1", "Tailwind CSS v4", "PWA"],
+      capabilities: ["Live Product", "Product UI", "WebGL", "Motion", "Forms"],
+      preview: "glass",
+      objective:
+        "Responder en segundos qué mercado está abierto cerca del usuario ahora mismo, sin registro y con velocidad de PWA.",
+      interaction:
+        "Mapa vectorial WebGL con pines de estado en vivo, búsqueda fuzzy, filtros por día/turno, hoja inferior gestual, rutas en Maps/Waze y envío comunitario.",
+      role: "Producto, ingeniería full-stack, mapa WebGL MapLibre, branding y SEO local",
+      proof: "PWA pública en producción con dominio propio, 108+ ferias geocodificadas, SEO automatizado y triaje en Cloudflare D1.",
+      strength: "Producto real en producción con mapas WebGL y backend edge",
+      outcome:
+        "Demuestra ejecución integral de producto desde datos geográficos e identidad visual hasta despliegue en edge y SEO local.",
+      caseStudy: {
+        challenge:
+          "Convertir horarios municipales dispersos en un mapa instantáneo por estado real y proximidad en móvil.",
+        design:
+          "Identidad visual de toldo de mercado, indicadores claros de abierto ahora, estilo vectorial limpio y gestos nativos.",
+        technical:
+          "React 19 + MapLibre GL sobre OpenFreeMap, uFuzzy, Cloudflare Workers + D1 y generación automática de sitemap/JSON-LD.",
+        proves:
+          "Capacidad real de lanzar aplicaciones web útiles con UI espacial, rendimiento móvil y persistencia en edge.",
+      },
+      complexity: { ui: 5, motion: 4, threeD: 2, backend: 5 },
+    },
+    {
+      slug: "/Desempata",
+      externalUrl: "https://desempata.vercel.app",
+      category: "Producto en Producción · Tiempo Real SSE",
+      name: "Desempata",
+      description:
+        "Decisor compartible en producción para grupos sin registro: votación directa, sorteo y eliminación por rondas ('Modo Desempata') sincronizado en vivo mediante SSE y PostgreSQL.",
+      accent: "#14B8A6",
+      accentDim: "rgba(20,184,166,0.12)",
+      accentBorder: "rgba(20,184,166,0.40)",
+      accentGlow: "rgba(20,184,166,0.32)",
+      tag: "EN PRODUCCIÓN",
+      dot: "#14B8A6",
+      extras: [],
+      technologies: ["React", "Monorepo TypeScript", "Node.js", "Prisma", "Supabase PostgreSQL", "SSE Tiempo Real", "Vitest"],
+      capabilities: ["Live Product", "Product UI", "Forms", "Editorial"],
+      preview: "blueprint",
+      objective:
+        "Ayudar a grupos pequeños a decidir en segundos con un enlace compartible, sin cuentas ni encuestas interminables.",
+      interaction:
+        "Creación sin login con plantillas, cofre local de control, voto anónimo sin duplicados, actualización SSE y eliminación por rondas.",
+      role: "Arquitectura full-stack, monorepo TypeScript, backend SSE en tiempo real y UI/UX",
+      proof: "Aplicación pública desplegada en Vercel, Render y Supabase PostgreSQL con pruebas automatizadas en Vitest.",
+      strength: "Arquitectura full-stack en tiempo real y UX editorial limpia",
+      outcome:
+        "Demuestra ingeniería de producto de extremo a extremo con validación compartida, sincronización en vivo y UX accesible.",
+      caseStudy: {
+        challenge:
+          "Ofrecer votación en múltiples rondas en tiempo real sin exigir cuentas y evitando votos duplicados.",
+        design:
+          "Titulares editoriales serif combinados con tarjetas de votación en vivo, feedback claro de eliminación y soporte PT/EN.",
+        technical:
+          "Monorepo TypeScript (@desempata/web, api, shared, validation) sobre Prisma + PostgreSQL y eventos SSE.",
+        proves:
+          "Rigor full-stack en producción: monorepo, streams en tiempo real, modelado de datos y diseño de producto.",
+      },
+      complexity: { ui: 5, motion: 4, threeD: 0, backend: 5 },
+    },
+    {
       slug: "/AeroWave",
       category: "Y2K / Frutiger Aero OS",
       name: "AeroWave 2000",
@@ -2175,6 +2407,8 @@ export function getLocalizedProfile(locale: Locale): ProfileData {
 }
 
 const CURATED_PROJECT_ORDER = [
+  "/TemFeira",
+  "/Desempata",
   "/AeroWave",
   "/NoctisAtelier",
   "/PrismCrush",

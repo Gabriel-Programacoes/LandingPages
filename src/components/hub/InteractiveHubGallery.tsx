@@ -449,14 +449,27 @@ export default function InteractiveHubGallery() {
                     <span className="hidden sm:inline">{t.observatory.casePanel.selectedCase}</span>
                   </button>
 
-                  <Link
-                    href={activeProject.slug}
-                    className="inline-flex h-11 flex-1 sm:flex-initial items-center justify-center gap-1.5 rounded-full px-4 sm:px-5 font-[family-name:var(--font-geist-mono)] text-[10px] font-bold uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#050507] shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition active:scale-[0.97] hover:brightness-110"
-                    style={{ backgroundColor: activeProject.accent }}
-                  >
-                    <span className="truncate">{t.observatory.card.viewWork}</span>
-                    <ArrowUpRightIcon className="size-3.5 shrink-0" weight="bold" />
-                  </Link>
+                  {activeProject.externalUrl ? (
+                    <a
+                      href={activeProject.externalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-11 flex-1 sm:flex-initial items-center justify-center gap-1.5 rounded-full px-4 sm:px-5 font-[family-name:var(--font-geist-mono)] text-[10px] font-bold uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#050507] shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition active:scale-[0.97] hover:brightness-110"
+                      style={{ backgroundColor: activeProject.accent }}
+                    >
+                      <span className="truncate">{t.observatory.card.viewWork}</span>
+                      <ArrowUpRightIcon className="size-3.5 shrink-0" weight="bold" />
+                    </a>
+                  ) : (
+                    <Link
+                      href={activeProject.slug}
+                      className="inline-flex h-11 flex-1 sm:flex-initial items-center justify-center gap-1.5 rounded-full px-4 sm:px-5 font-[family-name:var(--font-geist-mono)] text-[10px] font-bold uppercase tracking-[0.16em] sm:tracking-[0.18em] text-[#050507] shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition active:scale-[0.97] hover:brightness-110"
+                      style={{ backgroundColor: activeProject.accent }}
+                    >
+                      <span className="truncate">{t.observatory.card.viewWork}</span>
+                      <ArrowUpRightIcon className="size-3.5 shrink-0" weight="bold" />
+                    </Link>
+                  )}
                 </div>
               </div>
             )}

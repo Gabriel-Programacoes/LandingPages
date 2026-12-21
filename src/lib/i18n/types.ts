@@ -56,6 +56,7 @@ export type ProfileData = {
 };
 
 export type ProjectCapability =
+  | "Live Product"
   | "3D"
   | "Motion"
   | "Forms"
@@ -76,6 +77,7 @@ export type ProjectPreview =
 
 export type ProjectData = {
   slug: string;
+  externalUrl?: string;
   category: string;
   name: string;
   description: string;

@@ -424,14 +424,4 @@ export const PROJECTS = [
   },
 ] satisfies Project[];
 
-export const CAPABILITY_FILTERS: ProjectCapability[] = [
-  "3D",
-  "WebGL",
-  "Motion",
-  "Product UI",
-  "Editorial",
-  "Glass UI",
-  "Forms",
-  "Server Actions",
-  "Compliance",
-];
+export { CAPABILITY_FILTERS } from "./i18n/translations";

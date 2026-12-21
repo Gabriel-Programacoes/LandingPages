@@ -267,30 +267,57 @@ export function CaseStudyDrawer({ project, t, onClose }: CaseStudyDrawerProps) {
 
               {project.extras.length > 0 && (
                 <div className="flex flex-wrap gap-2 border-t border-white/[0.08] pt-5">
-                  {project.extras.map((extra) => (
-                    <Link
-                      key={extra.href}
-                      href={extra.href}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.12] px-3.5 py-1.5 font-[family-name:var(--font-geist-mono)] text-[10px] uppercase tracking-[0.16em] text-[oklch(78%_0.01_260)] transition hover:border-white/35 hover:text-white"
-                    >
-                      {extra.label}
-                      <ArrowUpRightIcon className="size-3.5" />
-                    </Link>
-                  ))}
+                  {project.extras.map((extra) => {
+                    const isExternalExtra = /^https?:\/\//.test(extra.href);
+                    return isExternalExtra ? (
+                      <a
+                        key={extra.href}
+                        href={extra.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.12] px-3.5 py-1.5 font-[family-name:var(--font-geist-mono)] text-[10px] uppercase tracking-[0.16em] text-[oklch(78%_0.01_260)] transition hover:border-white/35 hover:text-white"
+                      >
+                        {extra.label}
+                        <ArrowUpRightIcon className="size-3.5" />
+                      </a>
+                    ) : (
+                      <Link
+                        key={extra.href}
+                        href={extra.href}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.12] px-3.5 py-1.5 font-[family-name:var(--font-geist-mono)] text-[10px] uppercase tracking-[0.16em] text-[oklch(78%_0.01_260)] transition hover:border-white/35 hover:text-white"
+                      >
+                        {extra.label}
+                        <ArrowUpRightIcon className="size-3.5" />
+                      </Link>
+                    );
+                  })}
                 </div>
               )}
             </div>
 
             {/* Footer CTA */}
             <div className="border-t border-white/[0.08] px-5 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:p-5">
-              <Link
-                href={project.slug}
-                className="flex min-h-[48px] w-full items-center justify-between rounded-full px-6 py-3.5 font-[family-name:var(--font-geist-mono)] text-[11px] font-bold uppercase tracking-[0.18em] text-[#050507] transition active:scale-[0.98] hover:brightness-110"
-                style={{ backgroundColor: project.accent }}
-              >
-                <span>{t.observatory.casePanel.viewSelectedWork}</span>
-                <ArrowUpRightIcon className="size-4" weight="bold" />
-              </Link>
+              {project.externalUrl ? (
+                <a
+                  href={project.externalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex min-h-[48px] w-full items-center justify-between rounded-full px-6 py-3.5 font-[family-name:var(--font-geist-mono)] text-[11px] font-bold uppercase tracking-[0.18em] text-[#050507] transition active:scale-[0.98] hover:brightness-110"
+                  style={{ backgroundColor: project.accent }}
+                >
+                  <span>{t.observatory.casePanel.viewSelectedWork}</span>
+                  <ArrowUpRightIcon className="size-4" weight="bold" />
+                </a>
+              ) : (
+                <Link
+                  href={project.slug}
+                  className="flex min-h-[48px] w-full items-center justify-between rounded-full px-6 py-3.5 font-[family-name:var(--font-geist-mono)] text-[11px] font-bold uppercase tracking-[0.18em] text-[#050507] transition active:scale-[0.98] hover:brightness-110"
+                  style={{ backgroundColor: project.accent }}
+                >
+                  <span>{t.observatory.casePanel.viewSelectedWork}</span>
+                  <ArrowUpRightIcon className="size-4" weight="bold" />
+                </Link>
+              )}
             </div>
           </motion.aside>
         </div>
@@ -402,9 +429,15 @@ export function IndexOverlay({
             key={project.slug}
             className="group flex flex-col overflow-hidden rounded-3xl border border-white/[0.09] bg-[oklch(10%_0.008_260)] p-2.5 transition hover:border-white/[0.22]"
           >
-            <Link href={project.slug} className="block">
-              <ProjectThumb project={project} index={originalIndex} total={projects.length} />
-            </Link>
+            {project.externalUrl ? (
+              <a href={project.externalUrl} target="_blank" rel="noopener noreferrer" className="block">
+                <ProjectThumb project={project} index={originalIndex} total={projects.length} />
+              </a>
+            ) : (
+              <Link href={project.slug} className="block">
+                <ProjectThumb project={project} index={originalIndex} total={projects.length} />
+              </Link>
+            )}
             <div className="flex flex-1 flex-col justify-between p-5">
               <div>
                 <div className="flex items-center justify-between font-[family-name:var(--font-geist-mono)] text-[10px] uppercase tracking-[0.18em]">
@@ -436,14 +469,27 @@ export function IndexOverlay({
                     </button>
                   )}
                 </div>
-                <Link
-                  href={project.slug}
-                  className="inline-flex items-center gap-1 font-semibold transition hover:opacity-80"
-                  style={{ color: project.accent }}
-                >
-                  {t.observatory.card.viewWork}
-                  <ArrowUpRightIcon className="size-3.5" weight="bold" />
-                </Link>
+                {project.externalUrl ? (
+                  <a
+                    href={project.externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-semibold transition hover:opacity-80"
+                    style={{ color: project.accent }}
+                  >
+                    {t.observatory.card.viewWork}
+                    <ArrowUpRightIcon className="size-3.5" weight="bold" />
+                  </a>
+                ) : (
+                  <Link
+                    href={project.slug}
+                    className="inline-flex items-center gap-1 font-semibold transition hover:opacity-80"
+                    style={{ color: project.accent }}
+                  >
+                    {t.observatory.card.viewWork}
+                    <ArrowUpRightIcon className="size-3.5" weight="bold" />
+                  </Link>
+                )}
               </div>
             </div>
           </article>
