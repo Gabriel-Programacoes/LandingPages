@@ -8,6 +8,7 @@ import LanguageSelector from "@/components/hub/LanguageSelector";
 
 const LINKS = [
   { href: "/", label: "Hub" },
+  { href: "/AtelierVeranda", label: "Atelier Veranda" },
   { href: "/Brasa62", label: "Brasa 62" },
   { href: "/AeroWave", label: "AeroWave 2000" },
   { href: "/NoctisAtelier", label: "NoctisAtelier" },
@@ -37,6 +38,23 @@ interface MenuTheme {
 }
 
 function getThemeForPath(pathname: string): MenuTheme {
+  if (pathname.startsWith("/AtelierVeranda")) {
+    return {
+      trigger:
+        "rounded-full border border-[#1E3332]/15 bg-[#F8F7EE]/92 text-[#1E3332] shadow-[0_12px_28px_-8px_rgba(30,51,50,0.20)] backdrop-blur-md hover:bg-[#6BB1AD]",
+      drawer:
+        "rounded-[30px] border border-[#1E3332]/15 bg-[#EDECDB]/98 text-[#1E3332] shadow-[0_24px_64px_rgba(30,51,50,0.24)]",
+      headerBorder: "border-[#1E3332]/12",
+      titleText: "text-[#A83B57]",
+      closeBtn:
+        "rounded-full border border-[#1E3332]/15 bg-[#F8F7EE] text-[#1E3332] hover:bg-[#A83B57] hover:border-[#A83B57] hover:text-[#EDECDB]",
+      linkActive: "rounded-full bg-[#6BB1AD] text-[#1E3332] font-bold",
+      linkIdle: "rounded-full text-[#1E3332]/75 hover:bg-[#E5A9A9]/45 hover:text-[#1E3332]",
+      footerBorder: "border-[#1E3332]/12",
+      backdrop: "bg-[#1E3332]/25 backdrop-blur-[2px]",
+    };
+  }
+
   if (pathname.startsWith("/Brasa62")) {
     return {
       trigger:

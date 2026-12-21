@@ -1,0 +1,64 @@
+/* ==========================================================================
+   ATELIER VERANDA — Editorial Magazine Cover & Interactive Atelier Index
+   Zero SaaS cards, zero 50/50 split hero, zero brutalist boxes.
+   Exact User Palette:
+     Veranda Blue #6BB1AD · Sky Cloud #A7BCBD · Lychee #EDECDB
+     Melon #E5A9A9 · Cupid Pink #E6748E
+   ========================================================================== */
+
+.av-root {
+  --av-veranda: oklch(71.3% 0.071 191.0);   /* #6BB1AD */
+  --av-sky: oklch(78.0% 0.023 200.2);       /* #A7BCBD */
+  --av-lychee: oklch(93.9% 0.023 104.1);    /* #EDECDB */
+  --av-lychee-2: oklch(96.8% 0.014 102.0);  /* #F8F7EE */
+  --av-melon: oklch(79.1% 0.071 18.8);      /* #E5A9A9 */
+  --av-cupid: oklch(69.7% 0.143 7.1);       /* #E6748E */
+  --av-ink: oklch(30.3% 0.027 192.0);       /* #1E3332 (11.19:1 AAA) */
+  --av-rose-cta: oklch(51.4% 0.144 8.1);    /* #A83B57 (5.14:1 AA) */
+
+  background-color: var(--av-lychee);
+  color: var(--av-ink);
+  font-family: var(--font-av-sans), system-ui, sans-serif;
+}
+
+.av-serif {
+  font-family: var(--font-av-serif), Georgia, serif;
+}
+
+.av-mono {
+  font-family: var(--font-av-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Silk curtain reveal for full-bleed cover & live atelier index portrait */
+@keyframes avCurtain {
+  0% {
+    opacity: 0.35;
+    transform: scale(1.045);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.av-curtain {
+  animation: avCurtain 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.av-btn {
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), background-color 220ms ease, color 220ms ease, opacity 200ms ease;
+}
+
+.av-btn:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .av-curtain {
+    animation: none;
+  }
+  .av-btn:active {
+    transform: none;
+  }
+}

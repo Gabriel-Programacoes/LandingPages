@@ -1137,6 +1137,43 @@ export const LOCALIZED_PROJECTS: Record<Locale, ProjectData[]> = {
       complexity: { ui: 5, motion: 4, threeD: 0, backend: 0 },
     },
     {
+      slug: "/AtelierVeranda",
+      category: "Local Business · Beauty & Nail Studio",
+      name: "Atelier Veranda",
+      description:
+        "Sunlit editorial beauty studio lookbook for gel nails, lashes, and brows in Veranda Blue, Lychee, Melon, and Cupid Pink—with category gallery, combo packages, 1-click first-visit coupon, friend referral, and WhatsApp pocket booking.",
+      accent: "#6BB1AD",
+      accentDim: "rgba(107,177,173,0.14)",
+      accentBorder: "rgba(107,177,173,0.42)",
+      accentGlow: "rgba(230,116,142,0.30)",
+      tag: "LOCAL BUSINESS",
+      dot: "#E6748E",
+      extras: [],
+      technologies: ["Next.js", "Tailwind CSS", "WhatsApp Booking", "Editorial Lookbook", "Nano Banana Assets"],
+      capabilities: ["Local Business", "Editorial", "Product UI", "Forms"],
+      preview: "atelier",
+      objective:
+        "Turn an independent beauty studio's Instagram bio link into a high-conversion editorial lookbook that books appointments directly on WhatsApp.",
+      interaction:
+        "Asymmetric sunlit lookbook triptych, filterable work gallery with 1-tap service selection, combo packages, 1-click 15% first-visit coupon, friend referral WhatsApp invite, and pocket booking drawer.",
+      role: "Art direction, custom palette harmonization, editorial beauty photography direction, frontend engineering",
+      proof: "Complete mobile-first beauty booking experience in Veranda Blue, Lychee, Melon, and Cupid Pink with instant WhatsApp scheduling.",
+      strength: "Editorial beauty lookbook & effortless WhatsApp booking",
+      outcome:
+        "Proves soft high-fashion feminine art direction paired with practical local-business conversion mechanics.",
+      caseStudy: {
+        challenge:
+          "Elevate a local nail & lash studio bio link beyond generic link trees while keeping booking effortless on mobile.",
+        design:
+          "Harmonized the exact Veranda Blue, Sky Cloud, Lychee, Melon, and Cupid Pink palette with Bodoni Moda serif and oversized tabular-nums pricing.",
+        technical:
+          "Built filterable gallery state, live coupon discount calculation, friend-referral WhatsApp link synthesis, and scroll-locked pocket booking sheet.",
+        proves:
+          "Wide aesthetic range—from dark smash grills to sunlit editorial beauty—with real commercial conversion polish.",
+      },
+      complexity: { ui: 5, motion: 4, threeD: 0, backend: 0 },
+    },
+    {
       slug: "/AeroWave",
       category: "Y2K / Frutiger Aero OS",
       name: "AeroWave 2000",
@@ -1779,6 +1816,43 @@ export const LOCALIZED_PROJECTS: Record<Locale, ProjectData[]> = {
           "Implementou carrinho reativo, cálculo ao vivo de tamanho/adicionais, alternância entrega/retirada, QR Code de mesa em SVG e gerador de mensagem WhatsApp.",
         proves:
           "Execução comercial direta para negócios locais com foco em conversão móvel imediata.",
+      },
+      complexity: { ui: 5, motion: 4, threeD: 0, backend: 0 },
+    },
+    {
+      slug: "/AtelierVeranda",
+      category: "Negócios Locais · Studio de Unhas & Cílios",
+      name: "Atelier Veranda",
+      description:
+        "Lookbook editorial iluminado para studio de unhas em gel, cílios e sobrancelhas na paleta Veranda Blue, Lychee, Melon e Cupid Pink — com galeria por categoria, pacotes, cupom 1ª visita, indique uma amiga e agenda de bolso no WhatsApp.",
+      accent: "#6BB1AD",
+      accentDim: "rgba(107,177,173,0.14)",
+      accentBorder: "rgba(107,177,173,0.42)",
+      accentGlow: "rgba(230,116,142,0.30)",
+      tag: "NEGÓCIO LOCAL",
+      dot: "#E6748E",
+      extras: [],
+      technologies: ["Next.js", "Tailwind CSS", "Agenda WhatsApp", "Lookbook Editorial", "Nano Banana Assets"],
+      capabilities: ["Local Business", "Editorial", "Product UI", "Forms"],
+      preview: "atelier",
+      objective:
+        "Transformar o link da bio de um studio de beleza em um lookbook editorial que vende e agenda sozinho no WhatsApp enquanto a profissional atende.",
+      interaction:
+        "Tríptico editorial clicável, galeria filtrável com escolha direta do procedimento, pacotes com economia, cupom 15% OFF em 1 clique, convite 'Indique uma Amiga' e agenda de bolso.",
+      role: "Direção de arte, harmonização de paleta, direção fotográfica editorial e engenharia frontend",
+      proof: "Fluxo completo mobile-first para público feminino com agendamento rápido e prévia pronta para WhatsApp.",
+      strength: "Lookbook editorial feminino e agendamento ágil no WhatsApp",
+      outcome:
+        "Demonstra amplitude estética real — indo de hamburgueria de chapa a studio feminino editorial com foco em conversão local.",
+      caseStudy: {
+        challenge:
+          "Substituir links da bio genéricos por uma vitrine fotográfica desejável que conduz a cliente ao horário marcado em poucos toques.",
+        design:
+          "Harmonizou Veranda Blue, Sky Cloud, Lychee, Melon e Cupid Pink com Bodoni Moda serifada e preços tabulares em destaque.",
+        technical:
+          "Implementou galeria filtrável, cálculo ao vivo do cupom PRIMEIRAVEZ, gerador de indicação no WhatsApp e gaveta de agenda com trava de scroll.",
+        proves:
+          "Domínio de estética editorial feminina aliado a conversão prática para profissionais autônomas.",
       },
       complexity: { ui: 5, motion: 4, threeD: 0, backend: 0 },
     },
@@ -2437,6 +2511,43 @@ export const LOCALIZED_PROJECTS: Record<Locale, ProjectData[]> = {
       complexity: { ui: 5, motion: 4, threeD: 0, backend: 0 },
     },
     {
+      slug: "/AtelierVeranda",
+      category: "Negocios Locales · Estudio de Uñas y Pestañas",
+      name: "Atelier Veranda",
+      description:
+        "Lookbook editorial luminoso para estudio de uñas en gel, pestañas y cejas en paleta Veranda Blue, Lychee, Melon y Cupid Pink — con galería por categoría, paquetes, cupón de primera visita y agenda directa en WhatsApp.",
+      accent: "#6BB1AD",
+      accentDim: "rgba(107,177,173,0.14)",
+      accentBorder: "rgba(107,177,173,0.42)",
+      accentGlow: "rgba(230,116,142,0.30)",
+      tag: "NEGOCIO LOCAL",
+      dot: "#E6748E",
+      extras: [],
+      technologies: ["Next.js", "Tailwind CSS", "Agenda WhatsApp", "Lookbook Editorial", "Nano Banana Assets"],
+      capabilities: ["Local Business", "Editorial", "Product UI", "Forms"],
+      preview: "atelier",
+      objective:
+        "Convertir el enlace de Instagram de un estudio de belleza en un catálogo editorial que reserva citas directo por WhatsApp.",
+      interaction:
+        "Tríptico editorial interactivo, galería filtrable, paquetes, cupón 15% OFF en un clic, programa de referidas y agenda de bolsillo.",
+      role: "Dirección de arte, paleta a medida, fotografía editorial y desarrollo frontend",
+      proof: "Experiencia mobile-first con reservas formateadas listas para WhatsApp.",
+      strength: "Lookbook editorial femenino y reserva rápida por WhatsApp",
+      outcome:
+        "Demuestra versatilidad visual y enfoque comercial para negocios locales de belleza.",
+      caseStudy: {
+        challenge:
+          "Reemplazar enlaces genéricos de biografía por una vitrina fotográfica que convierta visitas en citas reales.",
+        design:
+          "Combinó Veranda Blue, Sky Cloud, Lychee, Melon y Cupid Pink con Bodoni Moda y precios tabulares destacados.",
+        technical:
+          "Galería filtrable, cupón dinámico, invitación por WhatsApp para referidas y agenda en cajón con bloqueo de scroll.",
+        proves:
+          "Alta dirección estética femenina orientada a conversión local inmediata.",
+      },
+      complexity: { ui: 5, motion: 4, threeD: 0, backend: 0 },
+    },
+    {
       slug: "/AeroWave",
       category: "Y2K / Frutiger Aero OS",
       name: "AeroWave 2000",
@@ -2524,6 +2635,7 @@ export function getLocalizedProfile(locale: Locale): ProfileData {
 const CURATED_PROJECT_ORDER = [
   "/TemFeira",
   "/Desempata",
+  "/AtelierVeranda",
   "/Brasa62",
   "/AeroWave",
   "/NoctisAtelier",
