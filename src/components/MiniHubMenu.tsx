@@ -8,6 +8,7 @@ import LanguageSelector from "@/components/hub/LanguageSelector";
 
 const LINKS = [
   { href: "/", label: "Hub" },
+  { href: "/Brasa62", label: "Brasa 62" },
   { href: "/AeroWave", label: "AeroWave 2000" },
   { href: "/NoctisAtelier", label: "NoctisAtelier" },
   { href: "/PrismCrush", label: "PrismCrush" },
@@ -36,6 +37,23 @@ interface MenuTheme {
 }
 
 function getThemeForPath(pathname: string): MenuTheme {
+  if (pathname.startsWith("/Brasa62")) {
+    return {
+      trigger:
+        "rounded-none border border-[#E59E1F]/55 bg-[#161311]/95 text-[#E59E1F] shadow-[0_10px_24px_-6px_rgba(0,0,0,0.75)] hover:bg-[#B32514] hover:border-[#B32514] hover:text-[#F3EAD8]",
+      drawer:
+        "rounded-none border border-[#F3EAD8]/25 bg-[#161311]/98 text-[#F3EAD8] shadow-[0_24px_64px_rgba(0,0,0,0.85)]",
+      headerBorder: "border-dashed border-[#F3EAD8]/20",
+      titleText: "text-[#E59E1F]",
+      closeBtn:
+        "rounded-none border border-[#F3EAD8]/25 text-[#F3EAD8]/80 hover:border-[#B32514] hover:bg-[#B32514] hover:text-[#F3EAD8]",
+      linkActive: "rounded-none bg-[#B32514] text-[#F3EAD8] font-bold",
+      linkIdle: "rounded-none text-[#F3EAD8]/75 hover:bg-[#F3EAD8]/10 hover:text-[#F3EAD8]",
+      footerBorder: "border-dashed border-[#F3EAD8]/20",
+      backdrop: "bg-black/55 backdrop-blur-[2px]",
+    };
+  }
+
   if (pathname.startsWith("/NoctisAtelier")) {
     return {
       trigger:

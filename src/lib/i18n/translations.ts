@@ -3,6 +3,7 @@ import { CONTACT_EMAIL, CONTACT_WHATSAPP } from "@/lib/profile";
 
 export const CAPABILITY_FILTERS: ProjectCapability[] = [
   "Live Product",
+  "Local Business",
   "3D",
   "WebGL",
   "Motion",
@@ -50,6 +51,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       allFilter: "All",
       capabilityLabels: {
         "Live Product": "Live Product",
+        "Local Business": "Local Business",
         "3D": "3D",
         WebGL: "WebGL",
         Motion: "Motion",
@@ -140,6 +142,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       allFilter: "Todos",
       capabilityLabels: {
         "Live Product": "Em Produção",
+        "Local Business": "Negócios Locais",
         "3D": "3D",
         WebGL: "WebGL",
         Motion: "Motion",
@@ -230,6 +233,7 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       allFilter: "Todos",
       capabilityLabels: {
         "Live Product": "En Producción",
+        "Local Business": "Negocios Locales",
         "3D": "3D",
         WebGL: "WebGL",
         Motion: "Animación",
@@ -1096,6 +1100,43 @@ export const LOCALIZED_PROJECTS: Record<Locale, ProjectData[]> = {
       complexity: { ui: 5, motion: 4, threeD: 0, backend: 5 },
     },
     {
+      slug: "/Brasa62",
+      category: "Local Business · Smash Burger & Delivery",
+      name: "Brasa 62",
+      description:
+        "Zero-commission smash burger digital menu with live thermal kraft receipt, inline burger customizer (sizes, extras & notes), table QR code, and formatted WhatsApp order handoff.",
+      accent: "#E59E1F",
+      accentDim: "rgba(229,158,31,0.12)",
+      accentBorder: "rgba(229,158,31,0.40)",
+      accentGlow: "rgba(229,158,31,0.32)",
+      tag: "LOCAL BUSINESS",
+      dot: "#E59E1F",
+      extras: [],
+      technologies: ["Next.js", "Tailwind CSS", "WhatsApp Order Flow", "Thermal Receipt UI", "Nano Banana Assets"],
+      capabilities: ["Local Business", "Product UI", "Forms", "Editorial"],
+      preview: "atelier",
+      objective:
+        "Eliminate 27% delivery-app commissions by turning a local burger joint's bio link into a fast, mobile-first order counter ending in a ready-to-send WhatsApp ticket.",
+      interaction:
+        "Live open-now status beacon, category menu, tactile burger size/extra customizer updating prices in place, animated thermal kraft receipt, table QR modal, and live WhatsApp message preview.",
+      role: "Art direction, conversion UX, bespoke food photography direction, frontend engineering",
+      proof: "Complete local delivery funnel engineered for 9:16 mobile speed with zero login friction and instant WhatsApp formatting.",
+      strength: "Direct-to-WhatsApp commerce & thermal receipt craft",
+      outcome:
+        "Demonstrates how high-craft editorial frontend directly solves local merchant revenue leaks with zero third-party fees.",
+      caseStudy: {
+        challenge:
+          "Build a local burger ordering experience fast enough for mobile Impulse orders while standing apart from generic delivery templates.",
+        design:
+          "Paired cast-iron charcoal surfaces with warm kraft thermal receipt paper, sawtooth edges, Fraunces optical serif, and JetBrains Mono tabular pricing.",
+        technical:
+          "Implemented reactive cart state, live variant/extra price calculation, delivery vs pickup switching, table QR SVG, and URL-encoded WhatsApp order synthesis.",
+        proves:
+          "Commercial frontend execution tailored for real local businesses and instant mobile conversion.",
+      },
+      complexity: { ui: 5, motion: 4, threeD: 0, backend: 0 },
+    },
+    {
       slug: "/AeroWave",
       category: "Y2K / Frutiger Aero OS",
       name: "AeroWave 2000",
@@ -1703,6 +1744,43 @@ export const LOCALIZED_PROJECTS: Record<Locale, ProjectData[]> = {
           "Engenharia full-stack de produção: modelagem de banco, tempo real, organização de monorepo e sensibilidade de UX.",
       },
       complexity: { ui: 5, motion: 4, threeD: 0, backend: 5 },
+    },
+    {
+      slug: "/Brasa62",
+      category: "Negócios Locais · Hamburgueria & Delivery",
+      name: "Brasa 62",
+      description:
+        "Cardápio digital sem taxa de aplicativo com comanda térmica ao vivo em papel kraft, personalizador de smash burgers (tamanho, adicionais e observação), QR de mesa e pedido formatado direto no WhatsApp.",
+      accent: "#E59E1F",
+      accentDim: "rgba(229,158,31,0.12)",
+      accentBorder: "rgba(229,158,31,0.40)",
+      accentGlow: "rgba(229,158,31,0.32)",
+      tag: "NEGÓCIO LOCAL",
+      dot: "#E59E1F",
+      extras: [],
+      technologies: ["Next.js", "Tailwind CSS", "Pedido WhatsApp", "Comanda Térmica UI", "Nano Banana Assets"],
+      capabilities: ["Local Business", "Product UI", "Forms", "Editorial"],
+      preview: "atelier",
+      objective:
+        "Substituir a taxa de 27% dos apps de delivery por um balcão digital rápido no link da bio que entrega o pedido pronto e formatado no WhatsApp.",
+      interaction:
+        "Status aberto agora ao vivo, cardápio por categorias, personalizador tátil de carne e adicionais, comanda térmica com impressão de linhas, modal de QR da mesa e prévia real do WhatsApp.",
+      role: "Direção de arte, UX de conversão local, direção fotográfica e engenharia frontend",
+      proof: "Fluxo completo de delivery pensado para celular 9:16 com zero cadastro e mensagem pronta para fechar no WhatsApp.",
+      strength: "Venda direta no WhatsApp e estética de chapa & comanda",
+      outcome:
+        "Prova como frontend autoral resolve dor real de faturamento de negócios locais com experiência superior a aplicativos genéricos.",
+      caseStudy: {
+        challenge:
+          "Criar um pedido de hamburgueria rápido o suficiente para celular sem cair no visual genérico de cardápios de template.",
+        design:
+          "Combinou fundo carvão de chapa com comanda térmica em papel kraft serrilhado, Fraunces editorial e preços tabulares em JetBrains Mono.",
+        technical:
+          "Implementou carrinho reativo, cálculo ao vivo de tamanho/adicionais, alternância entrega/retirada, QR Code de mesa em SVG e gerador de mensagem WhatsApp.",
+        proves:
+          "Execução comercial direta para negócios locais com foco em conversão móvel imediata.",
+      },
+      complexity: { ui: 5, motion: 4, threeD: 0, backend: 0 },
     },
     {
       slug: "/AeroWave",
@@ -2322,6 +2400,43 @@ export const LOCALIZED_PROJECTS: Record<Locale, ProjectData[]> = {
       complexity: { ui: 5, motion: 4, threeD: 0, backend: 5 },
     },
     {
+      slug: "/Brasa62",
+      category: "Negocios Locales · Smash Burger & Delivery",
+      name: "Brasa 62",
+      description:
+        "Menú digital sin comisión de apps con comanda térmica en vivo en papel kraft, personalizador de smash burgers, QR de mesa y pedido formateado directo a WhatsApp.",
+      accent: "#E59E1F",
+      accentDim: "rgba(229,158,31,0.12)",
+      accentBorder: "rgba(229,158,31,0.40)",
+      accentGlow: "rgba(229,158,31,0.32)",
+      tag: "NEGOCIO LOCAL",
+      dot: "#E59E1F",
+      extras: [],
+      technologies: ["Next.js", "Tailwind CSS", "Pedido WhatsApp", "Comanda Térmica UI", "Nano Banana Assets"],
+      capabilities: ["Local Business", "Product UI", "Forms", "Editorial"],
+      preview: "atelier",
+      objective:
+        "Evitar el 27% de comisión en apps de delivery convirtiendo el enlace de Instagram en un mostrador digital con pedido listo en WhatsApp.",
+      interaction:
+        "Estado abierto ahora, categorías, personalizador de carne y extras, comanda térmica animada, QR de mesa y vista previa del mensaje de WhatsApp.",
+      role: "Dirección de arte, UX de conversión local y desarrollo frontend",
+      proof: "Flujo completo de pedidos móviles sin registro y con formato listo para WhatsApp.",
+      strength: "Venta directa por WhatsApp y estética de parrilla y comanda",
+      outcome:
+        "Demuestra cómo el diseño frontend de alto nivel resuelve necesidades comerciales reales de negocios locales.",
+      caseStudy: {
+        challenge:
+          "Diseñar un menú digital rápido en móvil que destaque frente a plantillas genéricas de delivery.",
+        design:
+          "Superficies carbón de plancha con comanda térmica en papel kraft serrado, Fraunces editorial y precios en JetBrains Mono.",
+        technical:
+          "Carrito reactivo, cálculo en vivo de variantes y extras, entrega o recogida, QR en SVG y enlace formateado de WhatsApp.",
+        proves:
+          "Ejecución comercial orientada a conversión inmediata para negocios locales.",
+      },
+      complexity: { ui: 5, motion: 4, threeD: 0, backend: 0 },
+    },
+    {
       slug: "/AeroWave",
       category: "Y2K / Frutiger Aero OS",
       name: "AeroWave 2000",
@@ -2409,6 +2524,7 @@ export function getLocalizedProfile(locale: Locale): ProfileData {
 const CURATED_PROJECT_ORDER = [
   "/TemFeira",
   "/Desempata",
+  "/Brasa62",
   "/AeroWave",
   "/NoctisAtelier",
   "/PrismCrush",

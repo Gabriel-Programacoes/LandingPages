@@ -57,6 +57,7 @@ export type ProfileData = {
 
 export type ProjectCapability =
   | "Live Product"
+  | "Local Business"
   | "3D"
   | "Motion"
   | "Forms"
