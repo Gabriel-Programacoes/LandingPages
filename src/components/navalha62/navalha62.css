@@ -1,0 +1,165 @@
+/* ==========================================================================
+   NAVALHA 62 (--wild) — Photo-Led Street Barbershop + Mechanical Motion
+   Tile White #F7F6F2 · Ink #111318 · Electric Cobalt #1446C8 · Pole Red #C9242E
+   ========================================================================== */
+
+.n62-root {
+  --n62-tile: oklch(97.3% 0.005 95.1);      /* #F7F6F2 */
+  --n62-tile-2: oklch(99.2% 0.003 95.0);    /* #FDFDFB */
+  --n62-ink: oklch(18.7% 0.011 268.1);      /* #111318 (17.18:1 AAA) */
+  --n62-cobalt: oklch(45.7% 0.208 263.8);   /* #1446C8 (7.09:1 AAA) */
+  --n62-red: oklch(54.2% 0.198 24.5);       /* #C9242E (5.14:1 AA) */
+
+  background-color: var(--n62-tile);
+  color: var(--n62-ink);
+  font-family: var(--font-n62-sans), system-ui, sans-serif;
+}
+
+.n62-display {
+  font-family: var(--font-n62-display), Impact, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.n62-mono {
+  font-family: var(--font-n62-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle ceramic subway-tile grid background */
+.n62-subway-bg {
+  background-color: var(--n62-tile);
+  background-image:
+    linear-gradient(to right, rgba(17, 19, 24, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 19, 24, 0.045) 1px, transparent 1px);
+  background-size: 72px 36px;
+}
+
+/* Living rotating barber-pole stripe (horizontal & vertical) */
+@keyframes n62PoleSlide {
+  0% { background-position: 0 0; }
+  100% { background-position: 64px 0; }
+}
+
+@keyframes n62PoleSlideY {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 64px; }
+}
+
+.n62-barber-stripe {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #1446C8 0px,
+    #1446C8 11px,
+    #F7F6F2 11px,
+    #F7F6F2 22px,
+    #C9242E 22px,
+    #C9242E 33px,
+    #F7F6F2 33px,
+    #F7F6F2 44px
+  );
+  background-size: 64px 64px;
+  animation: n62PoleSlide 4s linear infinite;
+}
+
+.n62-barber-stripe-v {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #1446C8 0px,
+    #1446C8 10px,
+    #F7F6F2 10px,
+    #F7F6F2 20px,
+    #C9242E 20px,
+    #C9242E 30px,
+    #F7F6F2 30px,
+    #F7F6F2 40px
+  );
+  background-size: 64px 64px;
+  animation: n62PoleSlideY 3.5s linear infinite;
+}
+
+/* Kinetic street ticker */
+@keyframes n62Marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.n62-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: n62Marquee 22s linear infinite;
+}
+
+/* Mechanical stepped photo shutter reveal */
+@keyframes n62Shutter {
+  0% {
+    opacity: 0.3;
+    clip-path: inset(0 0 18% 0);
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: scale(1);
+  }
+}
+
+.n62-shutter {
+  animation: n62Shutter 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Mechanical flip detent for live chair ticket updates */
+@keyframes n62Flip {
+  0% {
+    opacity: 0.4;
+    transform: translateY(-4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.n62-flip {
+  animation: n62Flip 180ms steps(3, end) both;
+}
+
+/* Tactile photo card hover + stepped snap press */
+.n62-photo-card {
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease, box-shadow 240ms ease;
+}
+
+.n62-photo-card:hover {
+  transform: translateY(-4px);
+}
+
+.n62-photo-card img {
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.n62-photo-card:hover img {
+  transform: scale(1.06);
+}
+
+.n62-snap {
+  transition: transform 90ms steps(2, end), background-color 110ms steps(2, end), border-color 110ms steps(2, end);
+}
+
+.n62-snap:active {
+  transform: translateY(2px) scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .n62-barber-stripe,
+  .n62-barber-stripe-v,
+  .n62-marquee-track,
+  .n62-shutter,
+  .n62-flip {
+    animation: none;
+  }
+  .n62-photo-card:hover,
+  .n62-photo-card:hover img,
+  .n62-snap:active {
+    transform: none;
+  }
+}

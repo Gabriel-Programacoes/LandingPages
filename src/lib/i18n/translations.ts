@@ -1211,6 +1211,43 @@ export const LOCALIZED_PROJECTS: Record<Locale, ProjectData[]> = {
       complexity: { ui: 5, motion: 4, threeD: 0, backend: 0 },
     },
     {
+      slug: "/Navalha62",
+      category: "Local Business · Street Barbershop",
+      name: "Navalha 62",
+      description:
+        "Mobile-first neighborhood barbershop (R$15–55) with 3-tap first-fold booking (service + barber + day/time -> live chair ticket -> WhatsApp), monthly club savings simulator, barber roster, stylized map, and FAQ.",
+      accent: "#1446C8",
+      accentDim: "rgba(20,70,200,0.12)",
+      accentBorder: "rgba(20,70,200,0.40)",
+      accentGlow: "rgba(201,36,46,0.28)",
+      tag: "LOCAL BUSINESS",
+      dot: "#1446C8",
+      extras: [],
+      technologies: ["Next.js", "Tailwind CSS", "24h WhatsApp Booking", "Club Simulator", "Mechanical UI"],
+      capabilities: ["Local Business", "Product UI", "Forms"],
+      preview: "blueprint",
+      objective:
+        "Let neighborhood barbershop clients book at 11 PM in 20 seconds without waiting for manual DM replies—pairing accessible pricing with a high-conversion monthly club simulator.",
+      interaction:
+        "Animated barber-pole stripe, stepped mechanical 3-tap booking (service, barber, slot), live chair ticket with WhatsApp handoff, monthly cut-frequency savings calculator, and street map.",
+      role: "Art direction, CRO architecture, mobile-first booking UX, frontend engineering",
+      proof: "Bright subway-tile street barbershop experience contrasting directly with luxury dark Valmont—built for real local volume.",
+      strength: "3-tap 24h WhatsApp booking & neighborhood club simulator",
+      outcome:
+        "Shows commercial versatility by serving accessible everyday neighborhood businesses with zero friction.",
+      caseStudy: {
+        challenge:
+          "Eliminate back-and-forth WhatsApp scheduling for high-volume local barbershops without forcing clients to download an app.",
+        design:
+          "Paired bright ceramic subway tiles (#F7F6F2), electric cobalt (#1446C8), barber-pole red (#C9242E), and Archivo Black display with mechanical stepped click feedback.",
+        technical:
+          "Built reactive 3-step booking state, live WhatsApp ticket formatting, monthly club savings calculation, and accessible native FAQ.",
+        proves:
+          "Fast, joyful local-business UX designed specifically for 9:16 mobile speed.",
+      },
+      complexity: { ui: 5, motion: 4, threeD: 0, backend: 0 },
+    },
+    {
       slug: "/AeroWave",
       category: "Y2K / Frutiger Aero OS",
       name: "AeroWave 2000",
@@ -1927,6 +1964,43 @@ export const LOCALIZED_PROJECTS: Record<Locale, ProjectData[]> = {
           "Implementou elevação técnica SVG paramétrica sincronizada à metragem e cor do MDF, cálculo de faixa em tempo real e envio estruturado para WhatsApp.",
         proves:
           "Engenharia de conversão prática para negócios locais de alto ticket.",
+      },
+      complexity: { ui: 5, motion: 4, threeD: 0, backend: 0 },
+    },
+    {
+      slug: "/Navalha62",
+      category: "Negócios Locais · Barbearia Urbana",
+      name: "Navalha 62",
+      description:
+        "Barbearia popular de bairro (R$15–55) mobile-first com agendamento em 3 toques na primeira dobra (serviço + barbeiro + horário → senha da cadeira no WhatsApp 24h), simulador de Clube Mensal, equipe e mapa.",
+      accent: "#1446C8",
+      accentDim: "rgba(20,70,200,0.12)",
+      accentBorder: "rgba(20,70,200,0.40)",
+      accentGlow: "rgba(201,36,46,0.28)",
+      tag: "NEGÓCIO LOCAL",
+      dot: "#1446C8",
+      extras: [],
+      technologies: ["Next.js", "Tailwind CSS", "Agenda 24h WhatsApp", "Simulador Clube", "UI Mecânica"],
+      capabilities: ["Local Business", "Product UI", "Forms"],
+      preview: "blueprint",
+      objective:
+        "Permitir que o cliente agende o corte às 23h em 20 segundos sem o barbeiro precisar responder ninguém no direct — com simulador do Clube Mensal de R$ 89.",
+      interaction:
+        "Listra animada de poste de barbearia, agendamento mecânico em 3 toques, senha da cadeira ao vivo pro WhatsApp, simulador de economia do clube e mapa de bairro.",
+      role: "Direção de arte, arquitetura CRO, UX mobile-first e engenharia frontend",
+      proof: "Estética clara de azulejo urbano e azul cobalto em contraste direto com o Valmont premium — feita para volume real de bairro.",
+      strength: "Agendamento 24h em 3 toques & simulador de clube popular",
+      outcome:
+        "Mostra domínio comercial tanto no nicho premium (Valmont) quanto no varejo popular de alto volume.",
+      caseStudy: {
+        challenge:
+          "Acabar com a troca infinita de mensagens para marcar corte sem obrigar o cliente de bairro a baixar aplicativo.",
+        design:
+          "Azulejo cerâmico claro (#F7F6F2), azul cobalto elétrico (#1446C8), vermelho poste (#C9242E) e Archivo Black com micro-snaps mecânicos.",
+        technical:
+          "Estado reativo de agendamento em 3 passos, geração automática de mensagem no WhatsApp, simulador de economia mensal e FAQ nativo.",
+        proves:
+          "UX prática de conversão mobile 9:16 para barbearias de bairro.",
       },
       complexity: { ui: 5, motion: 4, threeD: 0, backend: 0 },
     },
@@ -2659,6 +2733,43 @@ export const LOCALIZED_PROJECTS: Record<Locale, ProjectData[]> = {
       complexity: { ui: 5, motion: 4, threeD: 0, backend: 0 },
     },
     {
+      slug: "/Navalha62",
+      category: "Negocios Locales · Barbería Urbana",
+      name: "Navalha 62",
+      description:
+        "Barbería urbana mobile-first con reserva en 3 toques en el primer pliegue (servicio + barbero + horario → ticket directo a WhatsApp 24h), simulador de club mensual, equipo y mapa.",
+      accent: "#1446C8",
+      accentDim: "rgba(20,70,200,0.12)",
+      accentBorder: "rgba(20,70,200,0.40)",
+      accentGlow: "rgba(201,36,46,0.28)",
+      tag: "NEGOCIO LOCAL",
+      dot: "#1446C8",
+      extras: [],
+      technologies: ["Next.js", "Tailwind CSS", "Reserva 24h WhatsApp", "Simulador Club", "UI Mecánica"],
+      capabilities: ["Local Business", "Product UI", "Forms"],
+      preview: "blueprint",
+      objective:
+        "Permitir que el cliente reserve a las 23h en 20 segundos sin esperar respuesta manual, sumando un simulador claro de membresía mensual.",
+      interaction:
+        "Franja animada de barbero, reserva en 3 toques, ticket de silla en vivo para WhatsApp y simulador de ahorro mensual.",
+      role: "Dirección de arte, arquitectura CRO y desarrollo frontend",
+      proof: "Estética clara urbana opuesta al Valmont de lujo, pensada para alto volumen local.",
+      strength: "Reserva 24h en 3 toques y simulador de club mensual",
+      outcome:
+        "Demuestra versatilidad comercial en negocios locales de alta recurrencia.",
+      caseStudy: {
+        challenge:
+          "Eliminar idas y vueltas por chat para reservar corte sin obligar a descargar una app.",
+        design:
+          "Azulejo cerámico claro (#F7F6F2), azul cobalto (#1446C8), rojo barbero (#C9242E) y Archivo Black.",
+        technical:
+          "Estado de reserva en 3 pasos, formato listo para WhatsApp, calculadora de ahorro y FAQ nativo.",
+        proves:
+          "Conversión móvil 9:16 directa para barberías de barrio.",
+      },
+      complexity: { ui: 5, motion: 4, threeD: 0, backend: 0 },
+    },
+    {
       slug: "/AeroWave",
       category: "Y2K / Frutiger Aero OS",
       name: "AeroWave 2000",
@@ -2746,6 +2857,7 @@ export function getLocalizedProfile(locale: Locale): ProfileData {
 const CURATED_PROJECT_ORDER = [
   "/TemFeira",
   "/Desempata",
+  "/Navalha62",
   "/OficinaFreijo",
   "/AtelierVeranda",
   "/Brasa62",

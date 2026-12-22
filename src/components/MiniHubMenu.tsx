@@ -8,6 +8,7 @@ import LanguageSelector from "@/components/hub/LanguageSelector";
 
 const LINKS = [
   { href: "/", label: "Hub" },
+  { href: "/Navalha62", label: "Navalha 62" },
   { href: "/OficinaFreijo", label: "Oficina Freijó" },
   { href: "/AtelierVeranda", label: "Atelier Veranda" },
   { href: "/Brasa62", label: "Brasa 62" },
@@ -39,6 +40,23 @@ interface MenuTheme {
 }
 
 function getThemeForPath(pathname: string): MenuTheme {
+  if (pathname.startsWith("/Navalha62")) {
+    return {
+      trigger:
+        "rounded-full border border-[#111318]/20 bg-[#FDFDFB]/95 text-[#1446C8] shadow-[0_10px_24px_-8px_rgba(17,19,24,0.22)] hover:bg-[#1446C8] hover:text-[#F7F6F2]",
+      drawer:
+        "rounded-[28px] border border-[#111318]/15 bg-[#F7F6F2]/98 text-[#111318] shadow-[0_24px_64px_rgba(17,19,24,0.26)]",
+      headerBorder: "border-[#111318]/12",
+      titleText: "text-[#1446C8]",
+      closeBtn:
+        "rounded-full border border-[#111318]/20 bg-[#FDFDFB] text-[#111318] hover:bg-[#111318] hover:text-[#F7F6F2]",
+      linkActive: "rounded-full bg-[#1446C8] text-[#F7F6F2] font-bold",
+      linkIdle: "rounded-full text-[#111318]/75 hover:bg-[#1446C8]/12 hover:text-[#111318]",
+      footerBorder: "border-[#111318]/12",
+      backdrop: "bg-[#111318]/25 backdrop-blur-[2px]",
+    };
+  }
+
   if (pathname.startsWith("/OficinaFreijo")) {
     return {
       trigger:
