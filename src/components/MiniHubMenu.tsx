@@ -8,6 +8,7 @@ import LanguageSelector from "@/components/hub/LanguageSelector";
 
 const LINKS = [
   { href: "/", label: "Hub" },
+  { href: "/ClinicaAlvorada", label: "Clínica Alvorada" },
   { href: "/Navalha62", label: "Navalha 62" },
   { href: "/OficinaFreijo", label: "Oficina Freijó" },
   { href: "/AtelierVeranda", label: "Atelier Veranda" },
@@ -40,6 +41,23 @@ interface MenuTheme {
 }
 
 function getThemeForPath(pathname: string): MenuTheme {
+  if (pathname.startsWith("/ClinicaAlvorada")) {
+    return {
+      trigger:
+        "rounded-none border border-[#0B1F1B]/30 bg-[#CBE3DA]/95 text-[#0B1F1B] shadow-[0_10px_24px_-8px_rgba(11,31,27,0.32)] backdrop-blur-md hover:bg-[#0B1F1B] hover:text-[#F7F4EC]",
+      drawer:
+        "rounded-none border border-[#0B1F1B]/25 bg-[#CBE3DA]/98 text-[#0B1F1B] shadow-[0_24px_64px_rgba(11,31,27,0.35)]",
+      headerBorder: "border-[#0B1F1B]/20",
+      titleText: "text-[#9A4A20]",
+      closeBtn:
+        "rounded-none border border-[#0B1F1B]/30 bg-[#F7F4EC] text-[#0B1F1B] hover:bg-[#0B1F1B] hover:text-[#F7F4EC]",
+      linkActive: "rounded-none bg-[#0B1F1B] text-[#F7F4EC] font-bold",
+      linkIdle: "rounded-none text-[#0B1F1B]/80 hover:bg-[#F7F4EC]/75 hover:text-[#0B1F1B]",
+      footerBorder: "border-[#0B1F1B]/20",
+      backdrop: "bg-[#0B1F1B]/35 backdrop-blur-[2px]",
+    };
+  }
+
   if (pathname.startsWith("/Navalha62")) {
     return {
       trigger:
@@ -282,7 +300,7 @@ export default function MiniHubMenu({ className }: { className?: string }) {
             <span
               className={`pl-1.5 text-[9px] font-bold uppercase tracking-[0.2em] ${theme.titleText}`}
             >
-              HUB // 13
+              HUB // {LINKS.length - 1}
             </span>
             <button
               type="button"

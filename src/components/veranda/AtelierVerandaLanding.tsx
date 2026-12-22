@@ -259,7 +259,7 @@ export default function AtelierVerandaLanding() {
                       key={slide.id}
                       type="button"
                       onClick={() => setCoverIdx(idx)}
-                      className={`av-btn av-mono inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-3 py-2.5 text-[10px] uppercase tracking-[0.11em] backdrop-blur-md transition md:px-4 md:tracking-[0.14em] ${
+                      className={`av-btn av-mono inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-3 py-2.5 text-[10px] uppercase tracking-[0.11em] backdrop-blur-md transition md:px-4 md:tracking-[0.14em] ${
                         active
                           ? "bg-[#EDECDB] font-medium text-[#1E3332]"
                           : "bg-[#1E3332]/65 text-[#EDECDB]/95 hover:bg-[#1E3332]/85"

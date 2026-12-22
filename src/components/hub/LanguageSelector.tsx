@@ -52,18 +52,24 @@ export default function LanguageSelector({
     return (
       <div
         ref={trackRef}
-        className={`relative flex items-center gap-1 rounded-full border border-white/[0.10] bg-white/[0.04] p-1 ${className}`}
+        style={{
+          borderColor: "color-mix(in srgb, currentColor 24%, transparent)",
+          backgroundColor: "color-mix(in srgb, currentColor 6%, transparent)",
+        }}
+        className={`relative flex items-center gap-0.5 rounded-full border p-1 ${className}`}
         role="group"
         aria-label={t.common.language}
       >
         {indicator.ready && (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute top-1 bottom-1 left-0 rounded-full border border-white/18 bg-white/[0.14] transition-[transform,width] duration-200 ease-out will-change-transform"
             style={{
               width: indicator.width,
               transform: `translate3d(${indicator.left}px, 0, 0)`,
+              borderColor: "color-mix(in srgb, currentColor 32%, transparent)",
+              backgroundColor: "color-mix(in srgb, currentColor 16%, transparent)",
             }}
+            className="pointer-events-none absolute top-1 bottom-1 left-0 rounded-full border transition-[transform,width] duration-200 ease-out will-change-transform"
           />
         )}
         {OPTIONS.map((opt, idx) => {
@@ -78,8 +84,8 @@ export default function LanguageSelector({
               onClick={() => setLocale(opt.locale)}
               aria-pressed={isActive}
               title={opt.fullLabel}
-              className={`relative z-10 flex-1 rounded-full py-1.5 px-3 text-center font-[family-name:var(--font-geist-mono)] text-[10px] font-bold uppercase tracking-[0.14em] transition-colors ${
-                isActive ? "text-white" : "text-white/45 hover:text-white/80"
+              className={`relative z-10 flex-1 cursor-pointer whitespace-nowrap rounded-full px-2 py-1.5 text-center font-[family-name:var(--font-geist-mono)] text-[10px] font-bold uppercase tracking-[0.1em] text-current transition-opacity ${
+                isActive ? "opacity-100" : "opacity-65 hover:opacity-100"
               }`}
             >
               {opt.label}

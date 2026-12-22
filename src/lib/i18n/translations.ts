@@ -1248,6 +1248,43 @@ export const LOCALIZED_PROJECTS: Record<Locale, ProjectData[]> = {
       complexity: { ui: 5, motion: 4, threeD: 0, backend: 0 },
     },
     {
+      slug: "/ClinicaAlvorada",
+      category: "Local Business · Aesthetic Dentistry",
+      name: "Clínica Alvorada",
+      description:
+        "Sunlit clinical porcelain dental showcase with interactive clip-path Before/After smile slider, plain-language 'Who it's for' treatment plates, CRO-GO credentials, pain/price/insurance FAQ, and WhatsApp evaluation booking.",
+      accent: "#183A37",
+      accentDim: "rgba(24,58,55,0.12)",
+      accentBorder: "rgba(24,58,55,0.38)",
+      accentGlow: "rgba(143,81,43,0.28)",
+      tag: "LOCAL BUSINESS",
+      dot: "#8F512B",
+      extras: [],
+      technologies: ["Next.js", "Tailwind CSS", "Clip-Path Before/After", "CRO Authority UX", "WhatsApp Evaluation"],
+      capabilities: ["Local Business", "Editorial", "Product UI", "Forms"],
+      preview: "atelier",
+      objective:
+        "Win high-ticket dental clinic trust when patients Google the clinic before booking—combining clinical authority (CRO-GO), interactive Before/After proof, and frictionless WhatsApp scheduling.",
+      interaction:
+        "Pointer-captured clip-path Before/After smile reveal slider across 3 cases, 'Para quem é' treatment cards pre-filling the evaluation desk, CRO specialist profiles, Setor Marista map, and objections FAQ.",
+      role: "Art direction, clinical CRO architecture, bespoke Nano Banana photography direction, frontend engineering",
+      proof: "High-authority sunlit dental clinic page replacing sterile health-plan templates with editorial calm and direct WhatsApp conversion.",
+      strength: "Clinical authority UX & clip-path Before/After reveal",
+      outcome:
+        "Completes the 5-niche local-business showcase by proving high-ticket healthcare trust and conversion design.",
+      caseStudy: {
+        challenge:
+          "Build immediate clinical credibility and reduce dental anxiety without looking like a cold hospital or generic marketing template.",
+        design:
+          "Paired porcelain white (#F5F7F6), deep clinical sage (#183A37), surgical ice (#D7E6E4), and warm copper (#8F512B) with Newsreader serif and pure clip-path transitions.",
+        technical:
+          "Implemented touch/pointer Before/After clip-path slider, accessible FAQ addressing pain/pricing/insurance, and structured WhatsApp evaluation handoff.",
+        proves:
+          "Versatile high-ticket local-business craft for clinics and healthcare specialists.",
+      },
+      complexity: { ui: 5, motion: 4, threeD: 0, backend: 0 },
+    },
+    {
       slug: "/AeroWave",
       category: "Y2K / Frutiger Aero OS",
       name: "AeroWave 2000",
@@ -2001,6 +2038,43 @@ export const LOCALIZED_PROJECTS: Record<Locale, ProjectData[]> = {
           "Estado reativo de agendamento em 3 passos, geração automática de mensagem no WhatsApp, simulador de economia mensal e FAQ nativo.",
         proves:
           "UX prática de conversão mobile 9:16 para barbearias de bairro.",
+      },
+      complexity: { ui: 5, motion: 4, threeD: 0, backend: 0 },
+    },
+    {
+      slug: "/ClinicaAlvorada",
+      category: "Negócios Locais · Odontologia Estética",
+      name: "Clínica Alvorada",
+      description:
+        "Clínica odontológica editorial com slider interativo Antes/Depois em clip-path, tratamentos explicados com 'Para quem é', registro CRO-GO, FAQ de objeções (dor, preço, convênio) e agendamento de avaliação no WhatsApp.",
+      accent: "#183A37",
+      accentDim: "rgba(24,58,55,0.12)",
+      accentBorder: "rgba(24,58,55,0.38)",
+      accentGlow: "rgba(143,81,43,0.28)",
+      tag: "NEGÓCIO LOCAL",
+      dot: "#8F512B",
+      extras: [],
+      technologies: ["Next.js", "Tailwind CSS", "Slider Antes/Depois", "UX Autoridade CRO", "Avaliação WhatsApp"],
+      capabilities: ["Local Business", "Editorial", "Product UI", "Forms"],
+      preview: "atelier",
+      objective:
+        "Gerar autoridade clínica imediata quando o paciente pesquisa no Google antes de marcar — unindo CRO-GO, comparativo Antes/Depois e agendamento sem atrito no WhatsApp.",
+      interaction:
+        "Slider Antes/Depois arrastável com clip-path em 3 casos, blocos 'Para quem é' que pré-preenchem a avaliação, corpo clínico com CRO, mapa do Setor Marista e FAQ de objeções.",
+      role: "Direção de arte clínica, arquitetura CRO, direção fotográfica e engenharia frontend",
+      proof: "Página de clínica de alto ticket que substitui templates frios de saúde por calma editorial e conversão direta no WhatsApp.",
+      strength: "Autoridade clínica & slider Antes/Depois em clip-path",
+      outcome:
+        "Completa as 5 páginas de negócios locais provando conversão em saúde e serviços de alto ticket.",
+      caseStudy: {
+        challenge:
+          "Transmitir confiança clínica e reduzir o medo de dentista sem parecer site genérico de plano de saúde.",
+        design:
+          "Porcelana clara (#F5F7F6), verde-sálvia profundo (#183A37), azul-gelo (#D7E6E4) e cobre clínico (#8F512B) com Newsreader serifada e transições em clip-path.",
+        technical:
+          "Slider pointer/touch em clip-path, FAQ acessível sobre dor/preço/convênio e agendamento estruturado pro WhatsApp.",
+        proves:
+          "Acabamento profissional de alto ticket para clínicas e especialistas da saúde.",
       },
       complexity: { ui: 5, motion: 4, threeD: 0, backend: 0 },
     },
@@ -2770,6 +2844,43 @@ export const LOCALIZED_PROJECTS: Record<Locale, ProjectData[]> = {
       complexity: { ui: 5, motion: 4, threeD: 0, backend: 0 },
     },
     {
+      slug: "/ClinicaAlvorada",
+      category: "Negocios Locales · Odontología Estética",
+      name: "Clínica Alvorada",
+      description:
+        "Clínica dental editorial con slider interactivo Antes/Después en clip-path, tratamientos con 'Para quién es', registro CRO-GO, FAQ (dolor, precio, seguro) y reserva de evaluación por WhatsApp.",
+      accent: "#183A37",
+      accentDim: "rgba(24,58,55,0.12)",
+      accentBorder: "rgba(24,58,55,0.38)",
+      accentGlow: "rgba(143,81,43,0.28)",
+      tag: "NEGOCIO LOCAL",
+      dot: "#8F512B",
+      extras: [],
+      technologies: ["Next.js", "Tailwind CSS", "Slider Antes/Después", "UX Autoridad CRO", "Evaluación WhatsApp"],
+      capabilities: ["Local Business", "Editorial", "Product UI", "Forms"],
+      preview: "atelier",
+      objective:
+        "Generar autoridad clínica inmediata cuando el paciente busca en Google antes de reservar, con reserva fluida por WhatsApp.",
+      interaction:
+        "Slider interactivo Antes/Después en clip-path, bloques 'Para quién es', cuerpo clínico con CRO, mapa y FAQ de objeciones.",
+      role: "Dirección de arte clínica, arquitectura CRO y desarrollo frontend",
+      proof: "Experiencia editorial de alto ticket para clínicas con reserva directa por WhatsApp.",
+      strength: "Autoridad clínica y comparador Antes/Después en clip-path",
+      outcome:
+        "Completa la serie de 5 negocios locales cubriendo salud y alto valor percibido.",
+      caseStudy: {
+        challenge:
+          "Transmitir confianza clínica y reducir el miedo al dentista sin aspecto frío de hospital.",
+        design:
+          "Porcelana (#F5F7F6), verde salvia profundo (#183A37), hielo (#D7E6E4) y cobre (#8F512B) con Newsreader.",
+        technical:
+          "Slider táctil en clip-path, FAQ accesible y enlace formateado para WhatsApp.",
+        proves:
+          "Diseño comercial de alto nivel para clínicas y especialistas.",
+      },
+      complexity: { ui: 5, motion: 4, threeD: 0, backend: 0 },
+    },
+    {
       slug: "/AeroWave",
       category: "Y2K / Frutiger Aero OS",
       name: "AeroWave 2000",
@@ -2857,6 +2968,7 @@ export function getLocalizedProfile(locale: Locale): ProfileData {
 const CURATED_PROJECT_ORDER = [
   "/TemFeira",
   "/Desempata",
+  "/ClinicaAlvorada",
   "/Navalha62",
   "/OficinaFreijo",
   "/AtelierVeranda",
