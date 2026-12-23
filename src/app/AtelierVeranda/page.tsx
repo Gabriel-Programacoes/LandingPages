@@ -29,6 +29,16 @@ export const metadata: Metadata = {
   title: "Atelier Veranda — Unhas em Gel, Cílios & Sobrancelhas",
   description:
     "Galeria de trabalhos por categoria, pacotes com economia, cupom de primeira visita e agendamento rápido direto no WhatsApp.",
+  openGraph: {
+    title: "Atelier Veranda — Unhas em Gel, Cílios & Sobrancelhas",
+    description:
+      "Galeria de trabalhos, pacotes com economia e agendamento rápido direto no WhatsApp.",
+    images: [{ url: "/previews/atelierveranda.jpg", width: 1200, height: 750 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/previews/atelierveranda.jpg"],
+  },
 };
 
 export default function AtelierVerandaPage() {

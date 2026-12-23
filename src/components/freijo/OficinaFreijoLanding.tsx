@@ -642,6 +642,8 @@ export default function OficinaFreijoLanding() {
                 <img
                   src="/assets/freijo/cozinha-freijo.jpg"
                   alt="Cozinha executada em Freijó natural com iluminação embutida"
+                  loading="lazy"
+                  decoding="async"
                   className="h-full min-h-[280px] w-full object-cover"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#14110F]/90 via-[#14110F]/40 to-transparent p-5 sm:p-7">
@@ -675,6 +677,8 @@ export default function OficinaFreijoLanding() {
                     <img
                       src="/assets/freijo/cozinha-freijo.jpg"
                       alt={item.title}
+                      loading="lazy"
+                      decoding="async"
                       className={`h-full w-full scale-125 object-cover ${item.cropPosition}`}
                     />
                   </div>

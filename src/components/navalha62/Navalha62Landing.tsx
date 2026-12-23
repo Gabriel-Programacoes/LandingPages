@@ -255,6 +255,8 @@ export default function Navalha62Landing() {
                         <img
                           src={s.image}
                           alt={s.name}
+                          loading="lazy"
+                          decoding="async"
                           className="h-full w-full object-cover"
                         />
                       </div>
@@ -322,6 +324,8 @@ export default function Navalha62Landing() {
                         <img
                           src={b.image}
                           alt={b.name}
+                          loading="lazy"
+                          decoding="async"
                           className="h-full w-full object-cover"
                         />
                         {active && (
@@ -611,6 +615,8 @@ export default function Navalha62Landing() {
                   <img
                     src={b.image}
                     alt={`${b.name} — ${b.specialty}`}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover"
                   />
                 </div>

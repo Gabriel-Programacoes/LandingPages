@@ -36,6 +36,16 @@ export const metadata: Metadata = {
   title: "Oficina Freijó — Marcenaria Autoral Sob Medida",
   description:
     "Marcenaria arquitetônica sob medida em Goiânia e Aparecida. Simule seu ambiente, metragem e chapa de MDF e envie o pré-orçamento direto no WhatsApp.",
+  openGraph: {
+    title: "Oficina Freijó — Marcenaria Autoral Sob Medida",
+    description:
+      "Simule seu ambiente, metragem e chapa de MDF e envie o pré-orçamento direto no WhatsApp.",
+    images: [{ url: "/previews/oficinafreijo.jpg", width: 1200, height: 750 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/previews/oficinafreijo.jpg"],
+  },
 };
 
 export default function OficinaFreijoPage() {

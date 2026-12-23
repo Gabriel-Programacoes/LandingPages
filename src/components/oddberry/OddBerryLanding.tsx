@@ -225,6 +225,8 @@ export default function OddBerryLanding() {
                   <img
                     src={p.image}
                     alt={p.name}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-cover"
                   />
                 </div>
@@ -312,6 +314,8 @@ export default function OddBerryLanding() {
                 <img
                   src="/assets/oddberry/editorial-picnic.jpg"
                   alt="Mesa de piquenique ao sol com frutas frescas e garrafas OddBerry"
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover"
                 />
               </div>

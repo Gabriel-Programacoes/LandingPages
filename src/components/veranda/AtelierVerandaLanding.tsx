@@ -309,6 +309,8 @@ export default function AtelierVerandaLanding() {
                   key={focusedWork.id}
                   src={focusedWork.image}
                   alt={focusedWork.name}
+                  loading="lazy"
+                  decoding="async"
                   className="av-curtain h-full w-full object-cover"
                 />
               </div>
@@ -378,6 +380,8 @@ export default function AtelierVerandaLanding() {
                         <img
                           src={work.image}
                           alt={work.name}
+                          loading="lazy"
+                          decoding="async"
                           className="h-16 w-16 shrink-0 rounded-2xl object-cover lg:hidden"
                         />
                         <span className="av-mono hidden text-xs text-[#A83B57] lg:inline">
@@ -543,6 +547,8 @@ export default function AtelierVerandaLanding() {
             <img
               src="/assets/veranda/studio-corner.jpg"
               alt="Bancada iluminada do Atelier Veranda com cerâmica e flores"
+              loading="lazy"
+              decoding="async"
               className="h-full w-full object-cover"
             />
           </div>
@@ -606,6 +612,8 @@ export default function AtelierVerandaLanding() {
                 <img
                   src="/assets/veranda/lashes-volume.jpg"
                   alt="Marina Costa, fundadora do Atelier Veranda"
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover object-top"
                 />
               </div>

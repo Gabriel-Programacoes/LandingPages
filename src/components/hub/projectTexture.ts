@@ -6,7 +6,7 @@ export function slugToPreviewKey(slug: string): string {
 }
 
 export function getPreviewImagePath(slug: string): string {
-  return `/previews/${slugToPreviewKey(slug)}.png`;
+  return `/previews/${slugToPreviewKey(slug)}.jpg`;
 }
 
 /**

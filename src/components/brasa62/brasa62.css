@@ -1,14 +1,9 @@
-@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap");
-
 /* ==========================================================================
    BRASA 62 v2 — Chapa Quente & Balcão de Comanda
    OKLCH verified palette (WCAG AA/AAA)
    ========================================================================== */
 
 .b62-root {
-  --font-b62-display: "Bebas Neue";
-  --font-b62-sans: "Space Grotesk";
-  --font-b62-mono: "JetBrains Mono";
   --b62-charcoal: oklch(16.8% 0.008 50.0);    /* #110E0C */
   --b62-charcoal-2: oklch(22.0% 0.010 50.0);  /* #1C1714 */
   --b62-charcoal-3: oklch(27.5% 0.012 50.0);  /* #2A231F */

@@ -28,6 +28,16 @@ export const metadata: Metadata = {
   title: "Navalha 62 — Barbearia Urbana & Agendamento 24h no WhatsApp",
   description:
     "Agende seu corte degradê ou barba em 20 segundos sem cadastro: escolha serviço, barbeiro e horário e confirme direto no WhatsApp.",
+  openGraph: {
+    title: "Navalha 62 — Barbearia Urbana & Agendamento 24h no WhatsApp",
+    description:
+      "Escolha serviço, barbeiro e horário em 20 segundos e confirme direto no WhatsApp.",
+    images: [{ url: "/previews/navalha62.jpg", width: 1200, height: 750 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/previews/navalha62.jpg"],
+  },
 };
 
 export default function Navalha62Page() {
